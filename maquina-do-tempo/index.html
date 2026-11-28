@@ -285,6 +285,145 @@
       </div>
     </section>
 
+    <!-- 👑 Laboratório Musical Avançado (Exclusivo Matheus Edition) -->
+    <section class="section-block matheus-lab-section" id="secao-matheus-lab" aria-labelledby="titulo-matheus-lab">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="pro-crown-badge">
+              <span>👑 EXCLUSIVO MATHEUS EDITION</span>
+              <span class="pro-pulse-dot"></span>
+            </div>
+            <h2 id="titulo-matheus-lab">Laboratório Musical &amp; Análise Pessoal</h2>
+          </div>
+          <p class="section-note">
+            Métricas de profundidade sonora, telemetria de hábitos, comparativo temporal e ferramentas de exportação de dados exclusivos.
+          </p>
+        </div>
+
+        <div class="matheus-lab-grid">
+          <!-- Card 1: Radar de Humor & Perfil de Vibe -->
+          <article class="panel-card lab-card" id="lab-vibe-card">
+            <div class="panel-header">
+              <h3>Radar de Vibe &amp; Turnos</h3>
+              <span class="mono-badge green" id="lab-dominant-period-badge">—</span>
+            </div>
+            <div class="lab-vibe-content">
+              <div class="vibe-profile-badge" id="lab-vibe-tag">VIBE SONORA</div>
+              <p class="lab-vibe-desc" id="lab-vibe-desc">Calculando telemetria...</p>
+
+              <div class="vibe-bars-list" id="lab-periods-progress">
+                <!-- Injetado dinamicamente: Madrugada, Manhã, Tarde, Noite -->
+              </div>
+
+              <div class="vibe-stats-mini">
+                <div class="mini-stat">
+                  <span class="mini-label">Taxa de Repetição</span>
+                  <strong class="mini-val" id="lab-repeat-ratio">—</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-label">Foco vs Exploração</span>
+                  <strong class="mini-val" id="lab-exploration-score">—</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Comparativo Mês a Mês & Picos -->
+          <article class="panel-card lab-card" id="lab-delta-card">
+            <div class="panel-header">
+              <h3>Comparativo vs Mês Anterior</h3>
+              <span class="mono-badge amber" id="lab-delta-ref">Mês Anterior</span>
+            </div>
+            <div class="lab-delta-content">
+              <div class="delta-metrics-grid">
+                <div class="delta-metric-box" id="delta-box-minutes">
+                  <span class="delta-metric-label">Minutos Ouvidos</span>
+                  <div class="delta-metric-val-row">
+                    <strong class="delta-metric-val" id="lab-delta-min-val">—</strong>
+                    <span class="delta-pill" id="lab-delta-min-pct">—</span>
+                  </div>
+                </div>
+                <div class="delta-metric-box" id="delta-box-plays">
+                  <span class="delta-metric-label">Total de Reproduções</span>
+                  <div class="delta-metric-val-row">
+                    <strong class="delta-metric-val" id="lab-delta-plays-val">—</strong>
+                    <span class="delta-pill" id="lab-delta-plays-pct">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-insights-list">
+                <div class="lab-insight-item">
+                  <span class="insight-icon">✨</span>
+                  <div class="insight-text">
+                    <strong>Artistas Inéditos Descobertos:</strong>
+                    <span id="lab-new-artists-text">—</span>
+                  </div>
+                </div>
+                <div class="lab-insight-item">
+                  <span class="insight-icon">🔥</span>
+                  <div class="insight-text">
+                    <strong>Pico Histórico do Mês:</strong>
+                    <span id="lab-peak-record-text">—</span>
+                  </div>
+                </div>
+                <div class="lab-insight-item">
+                  <span class="insight-icon">⏰</span>
+                  <div class="insight-text">
+                    <strong>Horário Nobre Musical:</strong>
+                    <span id="lab-peak-hour-text">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Ferramentas Pro de Exportação & Automação -->
+          <article class="panel-card lab-card span-2" id="lab-tools-card">
+            <div class="panel-header">
+              <h3>Ferramentas Pro do Proprietário</h3>
+              <span class="mono-badge">Ações Rápidas</span>
+            </div>
+            <div class="lab-tools-grid">
+              <div class="lab-tool-action">
+                <div class="tool-icon">💾</div>
+                <div class="tool-info">
+                  <h4>Baixar JSON Bruto do Mês</h4>
+                  <p>Exporta toda a telemetria, metadados, faixas, artistas e histórico diário completo deste mês em JSON puro.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-small" id="btn-matheus-dl-json">
+                  Baixar JSON (.json)
+                </button>
+              </div>
+
+              <div class="lab-tool-action">
+                <div class="tool-icon">📊</div>
+                <div class="tool-info">
+                  <h4>Exportar Músicas para Tabela (CSV)</h4>
+                  <p>Gera um arquivo CSV legível no Excel e Google Sheets com posição, música, artista, álbum, plays e minutos.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-small" id="btn-matheus-dl-csv">
+                  Exportar CSV (.csv)
+                </button>
+              </div>
+
+              <div class="lab-tool-action">
+                <div class="tool-icon">🎨</div>
+                <div class="tool-info">
+                  <h4>Criar Capa Oficial de Playlist (1:1)</h4>
+                  <p>Ativa no estúdio o formato quadrado (1080×1080 px) perfeito para atualizar suas playlists diretamente no Spotify.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-small" id="btn-matheus-cover-playlist">
+                  Gerar Capa 1:1
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Estúdio de Exportação para Instagram -->
     <section class="section-block studio-section" id="estudio-instagram" aria-labelledby="titulo-estudio">
       <div class="wrap">
@@ -306,6 +445,7 @@
               <div class="pill-group" id="ctrl-format" role="group" aria-label="Formato de saída">
                 <button type="button" class="ctrl-btn is-active" data-format="story">Story (9:16)</button>
                 <button type="button" class="ctrl-btn" data-format="feed">Feed (4:5)</button>
+                <button type="button" class="ctrl-btn" data-format="playlist">Capa Playlist (1:1)</button>
                 <button type="button" class="ctrl-btn" data-format="carousel">Carrossel (5 Slides)</button>
               </div>
             </div>
@@ -330,11 +470,31 @@
             </div>
 
             <div class="control-group">
-              <span class="control-label">3. Tema editorial</span>
+              <span class="control-label">3. Estética &amp; Tema visual</span>
               <div class="theme-group" id="ctrl-theme" role="group" aria-label="Tema visual">
                 <button type="button" class="theme-btn is-active" data-theme="prensa">
                   <span class="swatch-pair"><i style="background:#0D0F0E"></i><i style="background:#1ED760"></i></span>
                   <span>Prensa Noturna</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="mixtape">
+                  <span class="swatch-pair"><i style="background:#121316"></i><i style="background:#F59E0B"></i></span>
+                  <span>📼 Mixtape K-7</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="receipt">
+                  <span class="swatch-pair"><i style="background:#F2EFE9"></i><i style="background:#18181B"></i></span>
+                  <span>🧾 Cupom Fiscal</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="festival">
+                  <span class="swatch-pair"><i style="background:#0B0716"></i><i style="background:#E879F9"></i></span>
+                  <span>🎫 Festival VIP</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="cyber">
+                  <span class="swatch-pair"><i style="background:#040906"></i><i style="background:#00FF88"></i></span>
+                  <span>🖥️ Cyber Terminal</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="gazette">
+                  <span class="swatch-pair"><i style="background:#F6F1E7"></i><i style="background:#1C1917"></i></span>
+                  <span>📰 Gazeta Clássica</span>
                 </button>
                 <button type="button" class="theme-btn" data-theme="vinil">
                   <span class="swatch-pair"><i style="background:#1B120E"></i><i style="background:#E76F51"></i></span>
@@ -343,6 +503,18 @@
                 <button type="button" class="theme-btn" data-theme="cartaz">
                   <span class="swatch-pair"><i style="background:#F4EFE4"></i><i style="background:#15803D"></i></span>
                   <span>Cartaz Editorial</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="solaris">
+                  <span class="swatch-pair"><i style="background:#120E0A"></i><i style="background:#F59E0B"></i></span>
+                  <span>Solaris Gold</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="monochrome">
+                  <span class="swatch-pair"><i style="background:#09090B"></i><i style="background:#FAFAFA"></i></span>
+                  <span>Monocromo Luxo</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="midnight">
+                  <span class="swatch-pair"><i style="background:#090D16"></i><i style="background:#38BDF8"></i></span>
+                  <span>Midnight Blue</span>
                 </button>
               </div>
             </div>
@@ -360,7 +532,7 @@
             <div class="control-row-split">
               <div class="control-group">
                 <label class="control-label" for="input-handle">Assinatura / @ arroba</label>
-                <input type="text" id="input-handle" class="text-input" maxlength="32" placeholder="@matheus" value="@matheus" />
+                <input type="text" id="input-handle" class="text-input" maxlength="32" placeholder="@Antuness.matheus" value="@Antuness.matheus" />
               </div>
 
               <div class="control-group checkbox-group">
@@ -369,6 +541,20 @@
                   <span>Exibir minutos e reproduções</span>
                 </label>
               </div>
+            </div>
+
+            <div class="creator-credit-badge">
+              <div class="creator-badge-left">
+                <span class="creator-badge-icon">⚡</span>
+                <div class="creator-badge-info">
+                  <span class="creator-badge-label">Criado por Matheus Antunes</span>
+                  <span class="creator-badge-sub">Marque nos Stories ao compartilhar:</span>
+                </div>
+              </div>
+              <a href="https://instagram.com/Antuness.matheus" target="_blank" rel="noopener" class="creator-ig-btn" title="Abrir perfil no Instagram">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>@Antuness.matheus</span>
+              </a>
             </div>
 
             <!-- Botões de exportação -->

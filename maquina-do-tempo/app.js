@@ -19,7 +19,7 @@
     exportTheme: "prensa",
     exportSource: "real",
     carouselSlideIdx: 0,
-    handle: "@matheus",
+    handle: "@Antuness.matheus",
     showMetrics: true,
     renderToken: 0
   };
@@ -630,17 +630,26 @@
 
   function syncExportControlsUI() {
     const isCarousel = state.exportFormat === "carousel";
+    const isPlaylist = state.exportFormat === "playlist";
     els.groupCarouselRatio.hidden = !isCarousel;
     els.groupCardMode.hidden = isCarousel;
     els.carouselStrip.hidden = !isCarousel;
     els.btnDownloadSlide.hidden = !isCarousel;
 
     const effFormat = isCarousel ? state.carouselRatio : state.exportFormat;
-    const dims = effFormat === "feed" ? "1080 × 1350 px · Feed 4:5" : "1080 × 1920 px · Story 9:16";
+    let dims = "1080 × 1920 px · Story 9:16";
+    let downloadLabel = "Baixar PNG (1080×1920)";
+    if (effFormat === "feed") {
+      dims = "1080 × 1350 px · Feed 4:5";
+      downloadLabel = "Baixar PNG (1080×1350)";
+    } else if (effFormat === "playlist") {
+      dims = "1080 × 1080 px · Capa Playlist 1:1";
+      downloadLabel = "Baixar Capa Playlist (1080×1080)";
+    }
     els.previewMeta.textContent = isCarousel ? `${dims} · Slide ${state.carouselSlideIdx + 1}/5` : dims;
     els.btnDownloadMain.textContent = isCarousel
       ? "Baixar Carrossel Completo (.zip)"
-      : `Baixar PNG (${effFormat === "feed" ? "1080×1350" : "1080×1920"})`;
+      : downloadLabel;
   }
 
   async function refreshPreview() {
@@ -710,8 +719,11 @@
         const opts = getExportOptions();
         await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, report, opts);
         const blob = await window.SpotifyExporter.canvasToBlob(els.previewCanvas);
-        triggerDownload(blob, `spotify-${report.month}-${opts.mode}-${opts.format}.png`);
-        els.exportFeedback.textContent = `Imagem ${opts.format === "feed" ? "1080×1350" : "1080×1920"} baixada em PNG.`;
+        const isPl = opts.format === "playlist";
+        const suffix = isPl ? "playlist-1080x1080" : opts.format;
+        triggerDownload(blob, `spotify-${report.month}-${opts.mode}-${suffix}.png`);
+        const labelSize = isPl ? "1080×1080 (Capa Playlist)" : opts.format === "feed" ? "1080×1350" : "1080×1920";
+        els.exportFeedback.textContent = `Imagem ${labelSize} baixada em PNG com sucesso.`;
       }
     } catch (err) {
       console.error(err);
@@ -763,6 +775,125 @@
     }
   }
 
+  function renderMatheusProLab(report) {
+    if (!report || !els.labDominantPeriodBadge) return;
+    const s = report.summary || {};
+    const d = s.delta_vs_prev || {};
+
+    // 1. Radar de Vibe & Turnos
+    const periodMap = {
+      madrugada: "Madrugada (00h–06h)",
+      manha: "Manhã (06h–12h)",
+      tarde: "Tarde (12h–18h)",
+      noite: "Noite (18h–24h)"
+    };
+    els.labDominantPeriodBadge.textContent = periodMap[s.dominant_period] || "Turno Equilibrado";
+    els.labVibeTag.textContent = s.personality_tag || "ASSINATURA SONORA";
+    els.labVibeDesc.textContent = s.personality_subtitle || "Padrão de reprodução e imersão musical analisado.";
+
+    if (s.periods && els.labPeriodsProgress) {
+      els.labPeriodsProgress.innerHTML = Object.entries(s.periods).map(([k, p]) => {
+        const isDom = k === s.dominant_period;
+        return `
+          <div class="vibe-bar-item${isDom ? " is-dominant" : ""}">
+            <div class="vibe-bar-meta">
+              <span class="vibe-bar-name">${escapeHtml(p.label)}</span>
+              <span class="vibe-bar-pct"><strong>${p.pct}%</strong> · ${fmtNum(p.plays)} plays</span>
+            </div>
+            <div class="vibe-bar-track">
+              <div class="vibe-bar-fill" style="width: ${Math.max(4, Math.min(100, p.pct))}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    if (s.repeat_ratio) {
+      els.labRepeatRatio.textContent = `${s.repeat_ratio.toFixed(2)}x`;
+      if (s.repeat_ratio >= 2.0) {
+        els.labExplorationScore.textContent = "Hiperfoco / Repeat Pesado";
+      } else if (s.repeat_ratio >= 1.5) {
+        els.labExplorationScore.textContent = "Equilíbrio Focado";
+      } else {
+        els.labExplorationScore.textContent = "Alta Exploração";
+      }
+    } else {
+      els.labRepeatRatio.textContent = "1.00x";
+      els.labExplorationScore.textContent = "Exploratório";
+    }
+
+    // 2. Comparativo vs Mês Anterior
+    els.labDeltaRef.textContent = d.prev_label ? `vs. ${d.prev_label}` : "vs. Mês Anterior";
+    if (d.minutes_diff !== null && d.minutes_diff !== undefined) {
+      const minSign = d.minutes_diff >= 0 ? "+" : "";
+      const minPctSign = d.minutes_pct >= 0 ? "+" : "";
+      const cls = d.minutes_diff >= 0 ? "delta-pos" : "delta-neg";
+      els.labDeltaMinVal.textContent = `${minSign}${fmtNum(d.minutes_diff)} min`;
+      els.labDeltaMinPct.className = `delta-pill ${cls}`;
+      els.labDeltaMinPct.textContent = `${minPctSign}${d.minutes_pct}%`;
+    } else {
+      els.labDeltaMinVal.textContent = "Sem histórico anterior";
+      els.labDeltaMinPct.className = "delta-pill";
+      els.labDeltaMinPct.textContent = "—";
+    }
+
+    if (d.plays_diff !== null && d.plays_diff !== undefined) {
+      const playSign = d.plays_diff >= 0 ? "+" : "";
+      const playPctSign = d.plays_pct >= 0 ? "+" : "";
+      const cls = d.plays_diff >= 0 ? "delta-pos" : "delta-neg";
+      els.labDeltaPlaysVal.textContent = `${playSign}${fmtNum(d.plays_diff)} plays`;
+      els.labDeltaPlaysPct.className = `delta-pill ${cls}`;
+      els.labDeltaPlaysPct.textContent = `${playPctSign}${d.plays_pct}%`;
+    } else {
+      els.labDeltaPlaysVal.textContent = "Sem histórico anterior";
+      els.labDeltaPlaysPct.className = "delta-pill";
+      els.labDeltaPlaysPct.textContent = "—";
+    }
+
+    els.labNewArtistsText.textContent = d.new_artists_count
+      ? `${fmtNum(d.new_artists_count)} artistas ouvidos pela 1ª vez neste mês`
+      : "Catálogo consolidado";
+
+    const pd = s.peak_day || {};
+    els.labPeakRecordText.textContent = pd.day
+      ? `${String(pd.day).padStart(2, "0")}/${String(report.month_number).padStart(2, "0")} com recorde de ${fmtNum(pd.minutes)} min (${fmtNum(pd.plays)} plays)`
+      : "—";
+
+    const ph = s.peak_hour;
+    let peakHourStr = "";
+    if (ph) {
+      if (typeof ph === "object") {
+        peakHourStr = ph.label || (ph.hour !== undefined ? `${String(ph.hour).padStart(2, "0")}h` : "");
+        if (ph.plays) peakHourStr += ` (${fmtNum(ph.plays)} plays no pico)`;
+      } else {
+        peakHourStr = `${String(ph).padStart(2, "0")}:00h`;
+      }
+    }
+    els.labPeakHourText.textContent = peakHourStr
+      ? `Concentração máxima às ${peakHourStr}`
+      : "Distribuição homogênea ao longo do dia";
+  }
+
+  function exportMonthCsv(report) {
+    if (!report) return;
+    const view = getActiveRankings(report);
+    const tracks = view.tracks || [];
+    const headers = ["Posição", "Música", "Artista", "Álbum", "Reproduções", "Minutos", "Duração Segundos", "Spotify URL"];
+    const rows = tracks.map((t) => [
+      t.rank || 0,
+      `"${String(t.name || "").replace(/"/g, '""')}"`,
+      `"${String(t.artist_names || "").replace(/"/g, '""')}"`,
+      `"${String((t.album && t.album.name) || "").replace(/"/g, '""')}"`,
+      t.plays || 0,
+      t.minutes || 0,
+      t.duration_ms ? Math.round(t.duration_ms / 1000) : 0,
+      t.url || ""
+    ]);
+    const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    triggerDownload(blob, `spotify-${report.month}-top-musicas.csv`);
+  }
+
   async function selectMonth(monthKey) {
     if (!monthKey) return;
     state.currentMonthKey = monthKey;
@@ -784,6 +915,7 @@
       renderRankings(report);
       renderCuradoria(report);
       renderRhythm(report);
+      renderMatheusProLab(report);
       await refreshPreview();
     } catch (err) {
       console.error(err);
@@ -910,6 +1042,34 @@
     els.btnDownloadMain.addEventListener("click", handleDownloadMain);
     els.btnDownloadSlide.addEventListener("click", handleDownloadCurrentSlide);
     els.btnShareImage.addEventListener("click", handleShareImage);
+
+    // Ferramentas Pro Matheus
+    if (els.btnMatheusDlJson) {
+      els.btnMatheusDlJson.addEventListener("click", () => {
+        if (!state.currentReport) return;
+        const blob = new Blob([JSON.stringify(state.currentReport, null, 2)], { type: "application/json" });
+        triggerDownload(blob, `spotify-${state.currentReport.month}-relatorio-completo.json`);
+      });
+    }
+
+    if (els.btnMatheusDlCsv) {
+      els.btnMatheusDlCsv.addEventListener("click", () => {
+        if (!state.currentReport) return;
+        exportMonthCsv(state.currentReport);
+      });
+    }
+
+    if (els.btnMatheusCoverPlaylist) {
+      els.btnMatheusCoverPlaylist.addEventListener("click", () => {
+        state.exportFormat = "playlist";
+        state.exportMode = "poster";
+        els.ctrlFormat.querySelectorAll("[data-format]").forEach((b) => b.classList.toggle("is-active", b.dataset.format === "playlist"));
+        els.ctrlMode.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("is-active", b.dataset.mode === "poster"));
+        const sec = qs("estudio-instagram");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        refreshPreview();
+      });
+    }
   }
 
   function cacheElements() {
@@ -973,6 +1133,25 @@
     els.previewStatus = qs("preview-status");
     els.carouselStrip = qs("carousel-strip");
     els.previewCanvas = qs("export-preview-canvas");
+
+    // Elementos Exclusivos Laboratório Matheus Edition
+    els.labDominantPeriodBadge = qs("lab-dominant-period-badge");
+    els.labVibeTag = qs("lab-vibe-tag");
+    els.labVibeDesc = qs("lab-vibe-desc");
+    els.labPeriodsProgress = qs("lab-periods-progress");
+    els.labRepeatRatio = qs("lab-repeat-ratio");
+    els.labExplorationScore = qs("lab-exploration-score");
+    els.labDeltaRef = qs("lab-delta-ref");
+    els.labDeltaMinVal = qs("lab-delta-min-val");
+    els.labDeltaMinPct = qs("lab-delta-min-pct");
+    els.labDeltaPlaysVal = qs("lab-delta-plays-val");
+    els.labDeltaPlaysPct = qs("lab-delta-plays-pct");
+    els.labNewArtistsText = qs("lab-new-artists-text");
+    els.labPeakRecordText = qs("lab-peak-record-text");
+    els.labPeakHourText = qs("lab-peak-hour-text");
+    els.btnMatheusDlJson = qs("btn-matheus-dl-json");
+    els.btnMatheusDlCsv = qs("btn-matheus-dl-csv");
+    els.btnMatheusCoverPlaylist = qs("btn-matheus-cover-playlist");
   }
 
   async function init() {
