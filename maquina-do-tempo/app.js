@@ -872,6 +872,236 @@
     els.labPeakHourText.textContent = peakHourStr
       ? `Concentração máxima às ${peakHourStr}`
       : "Distribuição homogênea ao longo do dia";
+
+    // 3. Conquistas & Troféus Musicais do Mês
+    renderMatheusAchievements(report);
+
+    // 4. Batalha / Comparador de 2 Meses
+    populateCompareSelectors(report.month);
+
+    // 5. Mosaico de Capas 3×3
+    refreshMatheusMosaic();
+  }
+
+  function renderMatheusAchievements(report) {
+    if (!report || !els.labAchievementsGrid) return;
+    const s = report.summary || {};
+    const d = s.delta_vs_prev || {};
+    const madPct = (s.periods && s.periods.madrugada && s.periods.madrugada.pct) || 0;
+    const peakMin = (s.peak_day && s.peak_day.minutes) || 0;
+
+    const badges = [
+      {
+        icon: "🌙",
+        title: "Coruja da Madrugada",
+        desc: `${madPct}% das músicas entre 00h e 06h`,
+        unlocked: s.dominant_period === "madrugada" || madPct >= 25
+      },
+      {
+        icon: "⏱️",
+        title: "Maratonista 50h+",
+        desc: `${fmtNum(s.total_minutes)} min (${s.total_hours || 0}h) no mês`,
+        unlocked: (s.total_minutes || 0) >= 3000
+      },
+      {
+        icon: "🧭",
+        title: "Caçador de Sons",
+        desc: d.new_artists_count
+          ? `${fmtNum(d.new_artists_count)} artistas inéditos`
+          : `${fmtNum(s.unique_artists)} artistas distintos`,
+        unlocked: (d.new_artists_count || 0) >= 150 || (s.unique_artists || 0) >= 350
+      },
+      {
+        icon: "🔁",
+        title: "Fiel ao Repeat",
+        desc: `Taxa de repetição ${(s.repeat_ratio || 1).toFixed(2)}x`,
+        unlocked: (s.repeat_ratio || 0) >= 1.6
+      },
+      {
+        icon: "🔥",
+        title: "Sequência Imbatível",
+        desc: `${s.longest_streak_days || 0} dias seguidos ouvindo`,
+        unlocked: (s.longest_streak_days || 0) >= 14
+      },
+      {
+        icon: "⚡",
+        title: "Dia Lendário",
+        desc: `Pico diário de ${fmtNum(peakMin)} min`,
+        unlocked: peakMin >= 240
+      }
+    ];
+
+    const unlockedCount = badges.filter((b) => b.unlocked).length;
+    if (els.labAchievementsBadge) {
+      els.labAchievementsBadge.textContent = `${unlockedCount}/${badges.length} Desbloqueadas`;
+    }
+
+    els.labAchievementsGrid.innerHTML = badges
+      .map(
+        (b) => `
+          <div class="achievement-pill ${b.unlocked ? "is-unlocked" : "is-locked"}">
+            <div class="ach-icon">${b.icon}</div>
+            <div class="ach-body">
+              <div class="ach-title-row">
+                <strong>${escapeHtml(b.title)}</strong>
+                <span class="ach-state">${b.unlocked ? "✓ DESBLOQUEADA" : "BLOQUEADA"}</span>
+              </div>
+              <span class="ach-desc">${escapeHtml(b.desc)}</span>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  function populateCompareSelectors(currentMonthKey) {
+    if (!els.compareMonthA || !els.compareMonthB || !state.index) return;
+    const months = state.index.months || [];
+    if (months.length < 2) {
+      if (els.labCompareResults) {
+        els.labCompareResults.innerHTML = `<p class="compare-empty">Aguardando pelo menos 2 meses arquivados para comparar lado a lado.</p>`;
+      }
+      return;
+    }
+
+    const prevA = els.compareMonthA.value;
+    const prevB = els.compareMonthB.value;
+    const curIdx = months.findIndex((m) => m.month === currentMonthKey);
+    const defaultA = currentMonthKey || months[0].month;
+    const defaultB = months[curIdx + 1] ? months[curIdx + 1].month : months[0].month === defaultA ? months[1].month : months[0].month;
+
+    const valA = months.some((m) => m.month === prevA) ? prevA : defaultA;
+    let valB = months.some((m) => m.month === prevB) ? prevB : defaultB;
+    if (valA === valB) valB = defaultB;
+
+    const optsHtml = months
+      .map((m) => `<option value="${escapeHtml(m.month)}">${escapeHtml(m.label)} (${fmtNum(m.total_minutes)} min)</option>`)
+      .join("");
+
+    els.compareMonthA.innerHTML = optsHtml;
+    els.compareMonthB.innerHTML = optsHtml;
+    els.compareMonthA.value = valA;
+    els.compareMonthB.value = valB;
+
+    renderMonthComparison();
+  }
+
+  async function renderMonthComparison() {
+    if (!els.compareMonthA || !els.compareMonthB || !els.labCompareResults) return;
+    const keyA = els.compareMonthA.value;
+    const keyB = els.compareMonthB.value;
+    if (!keyA || !keyB) return;
+
+    els.labCompareResults.innerHTML = `<p class="compare-empty">Comparando ${escapeHtml(keyA)} vs ${escapeHtml(keyB)}...</p>`;
+    try {
+      const [repA, repB] = await Promise.all([loadMonthReport(keyA), loadMonthReport(keyB)]);
+      const sA = repA.summary || {};
+      const sB = repB.summary || {};
+
+      const rows = [
+        {
+          label: "Minutos Ouvidos",
+          vA: sA.total_minutes || 0,
+          vB: sB.total_minutes || 0,
+          fmt: (v) => `${fmtNum(v)} min`
+        },
+        {
+          label: "Reproduções Reais",
+          vA: sA.total_plays || 0,
+          vB: sB.total_plays || 0,
+          fmt: (v) => `${fmtNum(v)} plays`
+        },
+        {
+          label: "Artistas Únicos",
+          vA: sA.unique_artists || 0,
+          vB: sB.unique_artists || 0,
+          fmt: (v) => `${fmtNum(v)} artistas`
+        },
+        {
+          label: "Taxa de Repeat",
+          vA: Number(sA.repeat_ratio || 1),
+          vB: Number(sB.repeat_ratio || 1),
+          fmt: (v) => `${v.toFixed(2)}x`
+        }
+      ];
+
+      let winsA = 0;
+      let winsB = 0;
+      rows.forEach((r) => {
+        if (r.vA > r.vB) winsA++;
+        else if (r.vB > r.vA) winsB++;
+      });
+
+      if (els.labCompareBadge) {
+        els.labCompareBadge.textContent =
+          winsA > winsB
+            ? `🏆 ${repA.short_label || repA.label} venceu (${winsA}×${winsB})`
+            : winsB > winsA
+              ? `🏆 ${repB.short_label || repB.label} venceu (${winsB}×${winsA})`
+              : `🤝 Empate técnico (${winsA}×${winsB})`;
+      }
+
+      const topArtA = (repA.top_artists && repA.top_artists[0] && repA.top_artists[0].name) || "—";
+      const topArtB = (repB.top_artists && repB.top_artists[0] && repB.top_artists[0].name) || "—";
+      const topTrkA = (repA.top_tracks && repA.top_tracks[0] && repA.top_tracks[0].name) || "—";
+      const topTrkB = (repB.top_tracks && repB.top_tracks[0] && repB.top_tracks[0].name) || "—";
+
+      const rowsHtml = rows
+        .map((r) => {
+          const maxV = Math.max(1, r.vA, r.vB);
+          const pctA = Math.round((r.vA / maxV) * 100);
+          const pctB = Math.round((r.vB / maxV) * 100);
+          const aWins = r.vA > r.vB;
+          const bWins = r.vB > r.vA;
+          return `
+            <div class="compare-metric-row">
+              <div class="compare-side left ${aWins ? "is-winner" : ""}">
+                <span class="compare-val">${aWins ? "🏆 " : ""}${escapeHtml(r.fmt(r.vA))}</span>
+                <div class="compare-bar-track"><div class="compare-bar-fill" style="width:${pctA}%"></div></div>
+              </div>
+              <div class="compare-center-label">${escapeHtml(r.label)}</div>
+              <div class="compare-side right ${bWins ? "is-winner" : ""}">
+                <span class="compare-val">${bWins ? "🏆 " : ""}${escapeHtml(r.fmt(r.vB))}</span>
+                <div class="compare-bar-track"><div class="compare-bar-fill" style="width:${pctB}%"></div></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      els.labCompareResults.innerHTML = `
+        <div class="compare-duel-grid">${rowsHtml}</div>
+        <div class="compare-champions-row">
+          <div class="champ-box">
+            <span class="mini-label">${escapeHtml(repA.label)} · Líderes</span>
+            <strong>🎤 ${escapeHtml(topArtA)}</strong>
+            <span>🎵 ${escapeHtml(topTrkA)}</span>
+          </div>
+          <div class="champ-box">
+            <span class="mini-label">${escapeHtml(repB.label)} · Líderes</span>
+            <strong>🎤 ${escapeHtml(topArtB)}</strong>
+            <span>🎵 ${escapeHtml(topTrkB)}</span>
+          </div>
+        </div>
+      `;
+    } catch (err) {
+      els.labCompareResults.innerHTML = `<p class="compare-empty">Não foi possível comparar: ${escapeHtml(err.message)}</p>`;
+    }
+  }
+
+  async function refreshMatheusMosaic() {
+    if (!state.currentReport || !els.matheusMosaicCanvas || !window.SpotifyExporter || !window.SpotifyExporter.renderMosaicCanvas) return;
+    if (els.labMosaicStatus) els.labMosaicStatus.textContent = "Renderizando 3×3...";
+    try {
+      await window.SpotifyExporter.renderMosaicCanvas(els.matheusMosaicCanvas, state.currentReport, {
+        theme: state.exportTheme,
+        handle: state.handle
+      });
+      if (els.labMosaicStatus) els.labMosaicStatus.textContent = "1080×1080 HD Pronto";
+    } catch (err) {
+      console.error(err);
+      if (els.labMosaicStatus) els.labMosaicStatus.textContent = "Erro no mosaico";
+    }
   }
 
   function exportMonthCsv(report) {
@@ -1004,6 +1234,7 @@
         state.exportTheme = btn.dataset.theme;
         els.ctrlTheme.querySelectorAll("[data-theme]").forEach((b) => b.classList.toggle("is-active", b === btn));
         refreshPreview();
+        refreshMatheusMosaic();
       });
     });
 
@@ -1068,6 +1299,24 @@
         const sec = qs("estudio-instagram");
         if (sec) sec.scrollIntoView({ behavior: "smooth" });
         refreshPreview();
+      });
+    }
+
+    if (els.compareMonthA) {
+      els.compareMonthA.addEventListener("change", renderMonthComparison);
+    }
+    if (els.compareMonthB) {
+      els.compareMonthB.addEventListener("change", renderMonthComparison);
+    }
+    if (els.btnMatheusRefreshMosaic) {
+      els.btnMatheusRefreshMosaic.addEventListener("click", refreshMatheusMosaic);
+    }
+    if (els.btnMatheusDlMosaic) {
+      els.btnMatheusDlMosaic.addEventListener("click", async () => {
+        if (!state.currentReport || !els.matheusMosaicCanvas) return;
+        await refreshMatheusMosaic();
+        const blob = await window.SpotifyExporter.canvasToBlob(els.matheusMosaicCanvas);
+        triggerDownload(blob, `spotify-${state.currentReport.month}-mosaico-3x3.png`);
       });
     }
   }
@@ -1152,6 +1401,16 @@
     els.btnMatheusDlJson = qs("btn-matheus-dl-json");
     els.btnMatheusDlCsv = qs("btn-matheus-dl-csv");
     els.btnMatheusCoverPlaylist = qs("btn-matheus-cover-playlist");
+    els.labAchievementsBadge = qs("lab-achievements-badge");
+    els.labAchievementsGrid = qs("lab-achievements-grid");
+    els.labCompareBadge = qs("lab-compare-badge");
+    els.compareMonthA = qs("compare-month-a");
+    els.compareMonthB = qs("compare-month-b");
+    els.labCompareResults = qs("lab-compare-results");
+    els.labMosaicStatus = qs("lab-mosaic-status");
+    els.matheusMosaicCanvas = qs("matheus-mosaic-canvas");
+    els.btnMatheusDlMosaic = qs("btn-matheus-dl-mosaic");
+    els.btnMatheusRefreshMosaic = qs("btn-matheus-refresh-mosaic");
   }
 
   async function init() {

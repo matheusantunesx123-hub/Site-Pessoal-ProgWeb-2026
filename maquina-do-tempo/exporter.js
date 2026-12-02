@@ -193,6 +193,70 @@
       accent2: "#60A5FA",
       accentInk: "#041527",
       border: "rgba(56, 189, 248, 0.22)"
+    },
+    polaroid: {
+      id: "polaroid",
+      name: "Polaroid Instax",
+      aesthetic: "polaroid",
+      bg: "#F5F2EB",
+      bgGlow: "rgba(217, 119, 6, 0.06)",
+      bgGlow2: "rgba(180, 83, 9, 0.04)",
+      surface: "#EBE6DB",
+      surface2: "#DFD9CB",
+      ink: "#1F1D1A",
+      muted: "#6B645B",
+      accent: "#C2410C",
+      accent2: "#D97706",
+      accentInk: "#FFFBF5",
+      border: "rgba(31, 29, 26, 0.18)"
+    },
+    golddisc: {
+      id: "golddisc",
+      name: "Disco de Ouro",
+      aesthetic: "golddisc",
+      bg: "#0C0A06",
+      bgGlow: "rgba(234, 179, 8, 0.22)",
+      bgGlow2: "rgba(217, 119, 6, 0.14)",
+      surface: "#17130B",
+      surface2: "#241D10",
+      ink: "#FEF9C3",
+      muted: "#D4AF37",
+      accent: "#FACC15",
+      accent2: "#F59E0B",
+      accentInk: "#1A1202",
+      border: "rgba(212, 175, 55, 0.36)"
+    },
+    gameboy: {
+      id: "gameboy",
+      name: "Gameboy Retrô",
+      aesthetic: "gameboy",
+      bg: "#9BBC0F",
+      bgGlow: "rgba(155, 188, 15, 0.18)",
+      bgGlow2: "rgba(139, 172, 15, 0.14)",
+      surface: "#8BAC0F",
+      surface2: "#7D9E0D",
+      ink: "#0F380F",
+      muted: "#306230",
+      accent: "#0F380F",
+      accent2: "#306230",
+      accentInk: "#9BBC0F",
+      border: "rgba(15, 56, 15, 0.42)"
+    },
+    cinema: {
+      id: "cinema",
+      name: "Ingresso Cinema",
+      aesthetic: "cinema",
+      bg: "#180A0E",
+      bgGlow: "rgba(225, 29, 72, 0.18)",
+      bgGlow2: "rgba(245, 158, 11, 0.14)",
+      surface: "#261117",
+      surface2: "#341820",
+      ink: "#FDF2E9",
+      muted: "#E2B59F",
+      accent: "#F59E0B",
+      accent2: "#FB7185",
+      accentInk: "#1B090D",
+      border: "rgba(245, 158, 11, 0.32)"
     }
   };
 
@@ -591,6 +655,180 @@
     ctx.restore();
   }
 
+  function drawPolaroidDecorations(ctx, W, H, theme) {
+    ctx.save();
+    // Moldura externa de papel fotográfico instantâneo
+    ctx.fillStyle = "#FDFBF7";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(31, 29, 26, 0.12)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(22, 22, W - 44, H - 44);
+
+    // Área interna da foto (com borda inferior maior estilo Polaroid)
+    const frameX = 44;
+    const frameY = 48;
+    const frameW = W - 88;
+    const frameH = H - (H > 1600 ? 180 : 126);
+    fillRoundRect(ctx, frameX, frameY, frameW, frameH, 8, theme.bg, "rgba(31, 29, 26, 0.16)");
+
+    // Fita adesiva washi translúcida inclinada no topo central
+    ctx.save();
+    ctx.translate(W / 2, 36);
+    ctx.rotate(-0.045);
+    ctx.fillStyle = "rgba(217, 119, 6, 0.24)";
+    ctx.fillRect(-95, -18, 190, 36);
+    ctx.strokeStyle = "rgba(180, 83, 9, 0.25)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-95, -18, 190, 36);
+    ctx.restore();
+
+    // Carimbo digital 35mm quartz âmbar no canto superior direito
+    ctx.font = '700 16px "JetBrains Mono", monospace';
+    ctx.fillStyle = "rgba(234, 88, 12, 0.85)";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    const nowY = String(new Date().getFullYear()).slice(-2);
+    ctx.fillText(`'${nowY} 35MM FILM · ISO 400`, W - 66, 30);
+    ctx.restore();
+  }
+
+  function drawGoldDiscDecorations(ctx, W, H, theme) {
+    ctx.save();
+    // Vinil dourado metálico gigante no canto superior direito
+    const cx = W - 90;
+    const cy = 110;
+    const outerR = 230;
+    const discGrad = ctx.createRadialGradient(cx - 40, cy - 40, 20, cx, cy, outerR);
+    discGrad.addColorStop(0, "rgba(254, 240, 138, 0.22)");
+    discGrad.addColorStop(0.45, "rgba(212, 175, 55, 0.14)");
+    discGrad.addColorStop(0.8, "rgba(161, 98, 7, 0.10)");
+    discGrad.addColorStop(1, "rgba(212, 175, 55, 0.02)");
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+    ctx.fillStyle = discGrad;
+    ctx.fill();
+
+    // Ranhuras concêntricas do disco de ouro
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.14)";
+    ctx.lineWidth = 1;
+    for (let r = 68; r < outerR; r += 9) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // Miolo do disco
+    ctx.beginPath();
+    ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(212, 175, 55, 0.26)";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+    ctx.fillStyle = theme.bg;
+    ctx.fill();
+
+    // Moldura dupla de certificado em latão dourado
+    ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, 26, 26, W - 52, H - 52, 16);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(254, 240, 138, 0.22)";
+    ctx.lineWidth = 1;
+    roundRectPath(ctx, 36, 36, W - 72, H - 72, 10);
+    ctx.stroke();
+
+    // Selo superior esquerdo
+    ctx.font = '700 12px "JetBrains Mono", monospace';
+    ctx.fillStyle = theme.muted;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("★ CERTIFICADO OFICIAL · DISCO DE OURO", 66, 52);
+    ctx.restore();
+  }
+
+  function drawGameboyDecorations(ctx, W, H, theme) {
+    ctx.save();
+    // Moldura externa cinza chumbo estilo tela Gameboy DMG
+    ctx.strokeStyle = "#306230";
+    ctx.lineWidth = 18;
+    ctx.strokeRect(14, 14, W - 28, H - 28);
+    ctx.strokeStyle = "#0F380F";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(26, 26, W - 52, H - 52);
+
+    // Grade sutil de pixels LCD 8-bit
+    ctx.fillStyle = "rgba(15, 56, 15, 0.045)";
+    for (let y = 32; y < H - 32; y += 6) {
+      ctx.fillRect(30, y, W - 60, 1);
+    }
+    for (let x = 32; x < W - 32; x += 6) {
+      ctx.fillRect(x, 30, 1, H - 60);
+    }
+
+    // LED vermelho "BATTERY" clássico no canto superior esquerdo
+    ctx.beginPath();
+    ctx.arc(54, 48, 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#DC2626";
+    ctx.fill();
+    ctx.strokeStyle = "#0F380F";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.font = '700 12px "JetBrains Mono", monospace';
+    ctx.fillStyle = "#0F380F";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("BATTERY · DOT MATRIX WITH STEREO SOUND", 68, 48);
+
+    ctx.textAlign = "right";
+    ctx.fillText("8-BIT CART", W - 46, 48);
+    ctx.restore();
+  }
+
+  function drawCinemaDecorations(ctx, W, H, theme) {
+    ctx.save();
+    // Borda externa dourada de ingresso vintage
+    ctx.strokeStyle = theme.border;
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, 28, 28, W - 56, H - 56, 18);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.16)";
+    ctx.lineWidth = 1;
+    roundRectPath(ctx, 38, 38, W - 76, H - 76, 12);
+    ctx.stroke();
+
+    // Recortes semicirculares laterais (canhoto de ingresso)
+    const cutY = H - (H > 1600 ? 218 : 148);
+    const cutR = 26;
+    ctx.fillStyle = "#080405";
+    ctx.beginPath();
+    ctx.arc(28, cutY, cutR, -Math.PI / 2, Math.PI / 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(W - 28, cutY, cutR, Math.PI / 2, -Math.PI / 2);
+    ctx.fill();
+
+    // Linha perfurada de destaque do canhoto
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.42)";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([9, 8]);
+    ctx.beginPath();
+    ctx.moveTo(28 + cutR + 8, cutY);
+    ctx.lineTo(W - 28 - cutR - 8, cutY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Metadados de estreia no topo
+    ctx.font = '700 12px "JetBrains Mono", monospace';
+    ctx.fillStyle = theme.accent;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("★ ADMIT ONE · SESSÃO ESPECIAL IMAX", 66, 52);
+    ctx.textAlign = "right";
+    ctx.fillStyle = theme.muted;
+    ctx.fillText("SALA 01 · FILA A · ASSENTO 07", W - 66, 52);
+    ctx.restore();
+  }
+
   function drawBackground(ctx, W, H, theme) {
     ctx.fillStyle = theme.bg;
     ctx.fillRect(0, 0, W, H);
@@ -618,6 +856,14 @@
       drawGazetteDecorations(ctx, W, H, theme);
     } else if (theme.aesthetic === "receipt") {
       drawZigZagEdges(ctx, W, H, 14);
+    } else if (theme.aesthetic === "polaroid") {
+      drawPolaroidDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "golddisc") {
+      drawGoldDiscDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "gameboy") {
+      drawGameboyDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "cinema") {
+      drawCinemaDecorations(ctx, W, H, theme);
     } else {
       ctx.strokeStyle = theme.border;
       ctx.lineWidth = 1.5;
@@ -732,6 +978,46 @@
       ctx.font = isStory ? '700 14px "Georgia", serif' : '700 12px "Georgia", serif';
       ctx.fillStyle = theme.ink;
       ctx.fillText("✦ CRÔNICA EDITADA POR MATHEUS ANTUNES · @Antuness.matheus ✦", W / 2, badgeY + badgeH / 2);
+    } else if (theme.aesthetic === "polaroid") {
+      const badgeY = bottomY + (isStory ? 44 : 28);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = isStory ? 'italic 700 20px "Georgia", serif' : 'italic 700 17px "Georgia", serif';
+      ctx.fillStyle = theme.ink;
+      ctx.fillText("Criado por Matheus Antunes · @Antuness.matheus", W / 2, badgeY);
+    } else if (theme.aesthetic === "golddisc") {
+      const badgeW = isStory ? 560 : 500;
+      const badgeH = isStory ? 56 : 46;
+      const badgeY = bottomY + (isStory ? 24 : 16);
+      const badgeX = (W - badgeW) / 2;
+      fillRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 6, "#241D10", "#D4AF37");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = isStory ? '700 14px "JetBrains Mono", monospace' : '700 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = "#FACC15";
+      ctx.fillText("★ CERTIFICADO POR MATHEUS ANTUNES · @Antuness.matheus ★", W / 2, badgeY + badgeH / 2);
+    } else if (theme.aesthetic === "gameboy") {
+      const badgeW = isStory ? 560 : 500;
+      const badgeH = isStory ? 52 : 44;
+      const badgeY = bottomY + (isStory ? 24 : 16);
+      const badgeX = (W - badgeW) / 2;
+      fillRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 2, "#0F380F", "#0F380F");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = isStory ? '700 14px "JetBrains Mono", monospace' : '700 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = "#9BBC0F";
+      ctx.fillText("PLAYER 1: MATHEUS ANTUNES · @Antuness.matheus", W / 2, badgeY + badgeH / 2);
+    } else if (theme.aesthetic === "cinema") {
+      const badgeW = isStory ? 560 : 500;
+      const badgeH = isStory ? 54 : 44;
+      const badgeY = bottomY + (isStory ? 24 : 16);
+      const badgeX = (W - badgeW) / 2;
+      fillRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 8, "#261117", "#F59E0B");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = isStory ? '700 14px "JetBrains Mono", monospace' : '700 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = "#F59E0B";
+      ctx.fillText("🎬 DIREÇÃO: MATHEUS ANTUNES · IG @Antuness.matheus", W / 2, badgeY + badgeH / 2);
     } else {
       const badgeW = isStory ? 520 : 470;
       const badgeH = isStory ? 60 : 48;
@@ -1712,6 +1998,117 @@
     return new Blob([...localParts, ...centralParts, endRecord], { type: "application/zip" });
   }
 
+  async function renderMosaicCanvas(canvas, report, options = {}) {
+    const W = 1080;
+    const H = 1080;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const theme = THEMES[options.theme] || THEMES.prensa;
+
+    drawBackground(ctx, W, H, theme);
+
+    // Coleta até 9 capas únicas de álbuns / faixas / artistas
+    const seen = new Set();
+    const tiles = [];
+    const pushItem = (imgUrl, title, subtitle) => {
+      if (!imgUrl || seen.has(imgUrl) || tiles.length >= 9) return;
+      seen.add(imgUrl);
+      tiles.push({ imgUrl, title: title || "", subtitle: subtitle || "" });
+    };
+
+    (report.top_albums || []).forEach((al) => pushItem(al.image, al.name, al.artist_name));
+    (report.top_tracks || []).forEach((t) => pushItem(t.album && t.album.image, t.name, t.artist_names));
+    (report.top_artists || []).forEach((a) => pushItem(a.image, a.name, "Artista"));
+
+    const loaded = await Promise.all(tiles.map((t) => loadImageSafe(t.imgUrl)));
+
+    // Header
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = theme.muted;
+    ctx.font = '600 17px "JetBrains Mono", monospace';
+    ctx.fillText("MOSAICO SONORO · 3×3 CAPAS DO MÊS", 64, 68);
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = '700 42px "Fraunces", Georgia, serif';
+    ctx.fillText(report.label || "Mês Musical", 64, 114);
+
+    // Grid 3×3
+    const gridSize = 768;
+    const startX = (W - gridSize) / 2;
+    const startY = 158;
+    const gap = 12;
+    const cellSize = Math.floor((gridSize - gap * 2) / 3);
+
+    for (let idx = 0; idx < 9; idx++) {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const x = startX + col * (cellSize + gap);
+      const y = startY + row * (cellSize + gap);
+      const tile = tiles[idx];
+      const img = loaded[idx];
+
+      if (img) {
+        ctx.save();
+        roundRectPath(ctx, x, y, cellSize, cellSize, 14);
+        ctx.clip();
+        const scale = Math.max(cellSize / img.width, cellSize / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, x + (cellSize - dw) / 2, y + (cellSize - dh) / 2, dw, dh);
+
+        // Gradiente discreto no rodapé da capa com número do ranking
+        const grad = ctx.createLinearGradient(x, y + cellSize - 64, x, y + cellSize);
+        grad.addColorStop(0, "rgba(0,0,0,0)");
+        grad.addColorStop(1, "rgba(0,0,0,0.78)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y + cellSize - 64, cellSize, 64);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "bottom";
+        const shortTitle = tile.title.length > 22 ? tile.title.slice(0, 21) + "…" : tile.title;
+        ctx.fillText(`#${idx + 1} ${shortTitle}`, x + 12, y + cellSize - 10);
+        ctx.restore();
+
+        ctx.strokeStyle = theme.border;
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, x, y, cellSize, cellSize, 14);
+        ctx.stroke();
+      } else {
+        fillRoundRect(ctx, x, y, cellSize, cellSize, 14, theme.surface, theme.border);
+        ctx.fillStyle = theme.muted;
+        ctx.font = '700 26px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`#${idx + 1}`, x + cellSize / 2, y + cellSize / 2);
+      }
+    }
+
+    // Rodapé com créditos oficiais
+    const footerY = 982;
+    ctx.strokeStyle = theme.border;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(64, footerY - 34);
+    ctx.lineTo(W - 64, footerY - 34);
+    ctx.stroke();
+
+    const handle = (options.handle || "@Antuness.matheus").trim();
+    ctx.fillStyle = theme.ink;
+    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(handle, 64, footerY);
+
+    ctx.fillStyle = theme.accent;
+    ctx.font = '700 16px "JetBrains Mono", monospace';
+    ctx.textAlign = "right";
+    ctx.fillText("✦ CRIADO POR MATHEUS ANTUNES · @Antuness.matheus", W - 64, footerY);
+  }
+
   const CAROUSEL_SLIDES = [
     { key: "capa", label: "01_capa", title: "SLIDE 01/05" },
     { key: "artistas", label: "02_artistas", title: "SLIDE 02/05" },
@@ -1724,6 +2121,7 @@
     THEMES,
     CAROUSEL_SLIDES,
     renderInstagramCanvas,
+    renderMosaicCanvas,
     canvasToBlob,
     buildZipBlob
   };

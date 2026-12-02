@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261201b" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
@@ -379,7 +379,63 @@
             </div>
           </article>
 
-          <!-- Card 3: Ferramentas Pro de Exportação & Automação -->
+          <!-- Card 3: Conquistas & Troféus Musicais do Mês -->
+          <article class="panel-card lab-card span-2" id="lab-achievements-card">
+            <div class="panel-header">
+              <h3>🏆 Conquistas &amp; Troféus do Mês</h3>
+              <span class="mono-badge green" id="lab-achievements-badge">—</span>
+            </div>
+            <div class="achievements-grid" id="lab-achievements-grid"></div>
+          </article>
+
+          <!-- Card 4: Batalha / Comparador de 2 Meses -->
+          <article class="panel-card lab-card span-2" id="lab-compare-card">
+            <div class="panel-header">
+              <h3>⚔️ Batalha de Meses (Comparativo Lado a Lado)</h3>
+              <span class="mono-badge amber" id="lab-compare-badge">Escolha 2 meses</span>
+            </div>
+            <div class="compare-controls">
+              <div class="compare-select-wrap">
+                <label class="control-label" for="compare-month-a">Mês A</label>
+                <select id="compare-month-a" class="text-input select-input"></select>
+              </div>
+              <div class="compare-vs-badge" aria-hidden="true">VS</div>
+              <div class="compare-select-wrap">
+                <label class="control-label" for="compare-month-b">Mês B</label>
+                <select id="compare-month-b" class="text-input select-input"></select>
+              </div>
+            </div>
+            <div class="compare-results" id="lab-compare-results"></div>
+          </article>
+
+          <!-- Card 5: Mosaico de Capas 3×3 (1080x1080 PNG) -->
+          <article class="panel-card lab-card span-2" id="lab-mosaic-card">
+            <div class="panel-header">
+              <h3>🖼️ Mosaico de Capas 3×3 (1080×1080 HD)</h3>
+              <span class="mono-badge" id="lab-mosaic-status">Pronto</span>
+            </div>
+            <div class="mosaic-layout">
+              <div class="mosaic-preview-box">
+                <canvas id="matheus-mosaic-canvas" width="1080" height="1080" aria-label="Mosaico 3x3 de capas do mês"></canvas>
+              </div>
+              <div class="mosaic-info-box">
+                <h4>Colagem oficial das 9 capas do seu mês</h4>
+                <p>
+                  Monta automaticamente um mosaico 3×3 em <strong>1080×1080 px</strong> com as capas dos seus Top Álbuns e Músicas, acompanhando o tema visual selecionado no estúdio e já com sua assinatura <code>@Antuness.matheus</code>.
+                </p>
+                <div class="mosaic-actions">
+                  <button type="button" class="btn btn-primary" id="btn-matheus-dl-mosaic">
+                    Baixar Mosaico 3×3 (PNG)
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-matheus-refresh-mosaic">
+                    Sincronizar com Tema Atual
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Ferramentas Pro de Exportação & Automação -->
           <article class="panel-card lab-card span-2" id="lab-tools-card">
             <div class="panel-header">
               <h3>Ferramentas Pro do Proprietário</h3>
@@ -516,6 +572,22 @@
                   <span class="swatch-pair"><i style="background:#090D16"></i><i style="background:#38BDF8"></i></span>
                   <span>Midnight Blue</span>
                 </button>
+                <button type="button" class="theme-btn" data-theme="polaroid">
+                  <span class="swatch-pair"><i style="background:#F5F2EB"></i><i style="background:#C2410C"></i></span>
+                  <span>📸 Polaroid Instax</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="golddisc">
+                  <span class="swatch-pair"><i style="background:#0C0A06"></i><i style="background:#FACC15"></i></span>
+                  <span>💿 Disco de Ouro</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="gameboy">
+                  <span class="swatch-pair"><i style="background:#9BBC0F"></i><i style="background:#0F380F"></i></span>
+                  <span>🕹️ Gameboy Retrô</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="cinema">
+                  <span class="swatch-pair"><i style="background:#180A0E"></i><i style="background:#F59E0B"></i></span>
+                  <span>🎬 Ingresso Cinema</span>
+                </button>
               </div>
             </div>
 
@@ -609,7 +681,7 @@
     </div>
   </footer>
 
-  <script src="./exporter.js"></script>
-  <script src="./app.js"></script>
+  <script src="./exporter.js?v=20261201b"></script>
+  <script src="./app.js?v=20261201b"></script>
 </body>
 </html>
