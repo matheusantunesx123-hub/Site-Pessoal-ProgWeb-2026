@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T23:51:10.464799+00:00",
+  "updated_at": "2026-12-07T05:52:45.728437+00:00",
   "top_artists": [
     {
       "id": "6BXiBj4eAZsiynbcmSRHUs",
@@ -535,6 +535,59 @@
     }
   ],
   "recently_played": [
+    {
+      "id": "5tYGcyOLzgmwKomShRjjDb",
+      "name": "Resenha dos Amigos 1.0 ( Especial )",
+      "url": "https://open.spotify.com/track/5tYGcyOLzgmwKomShRjjDb",
+      "artists": [
+        {
+          "id": "7gIeuq2qBfYhO1budb6TSQ",
+          "name": "DG e Batidão Stronda",
+          "url": "https://open.spotify.com/artist/7gIeuq2qBfYhO1budb6TSQ"
+        },
+        {
+          "id": "7ub8q6QONytBzB5nEuq2te",
+          "name": "Iguzin",
+          "url": "https://open.spotify.com/artist/7ub8q6QONytBzB5nEuq2te"
+        },
+        {
+          "id": "29u3JaZVRn9ICRK7M82Ynr",
+          "name": "DLIMA7",
+          "url": "https://open.spotify.com/artist/29u3JaZVRn9ICRK7M82Ynr"
+        },
+        {
+          "id": "1kq4buzqp7pWWozhbc1vOg",
+          "name": "Bernardo Gomes",
+          "url": "https://open.spotify.com/artist/1kq4buzqp7pWWozhbc1vOg"
+        },
+        {
+          "id": "4o3iHfv6VQMClnSGkieKh5",
+          "name": "Davi Motta",
+          "url": "https://open.spotify.com/artist/4o3iHfv6VQMClnSGkieKh5"
+        },
+        {
+          "id": "1LkRepfjV4zoEgl8IopZtX",
+          "name": "Sofia Reis",
+          "url": "https://open.spotify.com/artist/1LkRepfjV4zoEgl8IopZtX"
+        },
+        {
+          "id": "3IGD9W9i4JwkWkGSRH6tND",
+          "name": "Ana Liz",
+          "url": "https://open.spotify.com/artist/3IGD9W9i4JwkWkGSRH6tND"
+        },
+        {
+          "id": "1n4E2Ua058VwEmX9oC4B7Y",
+          "name": "Camila Miranda",
+          "url": "https://open.spotify.com/artist/1n4E2Ua058VwEmX9oC4B7Y"
+        }
+      ],
+      "album": {
+        "name": "Resenha dos Amigos 1.0 ( Especial )",
+        "image": "https://i.scdn.co/image/ab67616d0000b273d64e50773b7375f043479a88"
+      },
+      "duration_ms": 269988,
+      "played_at": "2026-12-07T00:49:06.190Z"
+    },
     {
       "id": "5tYGcyOLzgmwKomShRjjDb",
       "name": "Resenha dos Amigos 1.0 ( Especial )",
@@ -1806,34 +1859,6 @@
       },
       "duration_ms": 131061,
       "played_at": "2026-12-05T20:23:15.928Z"
-    },
-    {
-      "id": "5TE7Y9ycqyglDqKPEriXdR",
-      "name": "A Distância Tá Maltratando",
-      "url": "https://open.spotify.com/track/5TE7Y9ycqyglDqKPEriXdR",
-      "artists": [
-        {
-          "id": "3Nipsl6GVwwGyeAk0J29C6",
-          "name": "MC G15",
-          "url": "https://open.spotify.com/artist/3Nipsl6GVwwGyeAk0J29C6"
-        },
-        {
-          "id": "3shPgAzHMyRwWOkXeoWKeB",
-          "name": "MC Bruninho",
-          "url": "https://open.spotify.com/artist/3shPgAzHMyRwWOkXeoWKeB"
-        },
-        {
-          "id": "7gIeuq2qBfYhO1budb6TSQ",
-          "name": "DG e Batidão Stronda",
-          "url": "https://open.spotify.com/artist/7gIeuq2qBfYhO1budb6TSQ"
-        }
-      ],
-      "album": {
-        "name": "A Distância Tá Maltratando",
-        "image": "https://i.scdn.co/image/ab67616d0000b273351e982c49b8c79bf66e7c66"
-      },
-      "duration_ms": 167717,
-      "played_at": "2026-12-05T20:21:13.846Z"
     }
   ]
 }
