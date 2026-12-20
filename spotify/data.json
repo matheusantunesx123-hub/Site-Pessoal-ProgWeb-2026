@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T16:43:24.988133+00:00",
+  "updated_at": "2026-12-20T21:00:12.077114+00:00",
   "top_artists": [
     {
       "id": "6BXiBj4eAZsiynbcmSRHUs",
@@ -565,6 +565,42 @@
     }
   ],
   "recently_played": [
+    {
+      "id": "1ff8lsrJ2kuZuofMw81EQo",
+      "name": "Save a Prayer - 2009 Remaster",
+      "url": "https://open.spotify.com/track/1ff8lsrJ2kuZuofMw81EQo",
+      "artists": [
+        {
+          "id": "0lZoBs4Pzo7R89JM9lxwoT",
+          "name": "Duran Duran",
+          "url": "https://open.spotify.com/artist/0lZoBs4Pzo7R89JM9lxwoT"
+        }
+      ],
+      "album": {
+        "name": "Rio (Collector's Edition)",
+        "image": "https://i.scdn.co/image/ab67616d0000b27316c75e2dd2654d7d03f2c556"
+      },
+      "duration_ms": 333306,
+      "played_at": "2026-12-20T20:57:35.501Z"
+    },
+    {
+      "id": "4WCDSDVpgcxtjT9iT8TMGt",
+      "name": "Cowboys and Angels - 2010 Remastered Version",
+      "url": "https://open.spotify.com/track/4WCDSDVpgcxtjT9iT8TMGt",
+      "artists": [
+        {
+          "id": "19ra5tSw0tWufvUp8GotLo",
+          "name": "George Michael",
+          "url": "https://open.spotify.com/artist/19ra5tSw0tWufvUp8GotLo"
+        }
+      ],
+      "album": {
+        "name": "Ladies & Gentlemen",
+        "image": "https://i.scdn.co/image/ab67616d0000b273813629baee66b2ec5f90ebee"
+      },
+      "duration_ms": 434866,
+      "played_at": "2026-12-20T20:51:36.143Z"
+    },
     {
       "id": "7CNB3gJSRb4NEVRe3mwiur",
       "name": "Sai Solidão",
@@ -1643,57 +1679,6 @@
       },
       "duration_ms": 136615,
       "played_at": "2026-12-20T03:04:31.120Z"
-    },
-    {
-      "id": "0oKdsMglh1dTsX4nrkURMX",
-      "name": "Rua do Ouro",
-      "url": "https://open.spotify.com/track/0oKdsMglh1dTsX4nrkURMX",
-      "artists": [
-        {
-          "id": "2Zs8oC4IDwNcanf2QU8jkM",
-          "name": "Dj Brenno Paixão",
-          "url": "https://open.spotify.com/artist/2Zs8oC4IDwNcanf2QU8jkM"
-        },
-        {
-          "id": "0xXEI1dXDaCOmkIPNYtPWF",
-          "name": "Mac Júlia",
-          "url": "https://open.spotify.com/artist/0xXEI1dXDaCOmkIPNYtPWF"
-        },
-        {
-          "id": "60ArvoSDGNI2WPhezAqz6u",
-          "name": "MC Rica",
-          "url": "https://open.spotify.com/artist/60ArvoSDGNI2WPhezAqz6u"
-        },
-        {
-          "id": "5O2vMwEiTxszw0kbhYKVAU",
-          "name": "SAM SAM",
-          "url": "https://open.spotify.com/artist/5O2vMwEiTxszw0kbhYKVAU"
-        }
-      ],
-      "album": {
-        "name": "Rua do Ouro",
-        "image": "https://i.scdn.co/image/ab67616d0000b27383c9c9bef3b376b176c575ba"
-      },
-      "duration_ms": 136615,
-      "played_at": "2026-12-20T03:02:09.036Z"
-    },
-    {
-      "id": "78cj9M7Ax1yDruYM5QeG39",
-      "name": "Porta-Retrato",
-      "url": "https://open.spotify.com/track/78cj9M7Ax1yDruYM5QeG39",
-      "artists": [
-        {
-          "id": "6zpNfYJcPavd1pqLXKiSvl",
-          "name": "Edson & Hudson",
-          "url": "https://open.spotify.com/artist/6zpNfYJcPavd1pqLXKiSvl"
-        }
-      ],
-      "album": {
-        "name": "O Chão Vai Tremer",
-        "image": "https://i.scdn.co/image/ab67616d0000b273ad41e834e69873aae091ae45"
-      },
-      "duration_ms": 212186,
-      "played_at": "2026-12-20T02:55:19.221Z"
     }
   ]
 }
