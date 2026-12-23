@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T12:59:48.109798+00:00",
+  "updated_at": "2026-12-23T22:30:17.212702+00:00",
   "top_artists": [
     {
       "id": "6BXiBj4eAZsiynbcmSRHUs",
@@ -565,6 +565,24 @@
     }
   ],
   "recently_played": [
+    {
+      "id": "0TSmhMPE1ANYfqeJZDYRLH",
+      "name": "Across The Pond Friend - Live at Bush Hall",
+      "url": "https://open.spotify.com/track/0TSmhMPE1ANYfqeJZDYRLH",
+      "artists": [
+        {
+          "id": "3PP6ghmOlDl2jaKaH0avUN",
+          "name": "Black Country, New Road",
+          "url": "https://open.spotify.com/artist/3PP6ghmOlDl2jaKaH0avUN"
+        }
+      ],
+      "album": {
+        "name": "Live at Bush Hall",
+        "image": "https://i.scdn.co/image/ab67616d0000b27386dbae5c41fc2b87cb08760d"
+      },
+      "duration_ms": 225920,
+      "played_at": "2026-12-23T13:18:58.538Z"
+    },
     {
       "id": "1sT5Wh3SVv6nhs7lgPEnkl",
       "name": "Sunglasses",
@@ -1501,29 +1519,6 @@
       },
       "duration_ms": 294862,
       "played_at": "2026-12-22T12:26:30.422Z"
-    },
-    {
-      "id": "3mssXFMecJ2FvORVzVnRgk",
-      "name": "Volte Sempre",
-      "url": "https://open.spotify.com/track/3mssXFMecJ2FvORVzVnRgk",
-      "artists": [
-        {
-          "id": "7Eli9jWjQ5F1d06clIH46R",
-          "name": "Danny Bond",
-          "url": "https://open.spotify.com/artist/7Eli9jWjQ5F1d06clIH46R"
-        },
-        {
-          "id": "1GA8PoLYhHREPKuYYB5A3B",
-          "name": "Potyguara Bardo",
-          "url": "https://open.spotify.com/artist/1GA8PoLYhHREPKuYYB5A3B"
-        }
-      ],
-      "album": {
-        "name": "Caceteira",
-        "image": "https://i.scdn.co/image/ab67616d0000b27362260144f8a3c6604dafdf34"
-      },
-      "duration_ms": 172366,
-      "played_at": "2026-12-22T12:21:44.555Z"
     }
   ]
 }
