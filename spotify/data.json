@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T04:40:12.185008+00:00",
+  "updated_at": "2026-12-24T13:07:31.076462+00:00",
   "top_artists": [
     {
       "id": "6BXiBj4eAZsiynbcmSRHUs",
@@ -565,6 +565,42 @@
     }
   ],
   "recently_played": [
+    {
+      "id": "5DN7LROd7Tio5pG9PgFzj2",
+      "name": "Meu Pisêro",
+      "url": "https://open.spotify.com/track/5DN7LROd7Tio5pG9PgFzj2",
+      "artists": [
+        {
+          "id": "2QLSJqqGIstNbO6nYRR16o",
+          "name": "DUDA BEAT",
+          "url": "https://open.spotify.com/artist/2QLSJqqGIstNbO6nYRR16o"
+        }
+      ],
+      "album": {
+        "name": "Te Amo Lá Fora",
+        "image": "https://i.scdn.co/image/ab67616d0000b27320adef84e2223115a7380282"
+      },
+      "duration_ms": 199813,
+      "played_at": "2026-12-24T10:03:33.109Z"
+    },
+    {
+      "id": "06XkIBzL1lJdDWbS0UkHWc",
+      "name": "Tudo Ou Nada",
+      "url": "https://open.spotify.com/track/06XkIBzL1lJdDWbS0UkHWc",
+      "artists": [
+        {
+          "id": "3EWwR3BxuCaiYKniPGDjE7",
+          "name": "Majur",
+          "url": "https://open.spotify.com/artist/3EWwR3BxuCaiYKniPGDjE7"
+        }
+      ],
+      "album": {
+        "name": "ARRISCA",
+        "image": "https://i.scdn.co/image/ab67616d0000b2732250529ebdecd74b0922d63a"
+      },
+      "duration_ms": 248571,
+      "played_at": "2026-12-24T10:01:48.808Z"
+    },
     {
       "id": "2ltHN1EsTlBvfIlC7e0XRL",
       "name": "Dois Rios",
@@ -1463,47 +1499,6 @@
       },
       "duration_ms": 104571,
       "played_at": "2026-12-22T12:56:24.855Z"
-    },
-    {
-      "id": "6LGom8yyjuLOyRvWYI0ZAn",
-      "name": "Pedacinho do Céu",
-      "url": "https://open.spotify.com/track/6LGom8yyjuLOyRvWYI0ZAn",
-      "artists": [
-        {
-          "id": "4MavQ0I0q9aAXj0mErfkqC",
-          "name": "Luísa e os Alquimistas",
-          "url": "https://open.spotify.com/artist/4MavQ0I0q9aAXj0mErfkqC"
-        },
-        {
-          "id": "7CsVgmYd9DmB7PiCm93Ccb",
-          "name": "LEOA",
-          "url": "https://open.spotify.com/artist/7CsVgmYd9DmB7PiCm93Ccb"
-        }
-      ],
-      "album": {
-        "name": "Elixir",
-        "image": "https://i.scdn.co/image/ab67616d0000b27319a0d2655e8adfe9f869ae50"
-      },
-      "duration_ms": 174646,
-      "played_at": "2026-12-22T12:54:49.283Z"
-    },
-    {
-      "id": "6XXmd7GTWtUVSWCx6eR8mk",
-      "name": "DÓI DEMAIS",
-      "url": "https://open.spotify.com/track/6XXmd7GTWtUVSWCx6eR8mk",
-      "artists": [
-        {
-          "id": "0gfL54JIv5ufwbMZC61ZGf",
-          "name": "Jup do Bairro",
-          "url": "https://open.spotify.com/artist/0gfL54JIv5ufwbMZC61ZGf"
-        }
-      ],
-      "album": {
-        "name": "Juízo Final",
-        "image": "https://i.scdn.co/image/ab67616d0000b2739c4b78cafea27bc1682bbbe7"
-      },
-      "duration_ms": 208593,
-      "played_at": "2026-12-22T12:51:46.624Z"
     }
   ]
 }
