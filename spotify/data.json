@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T03:58:33.723404+00:00",
+  "updated_at": "2026-12-27T12:34:09.186191+00:00",
   "top_artists": [
     {
       "id": "6BXiBj4eAZsiynbcmSRHUs",
@@ -26,16 +26,16 @@
       "image": "https://i.scdn.co/image/ab6761610000e5ebb99cacf8acd5378206767261"
     },
     {
-      "id": "5kn7l4yaJxtNhj583LmL9L",
-      "name": "Gaby Amarantos",
-      "url": "https://open.spotify.com/artist/5kn7l4yaJxtNhj583LmL9L",
-      "image": "https://i.scdn.co/image/ab6761610000e5eba757019bb21ae2efb3407562"
-    },
-    {
       "id": "6Kps94g1Npexh3LrinIOvC",
       "name": "Calcinha Preta",
       "url": "https://open.spotify.com/artist/6Kps94g1Npexh3LrinIOvC",
       "image": "https://i.scdn.co/image/ab6761610000e5ebdd75359bbc82768f97b71b26"
+    },
+    {
+      "id": "5kn7l4yaJxtNhj583LmL9L",
+      "name": "Gaby Amarantos",
+      "url": "https://open.spotify.com/artist/5kn7l4yaJxtNhj583LmL9L",
+      "image": "https://i.scdn.co/image/ab6761610000e5eba757019bb21ae2efb3407562"
     },
     {
       "id": "1rdXEdH8SRIqbuTbzQzd93",
@@ -86,6 +86,12 @@
       "image": "https://i.scdn.co/image/ab6761610000e5ebdf680c991c829899faf1283c"
     },
     {
+      "id": "1U1el3k54VvEUzo3ybLPlM",
+      "name": "Kali Uchis",
+      "url": "https://open.spotify.com/artist/1U1el3k54VvEUzo3ybLPlM",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb37cfef7964da2f1b983b0279"
+    },
+    {
       "id": "6qqNVTkY8uBg9cP3Jd7DAH",
       "name": "Billie Eilish",
       "url": "https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH",
@@ -102,12 +108,6 @@
       "name": "Mon Laferte",
       "url": "https://open.spotify.com/artist/4boI7bJtmB1L3b1cuL75Zr",
       "image": "https://i.scdn.co/image/ab6761610000e5eb084908d5e330d10976c6fc2c"
-    },
-    {
-      "id": "1U1el3k54VvEUzo3ybLPlM",
-      "name": "Kali Uchis",
-      "url": "https://open.spotify.com/artist/1U1el3k54VvEUzo3ybLPlM",
-      "image": "https://i.scdn.co/image/ab6761610000e5eb37cfef7964da2f1b983b0279"
     },
     {
       "id": "5SVFuUaS3BKAdJs6I8rVa4",
@@ -530,6 +530,23 @@
       "duration_ms": 297090
     },
     {
+      "id": "4zVlul17Z9SGqwgmbwm10Z",
+      "name": "Encostar na Tua",
+      "url": "https://open.spotify.com/track/4zVlul17Z9SGqwgmbwm10Z",
+      "artists": [
+        {
+          "id": "4HP9KltldfmkH2M2pQozzN",
+          "name": "Ana Carolina",
+          "url": "https://open.spotify.com/artist/4HP9KltldfmkH2M2pQozzN"
+        }
+      ],
+      "album": {
+        "name": "Estampado",
+        "image": "https://i.scdn.co/image/ab67616d0000b27346d463fd499066713e125745"
+      },
+      "duration_ms": 251426
+    },
+    {
       "id": "0YrH15XcTh2Kf3re3yubZ5",
       "name": "Metade Da Metade",
       "url": "https://open.spotify.com/track/0YrH15XcTh2Kf3re3yubZ5",
@@ -545,26 +562,45 @@
         "image": "https://i.scdn.co/image/ab67616d0000b273e19ed21072cb039bb83c8f26"
       },
       "duration_ms": 184659
-    },
-    {
-      "id": "3gojFWZfp7TXkLZyKFHmSA",
-      "name": "Motor - Ao Vivo",
-      "url": "https://open.spotify.com/track/3gojFWZfp7TXkLZyKFHmSA",
-      "artists": [
-        {
-          "id": "1b8kpp4DUwt1hWaxTiWQhD",
-          "name": "Gal Costa",
-          "url": "https://open.spotify.com/artist/1b8kpp4DUwt1hWaxTiWQhD"
-        }
-      ],
-      "album": {
-        "name": "A Pele do Futuro Ao Vivo",
-        "image": "https://i.scdn.co/image/ab67616d0000b273a7883ff2a8ebe2a205dc7e55"
-      },
-      "duration_ms": 262424
     }
   ],
   "recently_played": [
+    {
+      "id": "4WCDSDVpgcxtjT9iT8TMGt",
+      "name": "Cowboys and Angels - 2010 Remastered Version",
+      "url": "https://open.spotify.com/track/4WCDSDVpgcxtjT9iT8TMGt",
+      "artists": [
+        {
+          "id": "19ra5tSw0tWufvUp8GotLo",
+          "name": "George Michael",
+          "url": "https://open.spotify.com/artist/19ra5tSw0tWufvUp8GotLo"
+        }
+      ],
+      "album": {
+        "name": "Ladies & Gentlemen",
+        "image": "https://i.scdn.co/image/ab67616d0000b273813629baee66b2ec5f90ebee"
+      },
+      "duration_ms": 434866,
+      "played_at": "2026-12-27T10:36:59.410Z"
+    },
+    {
+      "id": "475cDlc8QSEJOyMifqblXs",
+      "name": "Roda Viva (Original Soundtrack)",
+      "url": "https://open.spotify.com/track/475cDlc8QSEJOyMifqblXs",
+      "artists": [
+        {
+          "id": "317yGDHMNsNQMfjsNNPYUg",
+          "name": "Francisco, el Hombre",
+          "url": "https://open.spotify.com/artist/317yGDHMNsNQMfjsNNPYUg"
+        }
+      ],
+      "album": {
+        "name": "Roda Viva (Original Soundtrack)",
+        "image": "https://i.scdn.co/image/ab67616d0000b273c45a789303b4c254183db02e"
+      },
+      "duration_ms": 236146,
+      "played_at": "2026-12-27T09:57:08.359Z"
+    },
     {
       "id": "475cDlc8QSEJOyMifqblXs",
       "name": "Roda Viva (Original Soundtrack)",
@@ -1568,47 +1604,6 @@
       },
       "duration_ms": 139200,
       "played_at": "2026-12-26T02:18:03.362Z"
-    },
-    {
-      "id": "2j0ec72rP2JZssHaShSiZO",
-      "name": "Não Faz Diferença",
-      "url": "https://open.spotify.com/track/2j0ec72rP2JZssHaShSiZO",
-      "artists": [
-        {
-          "id": "5XqH779LPE3MY0wFSg9JY8",
-          "name": "Davi Sabbag",
-          "url": "https://open.spotify.com/artist/5XqH779LPE3MY0wFSg9JY8"
-        },
-        {
-          "id": "6BXiBj4eAZsiynbcmSRHUs",
-          "name": "Urias",
-          "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs"
-        }
-      ],
-      "album": {
-        "name": "Ritual",
-        "image": "https://i.scdn.co/image/ab67616d0000b2733d6f050238e9a3620166e3a6"
-      },
-      "duration_ms": 183586,
-      "played_at": "2026-12-26T02:15:44.470Z"
-    },
-    {
-      "id": "1K6NMJPSqWO12Ck2Vpi7EH",
-      "name": "Tempestade",
-      "url": "https://open.spotify.com/track/1K6NMJPSqWO12Ck2Vpi7EH",
-      "artists": [
-        {
-          "id": "5xA5rj8tUegPoax30Xs2uh",
-          "name": "Getúlio Abelha",
-          "url": "https://open.spotify.com/artist/5xA5rj8tUegPoax30Xs2uh"
-        }
-      ],
-      "album": {
-        "name": "Marmota",
-        "image": "https://i.scdn.co/image/ab67616d0000b2732ae5cd36084cbeab1c471a6f"
-      },
-      "duration_ms": 224061,
-      "played_at": "2026-12-26T02:12:40.567Z"
     }
   ]
 }
