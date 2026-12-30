@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:42:26.903256+00:00",
+  "updated_at": "2026-12-30T13:34:36.751474+00:00",
   "top_artists": [
     {
       "id": "6BXiBj4eAZsiynbcmSRHUs",
@@ -565,6 +565,24 @@
     }
   ],
   "recently_played": [
+    {
+      "id": "0BxE4FqsDD1Ot4YuBXwAPp",
+      "name": "505",
+      "url": "https://open.spotify.com/track/0BxE4FqsDD1Ot4YuBXwAPp",
+      "artists": [
+        {
+          "id": "7Ln80lUS6He07XvHI8qqHH",
+          "name": "Arctic Monkeys",
+          "url": "https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH"
+        }
+      ],
+      "album": {
+        "name": "Favourite Worst Nightmare",
+        "image": "https://i.scdn.co/image/ab67616d0000b273b1f8da74f225fa1225cdface"
+      },
+      "duration_ms": 253586,
+      "played_at": "2026-12-30T02:40:47.752Z"
+    },
     {
       "id": "5Gt9bxniM1SxN61yRzRhXL",
       "name": "United In Grief",
@@ -1496,24 +1514,6 @@
       },
       "duration_ms": 275106,
       "played_at": "2026-12-29T20:56:53.266Z"
-    },
-    {
-      "id": "6c63XoLOW95ZK6J4vtDY2X",
-      "name": "Azul",
-      "url": "https://open.spotify.com/track/6c63XoLOW95ZK6J4vtDY2X",
-      "artists": [
-        {
-          "id": "6zpNfYJcPavd1pqLXKiSvl",
-          "name": "Edson & Hudson",
-          "url": "https://open.spotify.com/artist/6zpNfYJcPavd1pqLXKiSvl"
-        }
-      ],
-      "album": {
-        "name": "Acústico - Ao Vivo",
-        "image": "https://i.scdn.co/image/ab67616d0000b2732153de609dd9bed588202cea"
-      },
-      "duration_ms": 187906,
-      "played_at": "2026-12-29T20:52:18.230Z"
     }
   ]
 }
