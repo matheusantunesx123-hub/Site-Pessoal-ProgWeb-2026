@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0A0C0B" />
 <link rel="stylesheet" href="https://matheusantunesx123-hub.github.io/painel/design-system/light-organic.css?v=2" />
 <link rel="stylesheet" href="https://matheusantunesx123-hub.github.io/painel/design-system/light-organic-compat.css?v=2" />
-  <link rel="stylesheet" href="./styles.css?v=20261231c" />
+  <link rel="stylesheet" href="./styles.css?v=20261231d" />
 </head>
 <body>
   <div class="organic-ambient-blobs" aria-hidden="true">
@@ -65,6 +65,24 @@
           <button type="button" class="ui-theme-dot" data-ui-theme="prism" title="🔮 Glass Aura (Dark Prismático)" aria-label="Tema Glass Aura">
             <i style="background:linear-gradient(135deg,#0B081A 40%,#22D3EE 75%,#E879F9 100%)"></i>
           </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="espresso" title="☕ Mocha Mousse (Pinterest Chic)" aria-label="Tema Mocha Mousse">
+            <i style="background:linear-gradient(135deg,#F5EFE9 45%,#6F452E 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="champagne" title="🥂 Quiet Luxury (Champagne)" aria-label="Tema Quiet Luxury Champagne">
+            <i style="background:linear-gradient(135deg,#F7F4EE 45%,#8C6A36 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="coquette" title="🎀 Silk &amp; Pearl (Coquette)" aria-label="Tema Silk e Pearl">
+            <i style="background:linear-gradient(135deg,#FDF5F7 45%,#9F1239 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="botanical" title="🪴 Terracota &amp; Sálvia (Orgânico)" aria-label="Tema Terracota e Salvia">
+            <i style="background:linear-gradient(135deg,#F3ECE4 45%,#2F5E4E 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="nothing" title="🎛️ Nothing Mono (Tech Minimal)" aria-label="Tema Nothing Mono">
+            <i style="background:linear-gradient(135deg,#0A0A0C 50%,#FF2E2E 50%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="cyberhud" title="🛸 Cyber HUD (Tech Espacial)" aria-label="Tema Cyber HUD">
+            <i style="background:linear-gradient(135deg,#040812 45%,#B8FF3C 80%,#00F0FF 100%)"></i>
+          </button>
           <button type="button" class="ui-theme-dot" data-ui-theme="ocean" title="Midnight Ocean (Azul)" aria-label="Tema Midnight Ocean">
             <i style="background:linear-gradient(135deg,#070C18 50%,#38BDF8 50%)"></i>
           </button>
@@ -75,7 +93,7 @@
             <i style="background:linear-gradient(135deg,#0B0905 50%,#FACC15 50%)"></i>
           </button>
           <span class="ui-theme-sep" aria-hidden="true"></span>
-          <button type="button" class="ui-shape-toggle is-active" id="btn-ui-shape" title="Alternar formas orgânicas e fluidas no site" aria-pressed="true">
+          <button type="button" class="ui-shape-toggle is-active" id="btn-ui-shape" title="Alternar formato da interface: Orgânico, Tech HUD ou Editorial" aria-pressed="true">
             🫧 Orgânico
           </button>
         </div>
@@ -203,6 +221,9 @@
             <span class="kpi-sub" id="kpi-peak-day-sub">—</span>
           </article>
         </div>
+
+        <!-- Curiosidades & Equivalências Sonoras -->
+        <div class="fun-stats-grid" id="fun-stats-grid" aria-label="Curiosidades e equivalências do período"></div>
       </div>
     </section>
 
@@ -367,6 +388,15 @@
               <span class="mono-badge">Clique em um mês para viajar</span>
             </div>
             <div class="evolution-chart-wrap" id="evolution-chart-wrap"></div>
+          </article>
+
+          <!-- Trimestres / Estações do Ano (visível no modo Anual / All-Time) -->
+          <article class="panel-card span-2" id="quarters-panel" hidden>
+            <div class="panel-header">
+              <h3>Estações &amp; Trimestres do Ano (Q1–Q4)</h3>
+              <span class="mono-badge amber" id="quarters-badge">Visão Trimestral</span>
+            </div>
+            <div class="quarters-grid" id="quarters-grid"></div>
           </article>
         </div>
       </div>
@@ -565,16 +595,16 @@
       </div>
     </section>
 
-    <!-- Estúdio de Exportação para Instagram (35 temas, 9 modos, formas orgânicas, 6 slides) -->
+    <!-- Estúdio de Exportação para Instagram (47 temas, 10 modos, formas orgânicas/tech/chic, 6 slides) -->
     <section class="section-block studio-section" id="estudio-instagram" aria-labelledby="titulo-estudio">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="section-kicker">ESTÚDIO INSTAGRAM · 35 TEMAS &amp; FORMAS ORGÂNICAS</span>
+            <span class="section-kicker">ESTÚDIO INSTAGRAM · 47 TEMAS · ORGÂNICO, TECH &amp; CHIC</span>
             <h2 id="titulo-estudio">Exportar arte em alta resolução</h2>
           </div>
           <p class="section-note">
-            Renderização local em 1080px com estilos aesthetic, formas orgânicas, vidro translúcido, arcos editoriais, tipografias e acabamentos exclusivos.
+            Renderização local em 1080px com estilos aesthetic orgânicos, Tech HUD, Pinterest Chic, modo Anual, arcos editoriais e acabamentos exclusivos.
           </p>
         </div>
 
@@ -603,6 +633,7 @@
               <span class="control-label">2. Tipo de arte</span>
               <div class="pill-group wrap-pills" id="ctrl-mode" role="group" aria-label="Tipo de card">
                 <button type="button" class="ctrl-btn is-active" data-mode="poster">Poster Completo</button>
+                <button type="button" class="ctrl-btn" data-mode="anual">📅 Resumo Anual</button>
                 <button type="button" class="ctrl-btn" data-mode="aura">✨ Aura Musical</button>
                 <button type="button" class="ctrl-btn" data-mode="dna">🏆 DNA &amp; Hall da Fama</button>
                 <button type="button" class="ctrl-btn" data-mode="artistas">Top 5 Artistas</button>
@@ -616,22 +647,73 @@
 
             <div class="control-group">
               <div class="control-label-row">
-                <span class="control-label">3. Estética &amp; Tema visual (35 estilos)</span>
+                <span class="control-label">3. Estética &amp; Tema visual (47 estilos)</span>
                 <button type="button" class="btn btn-small btn-ghost" id="btn-random-theme" title="Sortear um tema visual aleatório">
                   🎲 Sortear
                 </button>
               </div>
 
               <div class="theme-filter-tabs" id="ctrl-theme-cat" role="tablist" aria-label="Filtrar temas visuais">
-                <button type="button" class="theme-cat-btn is-active" data-cat="all">Todos (35)</button>
-                <button type="button" class="theme-cat-btn" data-cat="aesthetic">🌸 Aesthetic (10)</button>
-                <button type="button" class="theme-cat-btn" data-cat="novo">✨ Novos (20)</button>
+                <button type="button" class="theme-cat-btn is-active" data-cat="all">Todos (47)</button>
+                <button type="button" class="theme-cat-btn" data-cat="chic">🥂 Pinterest Chic</button>
+                <button type="button" class="theme-cat-btn" data-cat="tech">🛸 Tech &amp; Futurista</button>
+                <button type="button" class="theme-cat-btn" data-cat="aesthetic">🌸 Orgânico</button>
+                <button type="button" class="theme-cat-btn" data-cat="novo">✨ Novos</button>
                 <button type="button" class="theme-cat-btn" data-cat="retro">📼 Retrô</button>
                 <button type="button" class="theme-cat-btn" data-cat="pop">⚡ Pop &amp; Neon</button>
                 <button type="button" class="theme-cat-btn" data-cat="editorial">📰 Editorial</button>
               </div>
 
               <div class="theme-group" id="ctrl-theme" role="group" aria-label="Tema visual">
+                <!-- 12 Novos Temas: Pinterest Chic, Tech & Orgânicos -->
+                <button type="button" class="theme-btn is-new-theme" data-theme="quietluxury" data-cat="chic novo editorial">
+                  <span class="swatch-pair"><i style="background:#F7F4EE"></i><i style="background:#8C6A36"></i></span>
+                  <span>🥂 Quiet Luxury</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="espressochic" data-cat="chic novo aesthetic">
+                  <span class="swatch-pair"><i style="background:#F5EFE9"></i><i style="background:#6F452E"></i></span>
+                  <span>☕ Mocha Mousse</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="coquette" data-cat="chic novo aesthetic">
+                  <span class="swatch-pair"><i style="background:#FDF5F7"></i><i style="background:#9F1239"></i></span>
+                  <span>🎀 Silk &amp; Pearl</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="kinfolk" data-cat="chic novo editorial">
+                  <span class="swatch-pair"><i style="background:#EFECE6"></i><i style="background:#2C2A27"></i></span>
+                  <span>🕊️ Kinfolk Minimal</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="nothingos" data-cat="tech novo">
+                  <span class="swatch-pair"><i style="background:#0B0B0D"></i><i style="background:#FF2E2E"></i></span>
+                  <span>🎛️ Nothing Dot</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="cyberhud" data-cat="tech novo pop">
+                  <span class="swatch-pair"><i style="background:#040812"></i><i style="background:#B8FF3C"></i></span>
+                  <span>🛸 Cyber HUD</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="spatialui" data-cat="tech novo aesthetic">
+                  <span class="swatch-pair"><i style="background:#0C1324"></i><i style="background:#60A5FA"></i></span>
+                  <span>🪩 Spatial Vision</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="synthwire" data-cat="tech novo pop">
+                  <span class="swatch-pair"><i style="background:#090414"></i><i style="background:#00F5D4"></i></span>
+                  <span>📡 Synth Wire</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="matisse" data-cat="aesthetic chic novo">
+                  <span class="swatch-pair"><i style="background:#FAF5EC"></i><i style="background:#1D4ED8"></i></span>
+                  <span>🎨 Recortes Matisse</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="jadefluid" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#071814"></i><i style="background:#34D399"></i></span>
+                  <span>🫧 Jade Líquido</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="rosegold" data-cat="chic novo">
+                  <span class="swatch-pair"><i style="background:#1E1418"></i><i style="background:#F2B5B5"></i></span>
+                  <span>✨ Rosé Champagne</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="vogueissue" data-cat="chic novo editorial">
+                  <span class="swatch-pair"><i style="background:#FFFFFF"></i><i style="background:#B91C1C"></i></span>
+                  <span>👠 Capa Vogue</span>
+                </button>
                 <!-- 10 Novos Temas Aesthetic & Orgânicos -->
                 <button type="button" class="theme-btn is-new-theme" data-theme="aurarose" data-cat="aesthetic novo">
                   <span class="swatch-pair"><i style="background:#FFF5F7"></i><i style="background:#F472B6"></i></span>
@@ -789,6 +871,8 @@
                   <button type="button" class="ctrl-btn" data-card-shape="organic">🫧 Orgânico</button>
                   <button type="button" class="ctrl-btn" data-card-shape="glass">🪟 Vidro Glass</button>
                   <button type="button" class="ctrl-btn" data-card-shape="arch">🏛️ Arco Galeria</button>
+                  <button type="button" class="ctrl-btn" data-card-shape="tech">⚡ Tech HUD</button>
+                  <button type="button" class="ctrl-btn" data-card-shape="polaroid">📸 Polaroid Chic</button>
                 </div>
               </div>
 
@@ -928,7 +1012,7 @@
     </div>
   </footer>
 
-  <script src="./exporter.js?v=20261231c"></script>
-  <script src="./app.js?v=20261231c"></script>
+  <script src="./exporter.js?v=20261231d"></script>
+  <script src="./app.js?v=20261231d"></script>
 </body>
 </html>

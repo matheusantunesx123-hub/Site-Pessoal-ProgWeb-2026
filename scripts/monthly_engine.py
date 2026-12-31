@@ -848,6 +848,14 @@ def build_all_monthly_reports(
         current_long_term=current_long_term,
     )
 
+    # Gera relatórios anuais consolidados (year_YYYY.json)
+    years_index = build_yearly_reports(
+        all_plays_global,
+        index_months,
+        artist_cache,
+        monthly_dir,
+    )
+
     all_time_top_artist = (
         all_time_report["top_artists"][0]
         if all_time_report and all_time_report.get("top_artists")
@@ -901,27 +909,25 @@ def build_all_monthly_reports(
                 "plays": all_time_top_album.get("plays", 0),
             },
         },
+        "years": years_index,
         "months": index_months_desc,
     }
     save_json(monthly_dir / "index.json", index_payload, indent=2)
     return index_payload
 
 
-def build_all_time_report(
+def _build_aggregated_report(
     all_plays,
     index_months,
     artist_cache,
-    monthly_dir,
-    current_long_term=None,
+    scope_key="all_time",
+    year_num=None,
+    long_term_block=None,
 ):
+    """Constrói relatório consolidado para Todos os Tempos ou para um ano específico."""
     if not all_plays:
         return None
 
-    existing_all_time = load_json_safe(monthly_dir / "all_time.json", {})
-    if not isinstance(existing_all_time, dict):
-        existing_all_time = {}
-
-    # Deduplica plays globais por (played_at, id)
     dedup = {}
     for p in all_plays:
         dedup[(p["played_at"], p["id"])] = p
@@ -937,6 +943,12 @@ def build_all_time_report(
     weekday_ms = [0] * 7
     period_counts = Counter()
     date_agg = {}
+    quarter_agg = {
+        1: {"key": "Q1", "label": "Jan–Mar (Q1)", "plays": 0, "ms": 0},
+        2: {"key": "Q2", "label": "Abr–Jun (Q2)", "plays": 0, "ms": 0},
+        3: {"key": "Q3", "label": "Jul–Set (Q3)", "plays": 0, "ms": 0},
+        4: {"key": "Q4", "label": "Out–Dez (Q4)", "plays": 0, "ms": 0},
+    }
 
     track_agg = {}
     artist_agg = {}
@@ -963,6 +975,10 @@ def build_all_time_report(
         weekday_counts[wday] += 1
         weekday_ms[wday] += dur
         period_counts[hour_to_period(hour)] += 1
+
+        q_idx = (dt_brt.month - 1) // 3 + 1
+        quarter_agg[q_idx]["plays"] += 1
+        quarter_agg[q_idx]["ms"] += dur
 
         if date_str not in date_agg:
             date_agg[date_str] = {
@@ -1118,11 +1134,19 @@ def build_all_time_report(
     )
     first_lbl = index_months[0]["short_label"] if index_months else ""
     last_lbl = index_months[-1]["short_label"] if index_months else ""
-    personality_subtitle = (
-        f"Seu acervo completo acumulado ({first_lbl} a {last_lbl}): "
-        f"{total_hours}h ouvidas em {active_days} dias ativos, somando "
-        f"{unique_artists} artistas, {unique_tracks} músicas e {unique_albums} álbuns."
-    )
+    is_yearly = year_num is not None
+    if is_yearly:
+        personality_subtitle = (
+            f"Retrospectiva anual {year_num} ({first_lbl} a {last_lbl}): "
+            f"{total_hours}h ouvidas em {active_days} dias ativos, somando "
+            f"{unique_artists} artistas, {unique_tracks} músicas e {unique_albums} álbuns."
+        )
+    else:
+        personality_subtitle = (
+            f"Seu acervo completo acumulado ({first_lbl} a {last_lbl}): "
+            f"{total_hours}h ouvidas em {active_days} dias ativos, somando "
+            f"{unique_artists} artistas, {unique_tracks} músicas e {unique_albums} álbuns."
+        )
 
     sorted_tracks = sorted(
         track_agg.values(),
@@ -1244,11 +1268,22 @@ def build_all_time_report(
         for i in range(7)
     ]
 
-    # Conquistas All-Time (usadas no card DNA do Instagram)
+    quarters = [
+        {
+            "key": q["key"],
+            "label": q["label"],
+            "plays": q["plays"],
+            "minutes": round(q["ms"] / 60000),
+            "hours": round(q["ms"] / 3600000, 1),
+            "pct": round((q["plays"] / total_plays) * 100, 1) if total_plays else 0.0,
+        }
+        for q in quarter_agg.values()
+    ]
+
     achievements = [
         {
             "icon": "🏆",
-            "title": "Acervo Lendário",
+            "title": f"Ano {year_num} Histórico" if is_yearly else "Acervo Lendário",
             "value": f"{total_hours}h ouvidas",
             "desc": f"{total_plays:,} plays em {len(index_months)} meses".replace(",", "."),
             "tier": "gold",
@@ -1292,17 +1327,21 @@ def build_all_time_report(
         },
     ]
 
-    long_term_block = current_long_term or existing_all_time.get("spotify_long_term")
-
-    all_time_report = {
-        "month": "all_time",
-        "is_all_time": True,
-        "isAllTime": True,
-        "year": last_play_brt.year if last_play_brt else datetime.now(BRT).year,
+    return {
+        "month": scope_key,
+        "is_all_time": not is_yearly,
+        "isAllTime": not is_yearly,
+        "is_yearly": is_yearly,
+        "isYearly": is_yearly,
+        "year": year_num if is_yearly else (last_play_brt.year if last_play_brt else datetime.now(BRT).year),
         "month_number": 0,
-        "label": "Todos os Tempos",
-        "short_label": "ALL-TIME",
-        "edition_tag": f"TODOS OS TEMPOS · {first_lbl}–{last_lbl}" if first_lbl else "TODOS OS TEMPOS",
+        "label": f"Retrospectiva {year_num}" if is_yearly else "Todos os Tempos",
+        "short_label": f"ANO {year_num}" if is_yearly else "ALL-TIME",
+        "edition_tag": (
+            f"ANUÁRIO {year_num} · {first_lbl}–{last_lbl}"
+            if is_yearly and first_lbl
+            else (f"ANUÁRIO {year_num}" if is_yearly else (f"TODOS OS TEMPOS · {first_lbl}–{last_lbl}" if first_lbl else "TODOS OS TEMPOS"))
+        ),
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "is_current_month": False,
         "coverage": {
@@ -1342,12 +1381,113 @@ def build_all_time_report(
         "top_genres": top_genres,
         "hourly_distribution": hourly,
         "weekday_distribution": weekday_distribution,
+        "quarters": quarters,
+        "monthly_breakdown": index_months,
         "daily_calendar": [],
         "achievements": achievements,
         "spotify_short_term": None,
         "spotify_long_term": long_term_block,
     }
 
+
+def build_all_time_report(
+    all_plays,
+    index_months,
+    artist_cache,
+    monthly_dir,
+    current_long_term=None,
+):
+    if not all_plays:
+        return None
+    existing_all_time = load_json_safe(monthly_dir / "all_time.json", {})
+    if not isinstance(existing_all_time, dict):
+        existing_all_time = {}
+    long_term_block = current_long_term or existing_all_time.get("spotify_long_term")
+    all_time_report = _build_aggregated_report(
+        all_plays,
+        index_months,
+        artist_cache,
+        scope_key="all_time",
+        year_num=None,
+        long_term_block=long_term_block,
+    )
     save_json(monthly_dir / "all_time.json", all_time_report, indent=2)
     return all_time_report
+
+
+def build_yearly_reports(
+    all_plays,
+    index_months,
+    artist_cache,
+    monthly_dir,
+):
+    if not all_plays:
+        return []
+    plays_by_year = defaultdict(list)
+    for p in all_plays:
+        dt_brt = parse_iso(p["played_at"]).astimezone(BRT)
+        plays_by_year[dt_brt.year].append(p)
+
+    months_by_year = defaultdict(list)
+    for m in index_months:
+        try:
+            yr = int(str(m["month"])[:4])
+            months_by_year[yr].append(m)
+        except Exception:
+            continue
+
+    years_index = []
+    for yr in sorted(plays_by_year.keys(), reverse=True):
+        yr_plays = plays_by_year[yr]
+        yr_months = months_by_year.get(yr, [])
+        scope_key = f"year_{yr}"
+        report = _build_aggregated_report(
+            yr_plays,
+            yr_months,
+            artist_cache,
+            scope_key=scope_key,
+            year_num=yr,
+            long_term_block=None,
+        )
+        if not report:
+            continue
+        save_json(monthly_dir / f"{scope_key}.json", report, indent=2)
+        summary = report["summary"]
+        top_art = report["top_artists"][0] if report["top_artists"] else {}
+        top_trk = report["top_tracks"][0] if report["top_tracks"] else {}
+        top_alb = report["top_albums"][0] if report["top_albums"] else {}
+        years_index.append(
+            {
+                "key": scope_key,
+                "year": yr,
+                "label": f"Ano {yr}",
+                "short_label": f"ANO {yr}",
+                "total_plays": summary["total_plays"],
+                "total_minutes": summary["total_minutes"],
+                "total_hours": summary["total_hours"],
+                "unique_artists": summary["unique_artists"],
+                "unique_tracks": summary["unique_tracks"],
+                "unique_albums": summary["unique_albums"],
+                "active_days": summary["active_days"],
+                "months_count": len(yr_months),
+                "top_artist": {
+                    "name": top_art.get("name"),
+                    "image": top_art.get("image"),
+                    "plays": top_art.get("plays", 0),
+                },
+                "top_track": {
+                    "name": top_trk.get("name"),
+                    "artist_names": top_trk.get("artist_names"),
+                    "album_image": (top_trk.get("album") or {}).get("image"),
+                    "plays": top_trk.get("plays", 0),
+                },
+                "top_album": {
+                    "name": top_alb.get("name"),
+                    "artist_name": top_alb.get("artist_name"),
+                    "image": top_alb.get("image"),
+                    "plays": top_alb.get("plays", 0),
+                },
+            }
+        )
+    return years_index
 

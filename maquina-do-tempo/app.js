@@ -16,7 +16,13 @@
     prism: { color: "#080614", barAccent: "#22D3EE", barAmber: "#E879F9", muted: "#C4CEDF", ink: "#F8FAFC", barIdle: "#28224A" },
     ocean: { color: "#070C18", barAccent: "#38BDF8", barAmber: "#F59E0B", muted: "#94A3B8", ink: "#F1F5F9", barIdle: "#1E314F" },
     vinil: { color: "#18100C", barAccent: "#E76F51", barAmber: "#F4A261", muted: "#C4A999", ink: "#FDF6EE", barIdle: "#473026" },
-    gold: { color: "#0B0905", barAccent: "#FACC15", barAmber: "#F59E0B", muted: "#B8AE94", ink: "#FAF5E8", barIdle: "#3A311B" }
+    gold: { color: "#0B0905", barAccent: "#FACC15", barAmber: "#F59E0B", muted: "#B8AE94", ink: "#FAF5E8", barIdle: "#3A311B" },
+    espresso: { color: "#F5EFE9", barAccent: "#6F452E", barAmber: "#B4693E", muted: "#6E5245", ink: "#241712", barIdle: "#D6C3B3" },
+    champagne: { color: "#F7F4EE", barAccent: "#8C6A36", barAmber: "#A67C3E", muted: "#696054", ink: "#1C1915", barIdle: "#DDD4C3" },
+    coquette: { color: "#FDF5F7", barAccent: "#9F1239", barAmber: "#DB2777", muted: "#7C4B59", ink: "#2D1119", barIdle: "#F4CDD8" },
+    botanical: { color: "#F3ECE4", barAccent: "#2F5E4E", barAmber: "#C2410C", muted: "#5A6258", ink: "#1D241E", barIdle: "#C7D6CC" },
+    nothing: { color: "#0A0A0C", barAccent: "#FF2E2E", barAmber: "#FAFAFA", muted: "#A1A1AA", ink: "#FAFAFA", barIdle: "#2C2C34" },
+    cyberhud: { color: "#040812", barAccent: "#B8FF3C", barAmber: "#00F0FF", muted: "#8FA9C7", ink: "#F0F9FF", barIdle: "#18294A" }
   };
 
   const state = {
@@ -84,11 +90,20 @@
     return Boolean(report && (report.is_all_time || report.isAllTime || report.month === "all_time"));
   }
 
+  function isYearlyReport(report) {
+    return Boolean(report && (report.is_yearly || report.isYearly || String(report.month || "").startsWith("year_")));
+  }
+
+  function isAggregateReport(report) {
+    return isAllTimeReport(report) || isYearlyReport(report);
+  }
+
   function getPeriodKeys() {
     const keys = [];
     if (state.index && state.index.has_all_time) {
       keys.push("all_time");
     }
+    ((state.index && state.index.years) || []).forEach((y) => keys.push(y.key));
     ((state.index && state.index.months) || []).forEach((m) => keys.push(m.month));
     return keys;
   }
@@ -98,13 +113,18 @@
   }
 
   function applyUiShape(shapeName, persist = true) {
-    const key = shapeName === "default" ? "default" : "organic";
+    const key = ["organic", "tech", "default"].includes(shapeName) ? shapeName : "organic";
     state.uiShape = key;
     document.documentElement.setAttribute("data-ui-shape", key);
     if (els.btnUiShape) {
-      const isOrg = key === "organic";
-      els.btnUiShape.classList.toggle("is-active", isOrg);
-      els.btnUiShape.setAttribute("aria-pressed", String(isOrg));
+      const labels = {
+        organic: "🫧 Orgânico",
+        tech: "⚡ Tech HUD",
+        default: "📰 Editorial"
+      };
+      els.btnUiShape.textContent = labels[key] || "🫧 Orgânico";
+      els.btnUiShape.classList.toggle("is-active", key !== "default");
+      els.btnUiShape.setAttribute("aria-pressed", String(key !== "default"));
     }
     if (persist) {
       try {
@@ -218,6 +238,28 @@
       els.monthPills.appendChild(atBtn);
     }
 
+    // Pills especiais: Retrospectivas Anuais
+    (index.years || []).forEach((y) => {
+      const yBtn = document.createElement("button");
+      yBtn.type = "button";
+      yBtn.className = `month-pill is-yearly${state.currentMonthKey === y.key ? " is-active" : ""}`;
+      yBtn.setAttribute("role", "tab");
+      yBtn.setAttribute("aria-selected", state.currentMonthKey === y.key ? "true" : "false");
+      yBtn.dataset.month = y.key;
+
+      const lbl = document.createElement("span");
+      lbl.className = "month-pill-label";
+      lbl.textContent = `📅 Anual ${y.year}`;
+
+      const meta = document.createElement("span");
+      meta.className = "month-pill-meta";
+      meta.textContent = `${fmtNum(y.total_hours)}h · ${fmtNum(y.total_plays)} plays`;
+
+      yBtn.append(lbl, meta);
+      yBtn.addEventListener("click", () => selectMonth(y.key));
+      els.monthPills.appendChild(yBtn);
+    });
+
     (index.months || []).forEach((m) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -292,27 +334,33 @@
     const s = report.summary || {};
     const cov = report.coverage || {};
     const allTime = isAllTimeReport(report);
+    const yearly = isYearlyReport(report);
+    const agg = allTime || yearly;
 
     els.editionBadge.textContent = allTime
       ? (report.edition_tag || "TODOS OS TEMPOS · ACERVO COMPLETO")
-      : `EDIÇÃO ${String(report.month_number).padStart(2, "0")}/${report.year}`;
+      : (yearly
+        ? (report.edition_tag || `ANUÁRIO ${report.year}`)
+        : `EDIÇÃO ${String(report.month_number).padStart(2, "0")}/${report.year}`);
     els.personalityPill.textContent = s.personality_tag || "—";
-    els.coverageNote.textContent = allTime
+    els.coverageNote.textContent = agg
       ? `${cov.active_days || s.active_days} dias ativos em ${cov.months_count || s.months_count || 0} meses`
       : `${cov.active_days || s.active_days} de ${cov.days_in_month || 30} dias ativos`;
-    els.monthTitle.textContent = allTime ? "🏆 Todos os Tempos" : report.label;
+    els.monthTitle.textContent = allTime
+      ? "🏆 Todos os Tempos"
+      : (yearly ? `📅 Retrospectiva ${report.year}` : report.label);
     els.personalitySubtitle.textContent = s.personality_subtitle || "";
 
     // Configura labels da fonte de dados (Histórico Real vs Spotify API)
     const apiBlock = getSpotifyApiBlock(report);
     const hasApi = Boolean(apiBlock);
-    els.btnSourceReal.textContent = allTime ? "Acervo Real Completo" : "Histórico Real";
+    els.btnSourceReal.textContent = allTime ? "Acervo Real Completo" : (yearly ? `Acervo ${report.year}` : "Histórico Real");
     els.btnSourceShort.textContent = allTime ? "Top Oficial Spotify (All-Time)" : "Top 4 Semanas (Spotify)";
     els.btnExportShort.textContent = allTime ? "Top Oficial All-Time" : "Top 4 Semanas";
     els.btnSourceShort.title = hasApi
       ? ""
-      : (allTime
-        ? "O Top Oficial All-Time da Spotify API será preenchido automaticamente na próxima sincronização do GitHub Actions."
+      : (agg
+        ? "O Top Oficial All-Time da Spotify API está disponível na aba Todos os Tempos."
         : "Snapshot de 4 semanas disponível para meses sincronizados via Spotify API.");
     els.btnSourceShort.disabled = !hasApi;
     els.btnExportShort.disabled = !hasApi;
@@ -329,7 +377,7 @@
     const a1 = view.artists[0];
     const t1 = view.tracks[0];
     const al1 = view.albums[0];
-    const scopeSuffix = allTime ? "DE TODOS OS TEMPOS" : "DO MÊS";
+    const scopeSuffix = allTime ? "DE TODOS OS TEMPOS" : (yearly ? `DE ${report.year}` : "DO MÊS");
 
     renderSpotlightCard(
       els.spotlightArtist,
@@ -379,18 +427,18 @@
     // KPIs
     els.kpiMinutes.textContent = fmtNum(s.total_minutes);
     const d = s.delta_vs_prev;
-    if (!allTime && d && d.minutes_pct !== null) {
+    if (!agg && d && d.minutes_pct !== null) {
       const sign = d.minutes_pct >= 0 ? "+" : "";
       const cls = d.minutes_pct >= 0 ? "delta-pos" : "delta-neg";
       els.kpiMinutesSub.innerHTML = `${s.total_hours} h · <span class="${cls}">${sign}${d.minutes_pct}% vs. ${escapeHtml(d.prev_label)}</span>`;
     } else {
-      els.kpiMinutesSub.textContent = allTime
+      els.kpiMinutesSub.textContent = agg
         ? `${s.total_hours} horas acumuladas (${(s.total_hours / 24).toFixed(1)} dias de música)`
         : `${s.total_hours} horas ouvidas no mês`;
     }
 
     els.kpiPlays.textContent = fmtNum(s.total_plays);
-    if (!allTime && d && d.plays_pct !== null) {
+    if (!agg && d && d.plays_pct !== null) {
       const sign = d.plays_pct >= 0 ? "+" : "";
       const cls = d.plays_pct >= 0 ? "delta-pos" : "delta-neg";
       els.kpiPlaysSub.innerHTML = `${s.avg_minutes_per_active_day} min/dia ativo · <span class="${cls}">${sign}${d.plays_pct}%</span>`;
@@ -399,13 +447,13 @@
     }
 
     els.kpiArtists.textContent = fmtNum(s.unique_artists);
-    els.kpiArtistsSub.textContent = (!allTime && d)
+    els.kpiArtistsSub.textContent = (!agg && d)
       ? `${fmtNum(d.new_artists_count)} inéditos · ${fmtNum(s.unique_tracks)} faixas · ${fmtNum(s.unique_albums)} álbuns`
       : `${fmtNum(s.unique_tracks)} músicas · ${fmtNum(s.unique_albums)} álbuns únicos`;
 
     const pd = s.peak_day || {};
-    if (allTime && s.peak_month) {
-      els.kpiPeakLabel.textContent = "Mês recorde do acervo";
+    if (agg && s.peak_month) {
+      els.kpiPeakLabel.textContent = yearly ? `Mês recorde de ${report.year}` : "Mês recorde do acervo";
       els.kpiPeakDay.textContent = s.peak_month.short_label || s.peak_month.label;
       els.kpiPeakDaySub.textContent = `${fmtNum(s.peak_month.minutes)} min · ${fmtNum(s.peak_month.plays)} plays`;
     } else {
@@ -417,6 +465,69 @@
         ? `${fmtNum(pd.plays)} plays · ${fmtNum(pd.minutes)} min`
         : "—";
     }
+
+    renderFunStats(report, view);
+  }
+
+  function renderFunStats(report, view) {
+    if (!els.funStatsGrid) return;
+    const s = report.summary || {};
+    const totalHours = Number(s.total_hours || 0);
+    const totalPlays = Math.max(1, Number(s.total_plays || 0));
+    const moviesEq = Math.max(1, Math.round(totalHours / 2));
+    const flightsEq = (totalHours / 9.5).toFixed(1);
+    const a1 = (view && view.artists && view.artists[0]) || (report.top_artists || [])[0];
+    const t1 = (view && view.tracks && view.tracks[0]) || (report.top_tracks || [])[0];
+    const top1Share = a1 && a1.plays ? ((a1.plays / totalPlays) * 100).toFixed(1) : "0.0";
+    const top5ArtistsPlays = ((report.top_artists || []).slice(0, 5).reduce((acc, x) => acc + (x.plays || 0), 0));
+    const top5Share = ((top5ArtistsPlays / totalPlays) * 100).toFixed(0);
+    const avgTracksPerDay = s.active_days ? Math.round(totalPlays / s.active_days) : 0;
+    const weekdays = report.weekday_distribution || [];
+    const bestWd = weekdays.length
+      ? weekdays.reduce((best, cur) => ((cur.plays || 0) > (best.plays || 0) ? cur : best), weekdays[0])
+      : null;
+
+    const cards = [
+      {
+        icon: "🎬",
+        tag: "EQUIVALÊNCIA DE TEMPO",
+        value: `${fmtNum(moviesEq)} filmes`,
+        desc: `${totalHours}h equivalem a ${flightsEq} voos SP → Lisboa sem pausar.`
+      },
+      {
+        icon: "💘",
+        tag: "ÍNDICE DE OBSESSÃO",
+        value: `${top1Share}% no #1`,
+        desc: a1 ? `${a1.name} + Top 5 artistas somam ${top5Share}% de tudo que você ouviu.` : "Medindo fidelidade sonora."
+      },
+      {
+        icon: "⚡",
+        tag: "RITMO DIÁRIO",
+        value: `${fmtNum(avgTracksPerDay)} faixas/dia`,
+        desc: `Média de ${s.avg_minutes_per_active_day || 0} min por dia ativo · sequência de ${s.longest_streak_days || 0}d.`
+      },
+      {
+        icon: "🎧",
+        tag: "ASSINATURA DE HÁBITO",
+        value: bestWd ? `${bestWd.label} · ${s.peak_hour ? s.peak_hour.label : "—"}` : (s.peak_hour ? s.peak_hour.label : "—"),
+        desc: t1 ? `Seu hino #1 ("${t1.name}") tocou ${fmtNum(t1.plays || 0)} vezes.` : "Pico de energia musical."
+      }
+    ];
+
+    els.funStatsGrid.innerHTML = cards
+      .map(
+        (c) => `
+        <article class="fun-stat-card">
+          <div class="fun-stat-top">
+            <span class="fun-stat-icon" aria-hidden="true">${c.icon}</span>
+            <span class="fun-stat-tag">${escapeHtml(c.tag)}</span>
+          </div>
+          <strong class="fun-stat-value">${escapeHtml(c.value)}</strong>
+          <p class="fun-stat-desc">${escapeHtml(c.desc)}</p>
+        </article>
+      `
+      )
+      .join("");
   }
 
   function renderSpotlightCard(cardEl, kicker, title, meta, imgUrl, spotifyUrl) {
@@ -865,6 +976,8 @@
   function renderRhythm(report) {
     const pal = getUiPalette();
     const allTime = isAllTimeReport(report);
+    const yearly = isYearlyReport(report);
+    const agg = allTime || yearly;
 
     // 1. Gráfico 24h SVG
     const hourly = report.hourly_distribution || new Array(24).fill(0);
@@ -952,11 +1065,16 @@
     els.streakBadge.textContent = `Sequência ${report.summary.longest_streak_days || 0}d`;
     els.calendarGrid.innerHTML = "";
 
-    if (allTime) {
-      els.calendarTitle.textContent = "Resumo de todos os meses arquivados";
+    if (agg) {
+      els.calendarTitle.textContent = yearly
+        ? `Meses de ${report.year} arquivados`
+        : "Resumo de todos os meses arquivados";
       els.calendarWeekdays.hidden = true;
       els.calendarGrid.className = "alltime-months-grid";
-      const months = [...((state.index && state.index.months) || [])].reverse();
+      const allMonths = [...((state.index && state.index.months) || [])].reverse();
+      const months = yearly
+        ? allMonths.filter((m) => String(m.month).startsWith(`${report.year}-`))
+        : allMonths;
       months.forEach((m) => {
         const tile = document.createElement("button");
         tile.type = "button";
@@ -1070,6 +1188,37 @@
     els.evolutionChartWrap.querySelectorAll(".evo-bar").forEach((g) => {
       g.addEventListener("click", () => selectMonth(g.dataset.month));
     });
+
+    // 5. Trimestres do Ano (Q1–Q4) quando em Anual / All-Time
+    if (els.quartersPanel && els.quartersGrid) {
+      const quarters = report.quarters || [];
+      if (agg && quarters.length) {
+        els.quartersPanel.hidden = false;
+        const maxQ = Math.max(1, ...quarters.map((q) => q.plays || 0));
+        const peakQ = quarters.reduce((b, c) => ((c.plays || 0) > (b.plays || 0) ? c : b), quarters[0]);
+        if (els.quartersBadge) {
+          els.quartersBadge.textContent = `Pico: ${peakQ.label} (${peakQ.hours}h)`;
+        }
+        els.quartersGrid.innerHTML = quarters
+          .map((q) => {
+            const isPeak = q.key === peakQ.key && q.plays > 0;
+            return `
+              <div class="quarter-card${isPeak ? " is-peak" : ""}">
+                <div class="quarter-head">
+                  <span>${escapeHtml(q.label)}</span>
+                  <span>${q.pct}%</span>
+                </div>
+                <strong class="quarter-hours">${q.hours} h</strong>
+                <span class="quarter-meta">${fmtNum(q.plays)} plays · ${fmtNum(q.minutes)} min</span>
+                <div class="rank-bar-track" style="margin-top:4px"><div class="rank-bar-fill" style="width:${Math.round(((q.plays || 0) / maxQ) * 100)}%"></div></div>
+              </div>
+            `;
+          })
+          .join("");
+      } else {
+        els.quartersPanel.hidden = true;
+      }
+    }
   }
 
   function getExportOptions() {
@@ -1242,9 +1391,12 @@
     const topArtists = (rep.top_artists || []).slice(0, 3).map((a, i) => `${i + 1}. ${a.name}`).join(" · ");
     const topTracks = (rep.top_tracks || []).slice(0, 3).map((t, i) => `${i + 1}. ${t.name} (${t.artist_names})`).join("\n");
     const al1 = (rep.top_albums || [])[0];
+    const yearly = isYearlyReport(rep);
     const header = allTime
       ? `🏆 Minha Retrospectiva Spotify · TODOS OS TEMPOS`
-      : `🎧 Minha Máquina do Tempo Spotify · ${rep.label}`;
+      : (yearly
+        ? `📅 Minha Retrospectiva Anual Spotify · ${rep.year}`
+        : `🎧 Minha Máquina do Tempo Spotify · ${rep.label}`);
     const caption = [
       header,
       `⏱️ ${fmtNum(s.total_minutes)} min (${s.total_hours}h) · ${fmtNum(s.total_plays)} reproduções · ${fmtNum(s.unique_artists)} artistas`,
@@ -1711,7 +1863,9 @@
 
     if (els.btnUiShape) {
       els.btnUiShape.addEventListener("click", () => {
-        applyUiShape(state.uiShape === "organic" ? "default" : "organic", true);
+        const order = ["organic", "tech", "default"];
+        const next = order[(order.indexOf(state.uiShape) + 1) % order.length];
+        applyUiShape(next, true);
       });
     }
 
@@ -2011,6 +2165,10 @@
     els.kpiPeakLabel = qs("kpi-peak-label");
     els.kpiPeakDay = qs("kpi-peak-day");
     els.kpiPeakDaySub = qs("kpi-peak-day-sub");
+    els.funStatsGrid = qs("fun-stats-grid");
+    els.quartersPanel = qs("quarters-panel");
+    els.quartersBadge = qs("quarters-badge");
+    els.quartersGrid = qs("quarters-grid");
     els.rankingsKicker = qs("rankings-kicker");
     els.rankingsNote = qs("rankings-note");
     els.inputRankSearch = qs("input-rank-search");

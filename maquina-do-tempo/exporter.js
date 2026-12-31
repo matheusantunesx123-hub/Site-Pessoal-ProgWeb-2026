@@ -18,6 +18,204 @@
       accentInk: "#071A0E",
       border: "rgba(244, 241, 234, 0.14)"
     },
+    quietluxury: {
+      id: "quietluxury",
+      name: "Quiet Luxury",
+      aesthetic: "quietluxury",
+      isLight: true,
+      bg: "#F7F4EE",
+      bgGlow: "rgba(140, 106, 54, 0.12)",
+      bgGlow2: "rgba(212, 194, 160, 0.18)",
+      surface: "#FFFDF9",
+      surface2: "#EFE9DC",
+      ink: "#1C1915",
+      muted: "#696054",
+      accent: "#8C6A36",
+      accent2: "#B89352",
+      accentInk: "#FFFDF8",
+      border: "rgba(140, 106, 54, 0.22)"
+    },
+    espressochic: {
+      id: "espressochic",
+      name: "Mocha Mousse",
+      aesthetic: "espressochic",
+      isLight: true,
+      bg: "#F5EFE9",
+      bgGlow: "rgba(111, 69, 46, 0.14)",
+      bgGlow2: "rgba(180, 105, 62, 0.12)",
+      surface: "#FFFBF7",
+      surface2: "#EBE0D5",
+      ink: "#241712",
+      muted: "#6E5245",
+      accent: "#6F452E",
+      accent2: "#B4693E",
+      accentInk: "#FFFBF7",
+      border: "rgba(111, 69, 46, 0.20)"
+    },
+    coquette: {
+      id: "coquette",
+      name: "Silk & Pearl",
+      aesthetic: "coquette",
+      isLight: true,
+      bg: "#FDF5F7",
+      bgGlow: "rgba(244, 114, 182, 0.20)",
+      bgGlow2: "rgba(159, 18, 57, 0.10)",
+      surface: "#FFFFFF",
+      surface2: "#F9E8EE",
+      ink: "#2D1119",
+      muted: "#7C4B59",
+      accent: "#9F1239",
+      accent2: "#DB2777",
+      accentInk: "#FFFFFF",
+      border: "rgba(159, 18, 57, 0.18)"
+    },
+    kinfolk: {
+      id: "kinfolk",
+      name: "Kinfolk Minimal",
+      aesthetic: "quietluxury",
+      isLight: true,
+      bg: "#EFECE6",
+      bgGlow: "rgba(44, 42, 39, 0.06)",
+      bgGlow2: "rgba(130, 120, 105, 0.08)",
+      surface: "#F8F6F2",
+      surface2: "#E5E0D7",
+      ink: "#23211E",
+      muted: "#6B655D",
+      accent: "#2C2A27",
+      accent2: "#78716C",
+      accentInk: "#FAF8F5",
+      border: "rgba(35, 33, 30, 0.16)"
+    },
+    nothingos: {
+      id: "nothingos",
+      name: "Nothing Dot",
+      aesthetic: "nothingos",
+      bg: "#0A0A0C",
+      bgGlow: "rgba(255, 46, 46, 0.14)",
+      bgGlow2: "rgba(255, 255, 255, 0.06)",
+      surface: "#141418",
+      surface2: "#1D1D24",
+      ink: "#FAFAFA",
+      muted: "#A1A1AA",
+      accent: "#FF2E2E",
+      accent2: "#FAFAFA",
+      accentInk: "#FFFFFF",
+      border: "rgba(255, 255, 255, 0.18)"
+    },
+    cyberhud: {
+      id: "cyberhud",
+      name: "Cyber HUD",
+      aesthetic: "cyberhud",
+      bg: "#040812",
+      bgGlow: "rgba(184, 255, 60, 0.15)",
+      bgGlow2: "rgba(0, 240, 255, 0.16)",
+      surface: "#0B1528",
+      surface2: "#12213D",
+      ink: "#F0F9FF",
+      muted: "#8FA9C7",
+      accent: "#B8FF3C",
+      accent2: "#00F0FF",
+      accentInk: "#071202",
+      border: "rgba(0, 240, 255, 0.25)"
+    },
+    spatialui: {
+      id: "spatialui",
+      name: "Spatial Vision",
+      aesthetic: "cyberglass",
+      bg: "#0B1120",
+      bgGlow: "rgba(96, 165, 250, 0.22)",
+      bgGlow2: "rgba(167, 139, 250, 0.20)",
+      surface: "rgba(255, 255, 255, 0.08)",
+      surface2: "rgba(255, 255, 255, 0.14)",
+      ink: "#F8FAFC",
+      muted: "#BAE6FD",
+      accent: "#60A5FA",
+      accent2: "#A78BFA",
+      accentInk: "#041024",
+      border: "rgba(255, 255, 255, 0.22)"
+    },
+    synthwire: {
+      id: "synthwire",
+      name: "Synth Wire",
+      aesthetic: "cyberhud",
+      bg: "#090414",
+      bgGlow: "rgba(0, 245, 212, 0.18)",
+      bgGlow2: "rgba(247, 37, 133, 0.18)",
+      surface: "#140A28",
+      surface2: "#1F113B",
+      ink: "#F8F7FF",
+      muted: "#C4B5FD",
+      accent: "#00F5D4",
+      accent2: "#F72585",
+      accentInk: "#041815",
+      border: "rgba(0, 245, 212, 0.24)"
+    },
+    matisse: {
+      id: "matisse",
+      name: "Recortes Matisse",
+      aesthetic: "matisse",
+      isLight: true,
+      bg: "#FAF5EC",
+      bgGlow: "rgba(29, 78, 216, 0.12)",
+      bgGlow2: "rgba(234, 88, 12, 0.14)",
+      surface: "#FFFFFF",
+      surface2: "#F3EAE0",
+      ink: "#171717",
+      muted: "#57534E",
+      accent: "#1D4ED8",
+      accent2: "#EA580C",
+      accentInk: "#FFFFFF",
+      border: "rgba(29, 78, 216, 0.20)"
+    },
+    jadefluid: {
+      id: "jadefluid",
+      name: "Jade Líquido",
+      aesthetic: "jadefluid",
+      bg: "#071814",
+      bgGlow: "rgba(52, 211, 153, 0.22)",
+      bgGlow2: "rgba(16, 185, 129, 0.18)",
+      surface: "#0D2620",
+      surface2: "#14362E",
+      ink: "#ECFDF5",
+      muted: "#A7F3D0",
+      accent: "#34D399",
+      accent2: "#FBBF24",
+      accentInk: "#031A12",
+      border: "rgba(52, 211, 153, 0.24)"
+    },
+    rosegold: {
+      id: "rosegold",
+      name: "Rosé Champagne",
+      aesthetic: "velvet",
+      bg: "#1E1418",
+      bgGlow: "rgba(242, 181, 181, 0.20)",
+      bgGlow2: "rgba(234, 179, 8, 0.14)",
+      surface: "#2B1D22",
+      surface2: "#38262D",
+      ink: "#FDF2F4",
+      muted: "#E2BFC5",
+      accent: "#F2B5B5",
+      accent2: "#FACC15",
+      accentInk: "#261217",
+      border: "rgba(242, 181, 181, 0.24)"
+    },
+    vogueissue: {
+      id: "vogueissue",
+      name: "Capa Vogue",
+      aesthetic: "vogueissue",
+      isLight: true,
+      bg: "#FFFFFF",
+      bgGlow: "rgba(185, 28, 28, 0.08)",
+      bgGlow2: "rgba(17, 17, 17, 0.05)",
+      surface: "#F9FAFB",
+      surface2: "#F3F4F6",
+      ink: "#111111",
+      muted: "#52525B",
+      accent: "#B91C1C",
+      accent2: "#111111",
+      accentInk: "#FFFFFF",
+      border: "rgba(17, 17, 17, 0.20)"
+    },
     vinil: {
       id: "vinil",
       name: "Vinil Quente",
@@ -824,6 +1022,10 @@
       effR = Math.min(h / 2, Math.max(r * 1.85, 30));
     } else if (shape === "glass" && r < 500) {
       effR = Math.min(h / 2, Math.max(r * 1.35, 24));
+    } else if (shape === "tech" && r < 500) {
+      effR = Math.min(r, 6);
+    } else if (shape === "polaroid" && r < 500) {
+      effR = Math.min(r, 12);
     }
 
     if (shape === "arch" && h >= 130 && w >= 180 && r < 500) {
@@ -865,13 +1067,42 @@
       ctx.lineWidth = shape === "glass" ? 1.8 : 1.5;
       ctx.stroke();
     }
+
+    if (shape === "tech" && h >= 90 && w >= 160 && r < 500) {
+      const th = activeRenderStyle.theme;
+      const bLen = 14;
+      ctx.save();
+      ctx.strokeStyle = (th && th.accent) || "#1ED760";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(x, y + bLen); ctx.lineTo(x, y); ctx.lineTo(x + bLen, y);
+      ctx.moveTo(x + w - bLen, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + bLen);
+      ctx.moveTo(x, y + h - bLen); ctx.lineTo(x, y + h); ctx.lineTo(x + bLen, y + h);
+      ctx.moveTo(x + w - bLen, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - bLen);
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   function drawCoverOrMonogram(ctx, img, x, y, w, h, radius, label, theme, isCircle) {
     const shape = activeRenderStyle.cardShape || "default";
     const useArch = !isCircle && shape === "arch" && w >= 100 && h >= 100;
     const usePebble = !isCircle && shape === "organic" && w >= 120 && h >= 120;
-    const effR = shape === "organic" ? Math.min(w / 2, Math.max(radius * 1.8, 28)) : radius;
+    const usePolaroid = !isCircle && shape === "polaroid" && w >= 110 && h >= 110;
+    const effR = shape === "organic"
+      ? Math.min(w / 2, Math.max(radius * 1.8, 28))
+      : (shape === "tech" ? Math.min(radius, 6) : radius);
+
+    if (usePolaroid) {
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.28)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = "#FDFBF7";
+      roundRectPath(ctx, x - 8, y - 8, w + 16, h + 28, 6);
+      ctx.fill();
+      ctx.restore();
+    }
 
     function traceCoverShape() {
       if (isCircle) {
@@ -1992,6 +2223,22 @@
       drawCyberGlassDecorations(ctx, W, H, theme);
     } else if (theme.aesthetic === "sagepaper") {
       drawSagePaperDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "quietluxury") {
+      drawQuietLuxuryDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "espressochic") {
+      drawEspressoChicDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "coquette") {
+      drawCoquetteDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "nothingos") {
+      drawNothingOsDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "cyberhud") {
+      drawCyberHudDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "matisse") {
+      drawMatisseDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "jadefluid") {
+      drawJadeFluidDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "vogueissue") {
+      drawVogueDecorations(ctx, W, H, theme);
     } else {
       ctx.strokeStyle = theme.border;
       ctx.lineWidth = 1.5;
@@ -1999,7 +2246,7 @@
       ctx.stroke();
     }
 
-    // Formas orgânicas extras quando o usuário ativa o estilo Orgânico ou Vidro em qualquer tema
+    // Formas orgânicas / tech extras quando o usuário ativa na barra de personalização
     if (activeRenderStyle.cardShape === "organic") {
       drawOrganicBlob(ctx, W * 0.92, H * 0.30, 175, 140, 1.4, theme.bgGlow, null);
       drawOrganicBlob(ctx, W * 0.08, H * 0.66, 190, 150, 3.3, theme.bgGlow2, null);
@@ -2007,7 +2254,113 @@
     } else if (activeRenderStyle.cardShape === "glass") {
       drawSoftAuraOrb(ctx, W * 0.25, H * 0.32, W * 0.42, theme.accent, 0.22);
       drawSoftAuraOrb(ctx, W * 0.78, H * 0.70, W * 0.42, theme.accent2, 0.20);
+    } else if (activeRenderStyle.cardShape === "tech") {
+      ctx.save();
+      ctx.fillStyle = theme.isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.07)";
+      for (let gx = 40; gx < W - 30; gx += 34) {
+        for (let gy = 40; gy < H - 30; gy += 34) {
+          ctx.fillRect(gx, gy, 2, 2);
+        }
+      }
+      ctx.restore();
     }
+  }
+
+  function drawQuietLuxuryDecorations(ctx, W, H, theme) {
+    ctx.save();
+    ctx.strokeStyle = theme.border;
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(32, 32, W - 64, H - 64);
+    ctx.strokeStyle = theme.accent;
+    ctx.globalAlpha = 0.35;
+    ctx.strokeRect(42, 42, W - 84, H - 84);
+    ctx.restore();
+  }
+
+  function drawEspressoChicDecorations(ctx, W, H, theme) {
+    drawOrganicBlob(ctx, W * 0.88, H * 0.16, 210, 170, 0.9, "rgba(180, 105, 62, 0.14)", null);
+    drawOrganicBlob(ctx, W * 0.10, H * 0.84, 220, 180, 2.5, "rgba(111, 69, 46, 0.12)", null);
+    drawFlowingRibbon(ctx, W, H * 0.22, 24, 1.8, 0.5, "rgba(111, 69, 46, 0.18)", 1.5);
+  }
+
+  function drawCoquetteDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.22, H * 0.18, 280, "#F472B6", 0.24);
+    drawSoftAuraOrb(ctx, W * 0.82, H * 0.82, 300, "#FB7185", 0.20);
+    drawSparkleStar(ctx, W * 0.14, H * 0.26, 16, theme.accent, 0.45);
+    drawSparkleStar(ctx, W * 0.88, H * 0.34, 14, theme.accent2, 0.45);
+    drawSparkleStar(ctx, W * 0.84, H * 0.76, 18, theme.accent, 0.40);
+    ctx.save();
+    ctx.strokeStyle = "rgba(159, 18, 57, 0.18)";
+    ctx.lineWidth = 1.6;
+    roundRectPath(ctx, 28, 28, W - 56, H - 56, 44);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawNothingOsDecorations(ctx, W, H, theme) {
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+    for (let x = 36; x < W - 30; x += 26) {
+      for (let y = 36; y < H - 30; y += 26) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = theme.accent;
+    ctx.beginPath();
+    ctx.arc(W - 58, 58, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.restore();
+  }
+
+  function drawCyberHudDecorations(ctx, W, H, theme) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(0, 240, 255, 0.12)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 90) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += 90) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 2.5;
+    const m = 28;
+    const l = 40;
+    ctx.beginPath();
+    ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m);
+    ctx.moveTo(W - m - l, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + l);
+    ctx.moveTo(m, H - m - l); ctx.lineTo(m, H - m); ctx.lineTo(m + l, H - m);
+    ctx.moveTo(W - m - l, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - l);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMatisseDecorations(ctx, W, H, theme) {
+    drawOrganicBlob(ctx, W * 0.14, H * 0.14, 150, 120, 0.7, "rgba(29, 78, 216, 0.14)", null);
+    drawOrganicBlob(ctx, W * 0.88, H * 0.30, 140, 170, 2.2, "rgba(234, 88, 12, 0.15)", null);
+    drawOrganicBlob(ctx, W * 0.22, H * 0.86, 170, 130, 4.1, "rgba(234, 179, 8, 0.18)", null);
+  }
+
+  function drawJadeFluidDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.25, H * 0.22, 340, "#34D399", 0.22);
+    drawSoftAuraOrb(ctx, W * 0.82, H * 0.76, 320, "#FBBF24", 0.14);
+    drawOrganicBlob(ctx, W * 0.84, H * 0.18, 190, 150, 1.3, "rgba(52, 211, 153, 0.12)", "rgba(52, 211, 153, 0.26)");
+    drawFlowingRibbon(ctx, W, H * 0.56, 34, 1.7, 0.9, "rgba(167, 243, 208, 0.20)", 1.6);
+  }
+
+  function drawVogueDecorations(ctx, W, H, theme) {
+    ctx.save();
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(26, 26, W - 52, H - 52);
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(26, 26, W - 52, 10);
+    ctx.restore();
   }
 
   function drawHeaderAndFooter(ctx, W, H, report, options, theme, badgeRightText) {
@@ -2022,7 +2375,14 @@
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     const isAllTime = Boolean(report.isAllTime || report.is_all_time);
-    ctx.fillText(isAllTime ? "🏆 MÁQUINA DO TEMPO · ALL-TIME" : "MÁQUINA DO TEMPO · SPOTIFY", padX, topY + 18);
+    const isYearly = Boolean(report.isYearly || report.is_yearly);
+    ctx.fillText(
+      isAllTime
+        ? "🏆 MÁQUINA DO TEMPO · ALL-TIME"
+        : (isYearly ? `📅 RETROSPECTIVA ANUAL · ${report.year}` : "MÁQUINA DO TEMPO · SPOTIFY"),
+      padX,
+      topY + 18
+    );
 
     const rightLabel = badgeRightText || report.edition_tag || `EDIÇÃO ${String(report.month_number).padStart(2, "0")}/${report.year}`;
     ctx.font = '600 17px "JetBrains Mono", monospace';
@@ -3601,6 +3961,143 @@
     }
   }
 
+  function drawAnualSlide(ctx, W, H, report, options, theme, imgs, box) {
+    const isStory = H > 1600;
+    const isSquare = H <= 1120;
+    const { padX, topY, bottomY } = box;
+    const s = report.summary || {};
+    const a1 = (report.top_artists || [])[0];
+    const t1 = (report.top_tracks || [])[0];
+    const al1 = (report.top_albums || [])[0];
+    const yrLabel = report.isAllTime || report.is_all_time
+      ? "ALL-TIME"
+      : String(report.year || new Date().getFullYear());
+
+    let y = topY + (isStory ? 18 : 10);
+
+    // Kicker + Título Anual
+    ctx.fillStyle = theme.accent;
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.textAlign = "left";
+    ctx.fillText(`📅 RETROSPECTIVA ${yrLabel} · RESUMO OFICIAL`, padX, y + 12);
+    y += 38;
+
+    ctx.fillStyle = theme.ink;
+    const titleSize = isSquare ? 52 : (isStory ? 68 : 58);
+    ctx.font = getDisplayFont(titleSize, 700);
+    ctx.fillText(`Meu Ano em Música · ${yrLabel}`, padX, y + titleSize * 0.55);
+    y += titleSize + 18;
+
+    // 4 KPIs em grade 2x2 ou 4x1
+    const kpiGap = 14;
+    const kpiCols = isSquare ? 4 : 2;
+    const kpiW = (W - padX * 2 - kpiGap * (kpiCols - 1)) / kpiCols;
+    const kpiH = isStory ? 104 : (isSquare ? 88 : 92);
+    const kpis = [
+      { label: "HORAS OUVIDAS", val: `${s.total_hours || 0}h` },
+      { label: "REPRODUÇÕES", val: fmtNum(s.total_plays || 0) },
+      { label: "ARTISTAS ÚNICOS", val: fmtNum(s.unique_artists || 0) },
+      { label: "SEQUÊNCIA MAX", val: `${s.longest_streak_days || 0} dias` }
+    ];
+
+    kpis.forEach((k, idx) => {
+      const col = idx % kpiCols;
+      const row = Math.floor(idx / kpiCols);
+      const kx = padX + col * (kpiW + kpiGap);
+      const ky = y + row * (kpiH + kpiGap);
+      fillRoundRect(ctx, kx, ky, kpiW, kpiH, 18, theme.surface, theme.border);
+      ctx.fillStyle = theme.muted;
+      ctx.font = '600 15px "JetBrains Mono", monospace';
+      ctx.textAlign = "left";
+      ctx.fillText(k.label, kx + 18, ky + 28);
+      ctx.fillStyle = idx === 0 ? theme.accent : theme.ink;
+      ctx.font = getDisplayFont(isSquare ? 28 : 34, 700);
+      ctx.fillText(k.val, kx + 18, ky + (isSquare ? 64 : 70));
+    });
+
+    y += (isSquare ? 1 : 2) * (kpiH + kpiGap) + 14;
+
+    // Trindade #1 (Artista, Música, Álbum)
+    const trinGap = 14;
+    const trinW = (W - padX * 2 - trinGap * 2) / 3;
+    const trinH = isStory ? 350 : (isSquare ? 260 : 290);
+    const imgSize = trinW - 32;
+    const trinity = [
+      { kicker: "👑 ARTISTA #1", name: a1 ? a1.name : "—", sub: a1 ? `${fmtNum(a1.plays || 0)} plays` : "", img: a1 && a1.image },
+      { kicker: "🎵 MÚSICA #1", name: t1 ? t1.name : "—", sub: t1 ? (t1.artist_names || "") : "", img: t1 && t1.album && t1.album.image },
+      { kicker: "💿 ÁLBUM #1", name: al1 ? al1.name : "—", sub: al1 ? (al1.artist_name || "") : "", img: al1 && al1.image }
+    ];
+
+    trinity.forEach((item, idx) => {
+      const tx = padX + idx * (trinW + trinGap);
+      fillRoundRect(ctx, tx, y, trinW, trinH, 22, theme.surface, theme.border);
+      const im = item.img ? imgs.get(item.img) : null;
+      drawCoverOrMonogram(ctx, im, tx + 16, y + 16, imgSize, imgSize, 16, item.name, theme, idx === 0);
+      ctx.fillStyle = theme.accent;
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.textAlign = "left";
+      ctx.fillText(item.kicker, tx + 16, y + imgSize + 38);
+      ctx.fillStyle = theme.ink;
+      ctx.font = getDisplayFont(21, 700);
+      drawTruncatedText(ctx, item.name, tx + 16, y + imgSize + 66, trinW - 32, "left");
+      ctx.fillStyle = theme.muted;
+      ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
+      drawTruncatedText(ctx, item.sub, tx + 16, y + imgSize + 92, trinW - 32, "left");
+    });
+
+    y += trinH + 18;
+
+    // Bloco inferior: Top 5 Artistas ou Evolução dos Meses / Trimestres
+    const availH = bottomY - y - 14;
+    if (availH >= 170) {
+      fillRoundRect(ctx, padX, y, W - padX * 2, availH, 22, theme.surface, theme.border);
+      const quarters = report.quarters || [];
+      const breakdown = report.monthly_breakdown || [];
+      if (quarters.length && availH >= 220) {
+        ctx.fillStyle = theme.muted;
+        ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.textAlign = "left";
+        ctx.fillText(breakdown.length ? "EVOLUÇÃO POR MÊS & TRIMESTRE" : "ESTAÇÕES DO ANO (Q1–Q4)", padX + 24, y + 32);
+
+        const bars = breakdown.length ? breakdown.slice(-6) : quarters;
+        const maxVal = Math.max(1, ...bars.map((b) => b.total_minutes || b.minutes || b.plays || 1));
+        const chartX = padX + 28;
+        const chartW = W - padX * 2 - 56;
+        const slotW = chartW / bars.length;
+        const barW = Math.min(72, slotW * 0.56);
+        const maxBarH = availH - 108;
+        const baseY = y + availH - 40;
+
+        bars.forEach((b, i) => {
+          const val = b.total_minutes || b.minutes || b.plays || 0;
+          const bh = Math.max(12, Math.round((val / maxVal) * maxBarH));
+          const bx = chartX + i * slotW + (slotW - barW) / 2;
+          const by = baseY - bh;
+          fillRoundRect(ctx, bx, by, barW, bh, 10, val === maxVal ? theme.accent2 : theme.accent, null);
+          ctx.fillStyle = theme.ink;
+          ctx.font = '600 14px "JetBrains Mono", monospace';
+          ctx.textAlign = "center";
+          const lbl = b.short_label ? b.short_label.split(" ")[0] : (b.key || b.label);
+          ctx.fillText(lbl, bx + barW / 2, baseY + 22);
+          ctx.fillStyle = theme.muted;
+          ctx.font = '600 13px "JetBrains Mono", monospace';
+          ctx.fillText(b.hours !== undefined ? `${b.hours}h` : `${b.total_hours || 0}h`, bx + barW / 2, by - 10);
+        });
+      } else {
+        const top3 = (report.top_artists || []).slice(0, 3);
+        ctx.fillStyle = theme.muted;
+        ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.textAlign = "left";
+        ctx.fillText("PÓDIO DE ARTISTAS DO PERÍODO", padX + 24, y + 32);
+        top3.forEach((ar, i) => {
+          ctx.fillStyle = theme.ink;
+          ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+          drawTruncatedText(ctx, `#${i + 1} ${ar.name} · ${fmtNum(ar.plays || 0)} plays`, padX + 24, y + 72 + i * 34, W - padX * 2 - 48, "left");
+        });
+      }
+    }
+  }
+
   async function renderInstagramCanvas(canvas, report, options) {
     await ensureFontsReady();
 
@@ -3630,6 +4127,8 @@
 
     if (mode === "capa") {
       drawCapaSlide(ctx, W, H, report, options, theme, imgs, box);
+    } else if (mode === "anual") {
+      drawAnualSlide(ctx, W, H, report, options, theme, imgs, box);
     } else if (mode === "aura") {
       drawAuraSlide(ctx, W, H, report, options, theme, imgs, box);
     } else if (mode === "artistas") {

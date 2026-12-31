@@ -2929,19 +2929,158 @@ html[data-ui-theme="prism"] {
   --ui-lab-bg: linear-gradient(180deg, rgba(16, 12, 36, 0.55) 0%, rgba(26, 16, 48, 0.55) 100%);
 }
 
+/* Novos Temas Pinterest Chic, Orgânicos & Tech */
+html[data-ui-theme="espresso"] {
+  --ui-bg: #F5EFE9;
+  --ui-bg-grad-a: rgba(140, 94, 60, 0.16);
+  --ui-bg-grad-b: rgba(74, 44, 28, 0.10);
+  --ui-blob-a: rgba(164, 116, 81, 0.22);
+  --ui-blob-b: rgba(111, 72, 49, 0.16);
+  --ui-blob-c: rgba(214, 180, 148, 0.28);
+  --ui-header: rgba(245, 239, 233, 0.88);
+  --ui-band: rgba(235, 224, 214, 0.78);
+  --ui-surface: rgba(255, 252, 249, 0.88);
+  --ui-surface-2: rgba(238, 227, 216, 0.92);
+  --ui-ink: #241712;
+  --ui-muted: #6E5245;
+  --ui-accent: #6F452E;
+  --ui-accent-ink: #FFFBF7;
+  --ui-amber: #B4693E;
+  --ui-border: rgba(111, 69, 46, 0.16);
+  --ui-border-strong: rgba(111, 69, 46, 0.30);
+  --ui-lab-bg: linear-gradient(180deg, rgba(236, 225, 215, 0.55) 0%, rgba(245, 239, 233, 0.85) 100%);
+}
+
+html[data-ui-theme="champagne"] {
+  --ui-bg: #F7F4EE;
+  --ui-bg-grad-a: rgba(166, 130, 74, 0.15);
+  --ui-bg-grad-b: rgba(203, 184, 152, 0.16);
+  --ui-blob-a: rgba(196, 164, 110, 0.22);
+  --ui-blob-b: rgba(218, 200, 170, 0.24);
+  --ui-blob-c: rgba(154, 122, 72, 0.16);
+  --ui-header: rgba(247, 244, 238, 0.90);
+  --ui-band: rgba(239, 233, 221, 0.80);
+  --ui-surface: rgba(255, 254, 250, 0.90);
+  --ui-surface-2: rgba(241, 235, 223, 0.94);
+  --ui-ink: #1C1915;
+  --ui-muted: #696054;
+  --ui-accent: #8C6A36;
+  --ui-accent-ink: #FFFDF8;
+  --ui-amber: #A67C3E;
+  --ui-border: rgba(140, 106, 54, 0.16);
+  --ui-border-strong: rgba(140, 106, 54, 0.30);
+  --ui-lab-bg: linear-gradient(180deg, rgba(238, 232, 219, 0.55) 0%, rgba(247, 244, 238, 0.85) 100%);
+}
+
+html[data-ui-theme="coquette"] {
+  --ui-bg: #FDF5F7;
+  --ui-bg-grad-a: rgba(159, 18, 57, 0.12);
+  --ui-bg-grad-b: rgba(244, 114, 182, 0.16);
+  --ui-blob-a: rgba(251, 207, 232, 0.42);
+  --ui-blob-b: rgba(244, 114, 182, 0.18);
+  --ui-blob-c: rgba(190, 24, 93, 0.12);
+  --ui-header: rgba(253, 245, 247, 0.88);
+  --ui-band: rgba(249, 232, 237, 0.78);
+  --ui-surface: rgba(255, 255, 255, 0.86);
+  --ui-surface-2: rgba(251, 236, 241, 0.92);
+  --ui-ink: #2D1119;
+  --ui-muted: #7C4B59;
+  --ui-accent: #9F1239;
+  --ui-accent-ink: #FFFFFF;
+  --ui-amber: #DB2777;
+  --ui-border: rgba(159, 18, 57, 0.15);
+  --ui-border-strong: rgba(159, 18, 57, 0.28);
+  --ui-lab-bg: linear-gradient(180deg, rgba(249, 230, 236, 0.55) 0%, rgba(253, 245, 247, 0.82) 100%);
+}
+
+html[data-ui-theme="botanical"] {
+  --ui-bg: #F3ECE4;
+  --ui-bg-grad-a: rgba(47, 94, 78, 0.16);
+  --ui-bg-grad-b: rgba(194, 65, 12, 0.12);
+  --ui-blob-a: rgba(47, 94, 78, 0.20);
+  --ui-blob-b: rgba(194, 65, 12, 0.16);
+  --ui-blob-c: rgba(217, 119, 6, 0.15);
+  --ui-header: rgba(243, 236, 228, 0.88);
+  --ui-band: rgba(232, 222, 210, 0.78);
+  --ui-surface: rgba(255, 252, 248, 0.88);
+  --ui-surface-2: rgba(236, 226, 215, 0.92);
+  --ui-ink: #1D241E;
+  --ui-muted: #5A6258;
+  --ui-accent: #2F5E4E;
+  --ui-accent-ink: #FFFFFF;
+  --ui-amber: #C2410C;
+  --ui-border: rgba(47, 94, 78, 0.16);
+  --ui-border-strong: rgba(47, 94, 78, 0.30);
+  --ui-lab-bg: linear-gradient(180deg, rgba(231, 222, 211, 0.55) 0%, rgba(243, 236, 228, 0.85) 100%);
+}
+
+html[data-ui-theme="nothing"] {
+  --ui-bg: #0A0A0C;
+  --ui-bg-grad-a: rgba(255, 42, 42, 0.11);
+  --ui-bg-grad-b: rgba(255, 255, 255, 0.05);
+  --ui-blob-a: rgba(255, 42, 42, 0.18);
+  --ui-blob-b: rgba(255, 255, 255, 0.08);
+  --ui-blob-c: rgba(255, 42, 42, 0.12);
+  --ui-header: rgba(10, 10, 12, 0.92);
+  --ui-band: rgba(18, 18, 22, 0.82);
+  --ui-surface: #131317;
+  --ui-surface-2: #1C1C22;
+  --ui-ink: #FAFAFA;
+  --ui-muted: #A1A1AA;
+  --ui-accent: #FF2E2E;
+  --ui-accent-ink: #FFFFFF;
+  --ui-amber: #FAFAFA;
+  --ui-border: rgba(255, 255, 255, 0.13);
+  --ui-border-strong: rgba(255, 255, 255, 0.28);
+  --ui-lab-bg: linear-gradient(180deg, rgba(12, 12, 15, 0.65) 0%, rgba(20, 20, 24, 0.72) 100%);
+}
+
+html[data-ui-theme="cyberhud"] {
+  --ui-bg: #040812;
+  --ui-bg-grad-a: rgba(184, 255, 60, 0.14);
+  --ui-bg-grad-b: rgba(0, 240, 255, 0.14);
+  --ui-blob-a: rgba(184, 255, 60, 0.18);
+  --ui-blob-b: rgba(0, 240, 255, 0.20);
+  --ui-blob-c: rgba(99, 102, 241, 0.20);
+  --ui-header: rgba(4, 8, 18, 0.88);
+  --ui-band: rgba(9, 16, 32, 0.74);
+  --ui-surface: rgba(12, 21, 40, 0.86);
+  --ui-surface-2: rgba(19, 32, 58, 0.90);
+  --ui-ink: #F0F9FF;
+  --ui-muted: #8FA9C7;
+  --ui-accent: #B8FF3C;
+  --ui-accent-ink: #071202;
+  --ui-amber: #00F0FF;
+  --ui-border: rgba(0, 240, 255, 0.18);
+  --ui-border-strong: rgba(184, 255, 60, 0.34);
+  --ui-lab-bg: linear-gradient(180deg, rgba(6, 12, 26, 0.65) 0%, rgba(12, 24, 48, 0.70) 100%);
+}
+
 /* Contraste limpo nos temas aesthetic claros */
 html[data-ui-theme="aurarose"] .rank-row,
 html[data-ui-theme="matcha"] .rank-row,
 html[data-ui-theme="lilac"] .rank-row,
 html[data-ui-theme="peach"] .rank-row,
+html[data-ui-theme="espresso"] .rank-row,
+html[data-ui-theme="champagne"] .rank-row,
+html[data-ui-theme="coquette"] .rank-row,
+html[data-ui-theme="botanical"] .rank-row,
 html[data-ui-theme="aurarose"] .lab-insight-item,
 html[data-ui-theme="matcha"] .lab-insight-item,
 html[data-ui-theme="lilac"] .lab-insight-item,
 html[data-ui-theme="peach"] .lab-insight-item,
+html[data-ui-theme="espresso"] .lab-insight-item,
+html[data-ui-theme="champagne"] .lab-insight-item,
+html[data-ui-theme="coquette"] .lab-insight-item,
+html[data-ui-theme="botanical"] .lab-insight-item,
 html[data-ui-theme="aurarose"] .compare-metric-row,
 html[data-ui-theme="matcha"] .compare-metric-row,
 html[data-ui-theme="lilac"] .compare-metric-row,
-html[data-ui-theme="peach"] .compare-metric-row {
+html[data-ui-theme="peach"] .compare-metric-row,
+html[data-ui-theme="espresso"] .compare-metric-row,
+html[data-ui-theme="champagne"] .compare-metric-row,
+html[data-ui-theme="coquette"] .compare-metric-row,
+html[data-ui-theme="botanical"] .compare-metric-row {
   background: rgba(24, 18, 22, 0.032) !important;
 }
 
@@ -2949,21 +3088,37 @@ html[data-ui-theme="aurarose"] .vibe-bar-track,
 html[data-ui-theme="matcha"] .vibe-bar-track,
 html[data-ui-theme="lilac"] .vibe-bar-track,
 html[data-ui-theme="peach"] .vibe-bar-track,
+html[data-ui-theme="espresso"] .vibe-bar-track,
+html[data-ui-theme="champagne"] .vibe-bar-track,
+html[data-ui-theme="coquette"] .vibe-bar-track,
+html[data-ui-theme="botanical"] .vibe-bar-track,
 html[data-ui-theme="aurarose"] .rank-bar-track,
 html[data-ui-theme="matcha"] .rank-bar-track,
 html[data-ui-theme="lilac"] .rank-bar-track,
 html[data-ui-theme="peach"] .rank-bar-track,
+html[data-ui-theme="espresso"] .rank-bar-track,
+html[data-ui-theme="champagne"] .rank-bar-track,
+html[data-ui-theme="coquette"] .rank-bar-track,
+html[data-ui-theme="botanical"] .rank-bar-track,
 html[data-ui-theme="aurarose"] .compare-bar-track,
 html[data-ui-theme="matcha"] .compare-bar-track,
 html[data-ui-theme="lilac"] .compare-bar-track,
-html[data-ui-theme="peach"] .compare-bar-track {
+html[data-ui-theme="peach"] .compare-bar-track,
+html[data-ui-theme="espresso"] .compare-bar-track,
+html[data-ui-theme="champagne"] .compare-bar-track,
+html[data-ui-theme="coquette"] .compare-bar-track,
+html[data-ui-theme="botanical"] .compare-bar-track {
   background: rgba(24, 18, 22, 0.10) !important;
 }
 
 html[data-ui-theme="aurarose"] .cal-day,
 html[data-ui-theme="matcha"] .cal-day,
 html[data-ui-theme="lilac"] .cal-day,
-html[data-ui-theme="peach"] .cal-day {
+html[data-ui-theme="peach"] .cal-day,
+html[data-ui-theme="espresso"] .cal-day,
+html[data-ui-theme="champagne"] .cal-day,
+html[data-ui-theme="coquette"] .cal-day,
+html[data-ui-theme="botanical"] .cal-day {
   background: var(--ui-surface-2) !important;
   color: var(--ui-ink) !important;
 }
@@ -2975,7 +3130,15 @@ html[data-ui-theme="matcha"] .cal-day.lvl-4,
 html[data-ui-theme="lilac"] .cal-day.lvl-3,
 html[data-ui-theme="lilac"] .cal-day.lvl-4,
 html[data-ui-theme="peach"] .cal-day.lvl-3,
-html[data-ui-theme="peach"] .cal-day.lvl-4 {
+html[data-ui-theme="peach"] .cal-day.lvl-4,
+html[data-ui-theme="espresso"] .cal-day.lvl-3,
+html[data-ui-theme="espresso"] .cal-day.lvl-4,
+html[data-ui-theme="champagne"] .cal-day.lvl-3,
+html[data-ui-theme="champagne"] .cal-day.lvl-4,
+html[data-ui-theme="coquette"] .cal-day.lvl-3,
+html[data-ui-theme="coquette"] .cal-day.lvl-4,
+html[data-ui-theme="botanical"] .cal-day.lvl-3,
+html[data-ui-theme="botanical"] .cal-day.lvl-4 {
   background: var(--ui-accent) !important;
   color: var(--ui-accent-ink) !important;
 }
@@ -2983,7 +3146,11 @@ html[data-ui-theme="peach"] .cal-day.lvl-4 {
 html[data-ui-theme="aurarose"] .achievement-pill.is-unlocked,
 html[data-ui-theme="matcha"] .achievement-pill.is-unlocked,
 html[data-ui-theme="lilac"] .achievement-pill.is-unlocked,
-html[data-ui-theme="peach"] .achievement-pill.is-unlocked {
+html[data-ui-theme="peach"] .achievement-pill.is-unlocked,
+html[data-ui-theme="espresso"] .achievement-pill.is-unlocked,
+html[data-ui-theme="champagne"] .achievement-pill.is-unlocked,
+html[data-ui-theme="coquette"] .achievement-pill.is-unlocked,
+html[data-ui-theme="botanical"] .achievement-pill.is-unlocked {
   background: var(--ui-surface) !important;
   border-color: var(--ui-accent) !important;
 }
@@ -3203,4 +3370,156 @@ html[data-ui-theme] body .mosaic-preview-box {
   background: var(--ui-surface-2) !important;
   border-color: var(--ui-border-strong) !important;
   border-radius: 24px !important;
+}
+
+/* 6. Modo Tech HUD na Interface (data-ui-shape="tech") */
+html[data-ui-shape="tech"] body {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(920px 440px at 85% -120px, var(--ui-bg-grad-a), transparent 70%),
+    radial-gradient(760px 380px at 10% 10%, var(--ui-bg-grad-b), transparent 70%) !important;
+  background-size: 22px 22px, 100% 100%, 100% 100% !important;
+}
+
+html[data-ui-shape="tech"] .panel-card,
+html[data-ui-shape="tech"] .lab-card,
+html[data-ui-shape="tech"] .spotlight-card,
+html[data-ui-shape="tech"] .kpi-card {
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px var(--ui-border) !important;
+}
+
+html[data-ui-shape="tech"] .btn,
+html[data-ui-shape="tech"] .month-pill,
+html[data-ui-shape="tech"] .ctrl-btn,
+html[data-ui-shape="tech"] .theme-btn,
+html[data-ui-shape="tech"] .segmented,
+html[data-ui-shape="tech"] .seg-btn,
+html[data-ui-shape="tech"] .search-input {
+  border-radius: 5px !important;
+}
+
+html[data-ui-shape="tech"] .month-title,
+html[data-ui-shape="tech"] .section-head h2 {
+  font-family: var(--font-mono) !important;
+  letter-spacing: -0.03em;
+}
+
+/* 7. Pill Especial: Retrospectiva Anual */
+.month-pill.is-yearly {
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.12)) !important;
+}
+
+.month-pill.is-yearly.is-active {
+  background: linear-gradient(135deg, #38BDF8, #818CF8) !important;
+  color: #06101F !important;
+  border-color: transparent !important;
+}
+
+/* 8. Novas Estatísticas Divertidas & Trimestres Anuais */
+.fun-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.fun-stat-card {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.fun-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ui-accent);
+}
+
+.fun-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fun-stat-icon {
+  font-size: 1.35rem;
+}
+
+.fun-stat-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ui-muted);
+}
+
+.fun-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: var(--ui-ink);
+  line-height: 1.2;
+}
+
+.fun-stat-desc {
+  font-size: 0.82rem;
+  color: var(--ui-muted);
+  margin: 0;
+}
+
+.quarters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 820px) {
+  .quarters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.quarter-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--ui-surface-2);
+  border: 1px solid var(--ui-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quarter-card.is-peak {
+  border-color: var(--ui-accent);
+  box-shadow: 0 4px 18px var(--ui-bg-grad-a);
+}
+
+.quarter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ui-accent);
+  font-weight: 700;
+}
+
+.quarter-hours {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ui-ink);
+}
+
+.quarter-meta {
+  font-size: 0.78rem;
+  color: var(--ui-muted);
 }
