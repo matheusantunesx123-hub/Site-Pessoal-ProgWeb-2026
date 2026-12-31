@@ -3962,9 +3962,7 @@
   }
 
   function drawAnualSlide(ctx, W, H, report, options, theme, imgs, box) {
-    const isStory = H > 1600;
-    const isSquare = H <= 1120;
-    const { padX, topY, bottomY } = box;
+    const { padX, contentTop, contentBottom, isStory, isSquare } = box;
     const s = report.summary || {};
     const a1 = (report.top_artists || [])[0];
     const t1 = (report.top_tracks || [])[0];
@@ -3973,7 +3971,7 @@
       ? "ALL-TIME"
       : String(report.year || new Date().getFullYear());
 
-    let y = topY + (isStory ? 18 : 10);
+    let y = contentTop + (isStory ? 6 : 0);
 
     // Kicker + Título Anual
     ctx.fillStyle = theme.accent;
@@ -4048,7 +4046,7 @@
     y += trinH + 18;
 
     // Bloco inferior: Top 5 Artistas ou Evolução dos Meses / Trimestres
-    const availH = bottomY - y - 14;
+    const availH = contentBottom - y - 10;
     if (availH >= 170) {
       fillRoundRect(ctx, padX, y, W - padX * 2, availH, 22, theme.surface, theme.border);
       const quarters = report.quarters || [];
