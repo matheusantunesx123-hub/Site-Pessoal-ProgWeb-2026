@@ -1,34 +1,34 @@
 {
-  "generated_at": "2026-12-31T19:36:18.405640+00:00",
+  "generated_at": "2026-12-31T20:37:49.782241+00:00",
   "default_month": "2026-12",
   "has_all_time": true,
   "all_time": {
-    "total_plays": 6609,
-    "total_minutes": 22364,
-    "total_hours": 372.7,
-    "unique_artists": 1791,
-    "unique_tracks": 2851,
-    "unique_albums": 2120,
-    "months_count": 5,
-    "first_month": "2026-08",
+    "total_plays": 41569,
+    "total_minutes": 120597,
+    "total_hours": 2010.0,
+    "unique_artists": 3563,
+    "unique_tracks": 9691,
+    "unique_albums": 6773,
+    "months_count": 29,
+    "first_month": "2024-08",
     "last_month": "2026-12",
     "has_spotify_long_term": true,
     "top_artist": {
       "name": "Urias",
       "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
-      "plays": 694
+      "plays": 1686
     },
     "top_track": {
       "name": "Espelhos d'água",
       "artist_names": "Preta Gil",
       "album_image": "https://i.scdn.co/image/ab67616d0000b2735f46bc8a4692e3d7d356181e",
-      "plays": 100
+      "plays": 144
     },
     "top_album": {
-      "name": "HER MIND",
-      "artist_name": "Urias",
-      "image": "https://i.scdn.co/image/ab67616d0000b2731408c1b60f71e68d0b84b789",
-      "plays": 170
+      "name": "Tara e Tal",
+      "artist_name": "DUDA BEAT",
+      "image": "https://i.scdn.co/image/ab67616d0000b2735d8edb7dfcaf8791af149853",
+      "plays": 434
     }
   },
   "years": [
@@ -37,30 +37,92 @@
       "year": 2026,
       "label": "Ano 2026",
       "short_label": "ANO 2026",
-      "total_plays": 6609,
-      "total_minutes": 22364,
-      "total_hours": 372.7,
-      "unique_artists": 1791,
-      "unique_tracks": 2851,
-      "unique_albums": 2120,
-      "active_days": 111,
-      "months_count": 5,
+      "total_plays": 20446,
+      "total_minutes": 65153,
+      "total_hours": 1085.9,
+      "unique_artists": 2642,
+      "unique_tracks": 6271,
+      "unique_albums": 4328,
+      "active_days": 347,
+      "months_count": 12,
       "top_artist": {
         "name": "Urias",
         "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
-        "plays": 694
+        "plays": 1408
       },
       "top_track": {
         "name": "Espelhos d'água",
         "artist_names": "Preta Gil",
         "album_image": "https://i.scdn.co/image/ab67616d0000b2735f46bc8a4692e3d7d356181e",
-        "plays": 100
+        "plays": 124
       },
       "top_album": {
         "name": "HER MIND",
         "artist_name": "Urias",
         "image": "https://i.scdn.co/image/ab67616d0000b2731408c1b60f71e68d0b84b789",
-        "plays": 170
+        "plays": 374
+      }
+    },
+    {
+      "key": "year_2025",
+      "year": 2025,
+      "label": "Ano 2025",
+      "short_label": "ANO 2025",
+      "total_plays": 15445,
+      "total_minutes": 42172,
+      "total_hours": 702.9,
+      "unique_artists": 1665,
+      "unique_tracks": 4170,
+      "unique_albums": 3051,
+      "active_days": 357,
+      "months_count": 12,
+      "top_artist": {
+        "name": "DUDA BEAT",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
+        "plays": 709
+      },
+      "top_track": {
+        "name": "As Canções Que Você Fez Pra Mim",
+        "artist_names": "Maria Bethânia",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2738d2adca42edebb7b51c46032",
+        "plays": 80
+      },
+      "top_album": {
+        "name": "Coisas Naturais",
+        "artist_name": "Marina Sena",
+        "image": "https://i.scdn.co/image/ab67616d0000b2737ae4d78852e406eff2f4eef6",
+        "plays": 362
+      }
+    },
+    {
+      "key": "year_2024",
+      "year": 2024,
+      "label": "Ano 2024",
+      "short_label": "ANO 2024",
+      "total_plays": 5678,
+      "total_minutes": 13272,
+      "total_hours": 221.2,
+      "unique_artists": 706,
+      "unique_tracks": 1310,
+      "unique_albums": 1091,
+      "active_days": 108,
+      "months_count": 5,
+      "top_artist": {
+        "name": "Jão",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe4b5c3d3af19c3d107f29c69",
+        "plays": 304
+      },
+      "top_track": {
+        "name": "Pow Pow na Pepekinha",
+        "artist_names": "DJ Gouveia",
+        "album_image": null,
+        "plays": 51
+      },
+      "top_album": {
+        "name": "ICARUS",
+        "artist_name": "BK",
+        "image": "https://i.scdn.co/image/ab67616d0000b273a4362ef6429c2c80ff0cfc05",
+        "plays": 133
       }
     }
   ],
@@ -70,24 +132,24 @@
       "label": "Dezembro 2026",
       "short_label": "DEZ 2026",
       "is_current_month": true,
-      "total_plays": 50,
-      "total_minutes": 179,
-      "total_hours": 3.0,
-      "unique_artists": 66,
-      "unique_tracks": 35,
-      "active_days": 2,
+      "total_plays": 2029,
+      "total_minutes": 6580,
+      "total_hours": 109.7,
+      "unique_artists": 614,
+      "unique_tracks": 1032,
+      "active_days": 30,
       "dominant_period": "noite",
       "personality_tag": "Coruja Noturna",
       "top_artist": {
-        "name": "MC Jvila",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
-        "plays": 10
+        "name": "Urias",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
+        "plays": 167
       },
       "top_track": {
         "name": "Geme Baixo",
         "artist_names": "MC Jvila, Menor MC, DJ Dael, G.A, DJ JOÃO PEREIRA, Galdino, Honaiser",
         "album_image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
-        "plays": 7
+        "plays": 44
       },
       "has_short_term": true
     },
@@ -96,24 +158,24 @@
       "label": "Novembro 2026",
       "short_label": "NOV 2026",
       "is_current_month": false,
-      "total_plays": 1469,
-      "total_minutes": 5255,
-      "total_hours": 87.6,
-      "unique_artists": 560,
-      "unique_tracks": 847,
-      "active_days": 25,
+      "total_plays": 2188,
+      "total_minutes": 7137,
+      "total_hours": 118.9,
+      "unique_artists": 673,
+      "unique_tracks": 1179,
+      "active_days": 30,
       "dominant_period": "madrugada",
       "personality_tag": "Trilha da Madrugada",
       "top_artist": {
         "name": "Urias",
         "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
-        "plays": 196
+        "plays": 265
       },
       "top_track": {
         "name": "Everybody",
         "artist_names": "Honey Dijon, Pabllo Vittar, Urias",
         "album_image": "https://i.scdn.co/image/ab67616d0000b273b3a71b16a78774a3ea0c1b6d",
-        "plays": 24
+        "plays": 32
       },
       "has_short_term": false
     },
@@ -122,24 +184,24 @@
       "label": "Outubro 2026",
       "short_label": "OUT 2026",
       "is_current_month": false,
-      "total_plays": 1755,
-      "total_minutes": 5855,
-      "total_hours": 97.6,
-      "unique_artists": 685,
-      "unique_tracks": 956,
+      "total_plays": 2528,
+      "total_minutes": 7883,
+      "total_hours": 131.4,
+      "unique_artists": 806,
+      "unique_tracks": 1300,
       "active_days": 31,
-      "dominant_period": "noite",
-      "personality_tag": "Coruja Noturna",
+      "dominant_period": "madrugada",
+      "personality_tag": "Trilha da Madrugada",
       "top_artist": {
         "name": "Urias",
         "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
-        "plays": 297
+        "plays": 414
       },
       "top_track": {
         "name": "Codinome Exagerado",
         "artist_names": "HODARI, Urias",
         "album_image": "https://i.scdn.co/image/ab67616d0000b27356637df2ac501dbf8a44d86f",
-        "plays": 38
+        "plays": 49
       },
       "has_short_term": false
     },
@@ -148,24 +210,24 @@
       "label": "Setembro 2026",
       "short_label": "SET 2026",
       "is_current_month": false,
-      "total_plays": 1980,
-      "total_minutes": 6735,
-      "total_hours": 112.3,
-      "unique_artists": 794,
-      "unique_tracks": 1167,
+      "total_plays": 2798,
+      "total_minutes": 9070,
+      "total_hours": 151.2,
+      "unique_artists": 899,
+      "unique_tracks": 1474,
       "active_days": 29,
       "dominant_period": "madrugada",
       "personality_tag": "Trilha da Madrugada",
       "top_artist": {
         "name": "CACAU CHUU",
         "image": "https://i.scdn.co/image/ab6761610000e5eb6a6b549b05f7d3855273290b",
-        "plays": 116
+        "plays": 140
       },
       "top_track": {
         "name": "Cool for the Summer - Rock Version",
         "artist_names": "Demi Lovato",
         "album_image": "https://i.scdn.co/image/ab67616d0000b273c935454aba6964245bb3258e",
-        "plays": 49
+        "plays": 54
       },
       "has_short_term": false
     },
@@ -174,24 +236,648 @@
       "label": "Agosto 2026",
       "short_label": "AGO 2026",
       "is_current_month": false,
-      "total_plays": 1355,
-      "total_minutes": 4339,
-      "total_hours": 72.3,
-      "unique_artists": 640,
-      "unique_tracks": 750,
-      "active_days": 24,
+      "total_plays": 2429,
+      "total_minutes": 7237,
+      "total_hours": 120.6,
+      "unique_artists": 929,
+      "unique_tracks": 1364,
+      "active_days": 31,
       "dominant_period": "madrugada",
       "personality_tag": "Trilha da Madrugada",
       "top_artist": {
         "name": "Urias",
         "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
-        "plays": 115
+        "plays": 180
       },
       "top_track": {
         "name": "Espelhos d'água",
         "artist_names": "Preta Gil",
         "album_image": "https://i.scdn.co/image/ab67616d0000b2735f46bc8a4692e3d7d356181e",
+        "plays": 104
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2026-07",
+      "label": "Julho 2026",
+      "short_label": "JUL 2026",
+      "is_current_month": false,
+      "total_plays": 1602,
+      "total_minutes": 5222,
+      "total_hours": 87.0,
+      "unique_artists": 487,
+      "unique_tracks": 897,
+      "active_days": 31,
+      "dominant_period": "madrugada",
+      "personality_tag": "Trilha da Madrugada",
+      "top_artist": {
+        "name": "Urias",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
+        "plays": 121
+      },
+      "top_track": {
+        "name": "Mi Buen Amor",
+        "artist_names": "Mon Laferte, Bunbury",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b273ac6e52ed084e8209691f208f",
+        "plays": 72
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2026-06",
+      "label": "Junho 2026",
+      "short_label": "JUN 2026",
+      "is_current_month": false,
+      "total_plays": 1070,
+      "total_minutes": 3705,
+      "total_hours": 61.7,
+      "unique_artists": 322,
+      "unique_tracks": 614,
+      "active_days": 29,
+      "dominant_period": "madrugada",
+      "personality_tag": "Trilha da Madrugada",
+      "top_artist": {
+        "name": "DUDA BEAT",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
+        "plays": 88
+      },
+      "top_track": {
+        "name": "Late Redemption",
+        "artist_names": "ANGRA",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b273deae82e5c6e6a2751fe0616a",
+        "plays": 28
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2026-05",
+      "label": "Maio 2026",
+      "short_label": "MAI 2026",
+      "is_current_month": false,
+      "total_plays": 1142,
+      "total_minutes": 3672,
+      "total_hours": 61.2,
+      "unique_artists": 349,
+      "unique_tracks": 615,
+      "active_days": 30,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "DUDA BEAT",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
+        "plays": 107
+      },
+      "top_track": {
+        "name": "Fire In My Heart",
+        "artist_names": "Escape from New York",
+        "album_image": null,
+        "plays": 29
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2026-04",
+      "label": "Abril 2026",
+      "short_label": "ABR 2026",
+      "is_current_month": false,
+      "total_plays": 1160,
+      "total_minutes": 4010,
+      "total_hours": 66.8,
+      "unique_artists": 320,
+      "unique_tracks": 714,
+      "active_days": 29,
+      "dominant_period": "madrugada",
+      "personality_tag": "Trilha da Madrugada",
+      "top_artist": {
+        "name": "Calcinha Preta",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebdd75359bbc82768f97b71b26",
+        "plays": 46
+      },
+      "top_track": {
+        "name": "This I Love",
+        "artist_names": "Guns N' Roses",
+        "album_image": null,
+        "plays": 14
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2026-03",
+      "label": "Março 2026",
+      "short_label": "MAR 2026",
+      "is_current_month": false,
+      "total_plays": 2355,
+      "total_minutes": 7521,
+      "total_hours": 125.3,
+      "unique_artists": 490,
+      "unique_tracks": 1247,
+      "active_days": 31,
+      "dominant_period": "madrugada",
+      "personality_tag": "Trilha da Madrugada",
+      "top_artist": {
+        "name": "Lana Del Rey",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebb99cacf8acd5378206767261",
+        "plays": 88
+      },
+      "top_track": {
+        "name": "Territorial",
+        "artist_names": "Kali Uchis",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b273a7493f1985f820a9add223d2",
+        "plays": 16
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2026-02",
+      "label": "Fevereiro 2026",
+      "short_label": "FEV 2026",
+      "is_current_month": false,
+      "total_plays": 685,
+      "total_minutes": 1844,
+      "total_hours": 30.7,
+      "unique_artists": 236,
+      "unique_tracks": 425,
+      "active_days": 21,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "PEDRO SAMPAIO",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb00c4711598d624ac9bb42b6b",
+        "plays": 63
+      },
+      "top_track": {
+        "name": "SEQUÊNCIA CUNT (feat. Clementaum)",
+        "artist_names": "PEDRO SAMPAIO",
+        "album_image": null,
+        "plays": 19
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2026-01",
+      "label": "Janeiro 2026",
+      "short_label": "JAN 2026",
+      "is_current_month": false,
+      "total_plays": 460,
+      "total_minutes": 1273,
+      "total_hours": 21.2,
+      "unique_artists": 234,
+      "unique_tracks": 298,
+      "active_days": 25,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "Calcinha Preta",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebdd75359bbc82768f97b71b26",
+        "plays": 41
+      },
+      "top_track": {
+        "name": "Mágica",
+        "artist_names": "Calcinha Preta",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2730feadb03b09b02564d643132",
+        "plays": 10
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-12",
+      "label": "Dezembro 2025",
+      "short_label": "DEZ 2025",
+      "is_current_month": false,
+      "total_plays": 1151,
+      "total_minutes": 3285,
+      "total_hours": 54.8,
+      "unique_artists": 409,
+      "unique_tracks": 680,
+      "active_days": 31,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "BK",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb2f62cca721307bb984d808df",
+        "plays": 56
+      },
+      "top_track": {
+        "name": "Muido de Vaquejada",
+        "artist_names": "José De Gado O Vaqueiro Testado",
+        "album_image": null,
+        "plays": 10
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-11",
+      "label": "Novembro 2025",
+      "short_label": "NOV 2025",
+      "is_current_month": false,
+      "total_plays": 1986,
+      "total_minutes": 5743,
+      "total_hours": 95.7,
+      "unique_artists": 443,
+      "unique_tracks": 910,
+      "active_days": 30,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "Venere Vai Venus",
+        "image": "https://i.scdn.co/image/ab67616d0000b2731ddb107e5d16065d0ae93c46",
         "plays": 87
+      },
+      "top_track": {
+        "name": "Ciúmes",
+        "artist_names": "Venere Vai Venus",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2731ddb107e5d16065d0ae93c46",
+        "plays": 38
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-10",
+      "label": "Outubro 2025",
+      "short_label": "OUT 2025",
+      "is_current_month": false,
+      "total_plays": 1537,
+      "total_minutes": 4195,
+      "total_hours": 69.9,
+      "unique_artists": 408,
+      "unique_tracks": 740,
+      "active_days": 30,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "Maria Bethânia",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb6dd0de52c3b1a36a6400eb6d",
+        "plays": 181
+      },
+      "top_track": {
+        "name": "Palavras",
+        "artist_names": "Maria Bethânia",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2738d2adca42edebb7b51c46032",
+        "plays": 24
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-09",
+      "label": "Setembro 2025",
+      "short_label": "SET 2025",
+      "is_current_month": false,
+      "total_plays": 1191,
+      "total_minutes": 3292,
+      "total_hours": 54.9,
+      "unique_artists": 301,
+      "unique_tracks": 557,
+      "active_days": 29,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "DUDA BEAT",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
+        "plays": 169
+      },
+      "top_track": {
+        "name": "As Canções Que Você Fez Pra Mim",
+        "artist_names": "Maria Bethânia",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2738d2adca42edebb7b51c46032",
+        "plays": 33
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-08",
+      "label": "Agosto 2025",
+      "short_label": "AGO 2025",
+      "is_current_month": false,
+      "total_plays": 1481,
+      "total_minutes": 3950,
+      "total_hours": 65.8,
+      "unique_artists": 372,
+      "unique_tracks": 635,
+      "active_days": 31,
+      "dominant_period": "tarde",
+      "personality_tag": "Viciado no Repeat",
+      "top_artist": {
+        "name": "DUDA BEAT",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
+        "plays": 125
+      },
+      "top_track": {
+        "name": "a última dança",
+        "artist_names": "Link do Zap",
+        "album_image": null,
+        "plays": 19
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-07",
+      "label": "Julho 2025",
+      "short_label": "JUL 2025",
+      "is_current_month": false,
+      "total_plays": 1007,
+      "total_minutes": 2744,
+      "total_hours": 45.7,
+      "unique_artists": 322,
+      "unique_tracks": 535,
+      "active_days": 31,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "BK",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb2f62cca721307bb984d808df",
+        "plays": 55
+      },
+      "top_track": {
+        "name": "Homem Com H",
+        "artist_names": "Ney Matogrosso",
+        "album_image": null,
+        "plays": 23
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-06",
+      "label": "Junho 2025",
+      "short_label": "JUN 2025",
+      "is_current_month": false,
+      "total_plays": 1191,
+      "total_minutes": 3399,
+      "total_hours": 56.6,
+      "unique_artists": 355,
+      "unique_tracks": 618,
+      "active_days": 30,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "Kali Uchis",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb37cfef7964da2f1b983b0279",
+        "plays": 61
+      },
+      "top_track": {
+        "name": "Dealer",
+        "artist_names": "Lana Del Rey",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2736946deb6f548e464b385ee0e",
+        "plays": 16
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-05",
+      "label": "Maio 2025",
+      "short_label": "MAI 2025",
+      "is_current_month": false,
+      "total_plays": 1337,
+      "total_minutes": 3547,
+      "total_hours": 59.1,
+      "unique_artists": 363,
+      "unique_tracks": 579,
+      "active_days": 31,
+      "dominant_period": "tarde",
+      "personality_tag": "Viciado no Repeat",
+      "top_artist": {
+        "name": "Kali Uchis",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb37cfef7964da2f1b983b0279",
+        "plays": 100
+      },
+      "top_track": {
+        "name": "Devolva-Me (Ao Vivo)",
+        "artist_names": "Adriana Calcanhotto",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b273fd696b588b662b8e7d1510cb",
+        "plays": 49
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-04",
+      "label": "Abril 2025",
+      "short_label": "ABR 2025",
+      "is_current_month": false,
+      "total_plays": 1492,
+      "total_minutes": 3932,
+      "total_hours": 65.5,
+      "unique_artists": 313,
+      "unique_tracks": 498,
+      "active_days": 30,
+      "dominant_period": "tarde",
+      "personality_tag": "Viciado no Repeat",
+      "top_artist": {
+        "name": "Marina Sena",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebc2759963403163bf6dc8e0ff",
+        "plays": 347
+      },
+      "top_track": {
+        "name": "Anjo",
+        "artist_names": "Marina Sena",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2737ae4d78852e406eff2f4eef6",
+        "plays": 41
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-03",
+      "label": "Março 2025",
+      "short_label": "MAR 2025",
+      "is_current_month": false,
+      "total_plays": 1123,
+      "total_minutes": 3074,
+      "total_hours": 51.2,
+      "unique_artists": 286,
+      "unique_tracks": 526,
+      "active_days": 28,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "DUDA BEAT",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
+        "plays": 51
+      },
+      "top_track": {
+        "name": "Abracadabra",
+        "artist_names": "Lady Gaga",
+        "album_image": null,
+        "plays": 29
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-02",
+      "label": "Fevereiro 2025",
+      "short_label": "FEV 2025",
+      "is_current_month": false,
+      "total_plays": 826,
+      "total_minutes": 2135,
+      "total_hours": 35.6,
+      "unique_artists": 284,
+      "unique_tracks": 436,
+      "active_days": 26,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "Kali Uchis",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb37cfef7964da2f1b983b0279",
+        "plays": 45
+      },
+      "top_track": {
+        "name": "Good Luck, Babe!",
+        "artist_names": "Chappell Roan",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b27391b4bc7c88d91a42e0f3a8b7",
+        "plays": 20
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2025-01",
+      "label": "Janeiro 2025",
+      "short_label": "JAN 2025",
+      "is_current_month": false,
+      "total_plays": 1123,
+      "total_minutes": 2877,
+      "total_hours": 48.0,
+      "unique_artists": 372,
+      "unique_tracks": 632,
+      "active_days": 30,
+      "dominant_period": "tarde",
+      "personality_tag": "Sintonia da Tarde",
+      "top_artist": {
+        "name": "DUDA BEAT",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
+        "plays": 63
+      },
+      "top_track": {
+        "name": "Tatuagem do Teu Ex 2",
+        "artist_names": "Christopher Luz, DJ MAVI, Kaya Conky, Mc Pogba, Katy da Voz e as abusadas",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b27347d187974a708dcdd79922e7",
+        "plays": 34
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2024-12",
+      "label": "Dezembro 2024",
+      "short_label": "DEZ 2024",
+      "is_current_month": false,
+      "total_plays": 1178,
+      "total_minutes": 2888,
+      "total_hours": 48.1,
+      "unique_artists": 305,
+      "unique_tracks": 445,
+      "active_days": 26,
+      "dominant_period": "tarde",
+      "personality_tag": "Viciado no Repeat",
+      "top_artist": {
+        "name": "BK",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb2f62cca721307bb984d808df",
+        "plays": 79
+      },
+      "top_track": {
+        "name": "AUTOMOTIVO DE ANDROMEDA (feat. MC LCKaiique, DJ Mandrake 100% Original, DJ Sagaz)",
+        "artist_names": "MC CAROL 011",
+        "album_image": null,
+        "plays": 32
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2024-11",
+      "label": "Novembro 2024",
+      "short_label": "NOV 2024",
+      "is_current_month": false,
+      "total_plays": 1869,
+      "total_minutes": 4346,
+      "total_hours": 72.4,
+      "unique_artists": 394,
+      "unique_tracks": 677,
+      "active_days": 28,
+      "dominant_period": "tarde",
+      "personality_tag": "Viciado no Repeat",
+      "top_artist": {
+        "name": "Jão",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe4b5c3d3af19c3d107f29c69",
+        "plays": 217
+      },
+      "top_track": {
+        "name": "Acontece",
+        "artist_names": "Jão",
+        "album_image": null,
+        "plays": 24
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2024-10",
+      "label": "Outubro 2024",
+      "short_label": "OUT 2024",
+      "is_current_month": false,
+      "total_plays": 1628,
+      "total_minutes": 3488,
+      "total_hours": 58.1,
+      "unique_artists": 337,
+      "unique_tracks": 508,
+      "active_days": 27,
+      "dominant_period": "tarde",
+      "personality_tag": "Viciado no Repeat",
+      "top_artist": {
+        "name": "Rita Lee",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb4127fac942e5106e3c953c63",
+        "plays": 47
+      },
+      "top_track": {
+        "name": "Pow Pow na Pepekinha",
+        "artist_names": "DJ Gouveia",
+        "album_image": null,
+        "plays": 32
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2024-09",
+      "label": "Setembro 2024",
+      "short_label": "SET 2024",
+      "is_current_month": false,
+      "total_plays": 926,
+      "total_minutes": 2294,
+      "total_hours": 38.2,
+      "unique_artists": 259,
+      "unique_tracks": 391,
+      "active_days": 24,
+      "dominant_period": "tarde",
+      "personality_tag": "Viciado no Repeat",
+      "top_artist": {
+        "name": "vtze archive",
+        "image": null,
+        "plays": 34
+      },
+      "top_track": {
+        "name": "Relaxa a Bct Mulher",
+        "artist_names": "DJ NATHAN RV, DJ Blakes, Mc Roba Cena",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b273b28036fc5597b03e7f861c23",
+        "plays": 27
+      },
+      "has_short_term": false
+    },
+    {
+      "month": "2024-08",
+      "label": "Agosto 2024",
+      "short_label": "AGO 2024",
+      "is_current_month": false,
+      "total_plays": 77,
+      "total_minutes": 255,
+      "total_hours": 4.2,
+      "unique_artists": 46,
+      "unique_tracks": 72,
+      "active_days": 3,
+      "dominant_period": "tarde",
+      "personality_tag": "Explorador Sonoro",
+      "top_artist": {
+        "name": "Marília Mendonça",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe1331ec78df48ffef03318e7",
+        "plays": 8
+      },
+      "top_track": {
+        "name": "Brooklyn Baby",
+        "artist_names": "Lana Del Rey",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2731624590458126fc8b8c64c2f",
+        "plays": 2
       },
       "has_short_term": false
     }
