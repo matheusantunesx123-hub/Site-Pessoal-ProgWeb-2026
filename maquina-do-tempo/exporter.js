@@ -1649,7 +1649,7 @@
     ctx.fillStyle = "#E2E8F0";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("💿 CD-R 700MB · 80 MIN · BURNED MIX 2000", 66, 52);
+    ctx.fillText("◎ CD-R 700MB · 80 MIN · BURNED MIX 2000", 66, 52);
     ctx.textAlign = "right";
     ctx.fillStyle = theme.accent;
     ctx.fillText("HI-FI STEREO 44.1kHz", W - 66, 52);
@@ -1666,7 +1666,7 @@
     ctx.fillStyle = "#F3EFE6";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("✈ BOARDING PASS · SPOTIFY AIRLINES · FIRST CLASS", 54, 49);
+    ctx.fillText("▸ BOARDING PASS · SPOTIFY AIRLINES · FIRST CLASS", 54, 49);
     ctx.textAlign = "right";
     ctx.fillStyle = "#FBBF24";
     ctx.fillText("FLT SPT-2026 · SEAT 01A", W - 54, 49);
@@ -1765,7 +1765,7 @@
     ctx.fillStyle = theme.accent;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("🌴 EDIÇÃO TROPICAL · RITMO DO BRASIL", 66, 52);
+    ctx.fillText("❖ EDIÇÃO TROPICAL · RITMO DO BRASIL", 66, 52);
     ctx.restore();
   }
 
@@ -1786,7 +1786,7 @@
     ctx.fillStyle = theme.accent;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("🌸 TOKYO NIGHT FM · 音楽アーカイブ", 66, 52);
+    ctx.fillText("✿ TOKYO NIGHT FM · 音楽アーカイブ", 66, 52);
     ctx.textAlign = "right";
     ctx.fillStyle = theme.accent2;
     ctx.fillText("SHIBUYA · 94.5 MHz", W - 66, 52);
@@ -1827,7 +1827,7 @@
     ctx.fillStyle = theme.accent;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("🪩 STUDIO 54 · DISCO NIGHT EDITION", 66, 52);
+    ctx.fillText("◈ STUDIO 54 · DISCO NIGHT EDITION", 66, 52);
     ctx.restore();
   }
 
@@ -1866,7 +1866,7 @@
     ctx.fillStyle = theme.accent;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("📓 FANZINE MUSICAL · EDIÇÃO INDEPENDENTE", 68, 48);
+    ctx.fillText("▤ FANZINE MUSICAL · EDIÇÃO INDEPENDENTE", 68, 48);
     ctx.restore();
   }
 
@@ -1933,7 +1933,7 @@
     ctx.fillStyle = theme.accent;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("🌌 AURORA BOREAL · FREQUÊNCIA POLAR", 66, 52);
+    ctx.fillText("✦ AURORA BOREAL · FREQUÊNCIA POLAR", 66, 52);
     ctx.restore();
   }
 
@@ -1962,7 +1962,7 @@
     ctx.fillStyle = "#09090B";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("⚡ WRAPPED ACID EDITION", 209, 53);
+    ctx.fillText("◈ WRAPPED ACID EDITION", 209, 53);
     ctx.restore();
   }
 
@@ -2378,8 +2378,8 @@
     const isYearly = Boolean(report.isYearly || report.is_yearly);
     ctx.fillText(
       isAllTime
-        ? "🏆 MÁQUINA DO TEMPO · ALL-TIME"
-        : (isYearly ? `📅 RETROSPECTIVA ANUAL · ${report.year}` : "MÁQUINA DO TEMPO · SPOTIFY"),
+        ? "★ MÁQUINA DO TEMPO · ALL-TIME"
+        : (isYearly ? `◷ RETROSPECTIVA ANUAL · ${report.year}` : "MÁQUINA DO TEMPO · SPOTIFY"),
       padX,
       topY + 18
     );
@@ -2438,7 +2438,7 @@
       ctx.textAlign = "center";
       ctx.fillText(
         theme.aesthetic === "boarding"
-          ? "✈ EMBARQUE: CRIADO POR MATHEUS ANTUNES"
+          ? "▸ EMBARQUE: CRIADO POR MATHEUS ANTUNES"
           : "✦ EMISSÃO: CRIADO POR MATHEUS ANTUNES",
         W / 2,
         bcY + bcH + (isStory ? 24 : 18)
@@ -2526,13 +2526,13 @@
       ctx.textBaseline = "middle";
       ctx.font = isStory ? '700 14px "JetBrains Mono", monospace' : '700 12px "JetBrains Mono", monospace';
       ctx.fillStyle = "#F59E0B";
-      ctx.fillText("🎬 DIREÇÃO: MATHEUS ANTUNES · IG @Antuness.matheus", W / 2, badgeY + badgeH / 2);
+      ctx.fillText("▣ DIREÇÃO: MATHEUS ANTUNES · IG @Antuness.matheus", W / 2, badgeY + badgeH / 2);
     } else if (theme.aesthetic === "y2k" || theme.aesthetic === "vhs" || theme.aesthetic === "tokyo" || theme.aesthetic === "disco" || theme.aesthetic === "tropical" || theme.aesthetic === "boreal") {
       const badgeW = isStory ? 560 : 500;
       const badgeH = isStory ? 54 : 42;
       const badgeY = bottomY + (isStory ? 24 : 14);
       const badgeX = (W - badgeW) / 2;
-      const icons = { y2k: "💿", vhs: "📼", tokyo: "🌸", disco: "🪩", tropical: "🌴", boreal: "🌌" };
+      const icons = { y2k: "◎", vhs: "▣", tokyo: "✿", disco: "◈", tropical: "❖", boreal: "✦" };
       fillRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 10, theme.surface2, theme.accent);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -2560,7 +2560,7 @@
       ctx.textBaseline = "middle";
       ctx.font = isStory ? '700 14px "JetBrains Mono", monospace' : '700 12px "JetBrains Mono", monospace';
       ctx.fillStyle = "#09090B";
-      ctx.fillText("⚡ CRIADO POR MATHEUS ANTUNES · @Antuness.matheus", W / 2, badgeY + badgeH / 2);
+      ctx.fillText("◈ CRIADO POR MATHEUS ANTUNES · @Antuness.matheus", W / 2, badgeY + badgeH / 2);
     } else {
       const badgeW = isStory ? 520 : 470;
       const badgeH = isStory ? 60 : 46;
@@ -3451,7 +3451,7 @@
     ctx.textAlign = "left";
     ctx.fillStyle = theme.accent;
     ctx.font = '700 18px "JetBrains Mono", monospace';
-    ctx.fillText("💿 ÁLBUM Nº 1", htx, y + (isStory ? 62 : 44));
+    ctx.fillText("◎ ÁLBUM Nº 1", htx, y + (isStory ? 62 : 44));
 
     ctx.fillStyle = theme.ink;
     ctx.font = displayFont(isStory ? 46 : (isSquare ? 32 : 38), 700);
@@ -3607,7 +3607,7 @@
     ctx.textAlign = "left";
     ctx.fillStyle = theme.accent;
     ctx.font = '600 18px "JetBrains Mono", monospace';
-    ctx.fillText(report.isAllTime ? "🏆 HALL DA FAMA · TODOS OS TEMPOS" : `DNA MUSICAL · ${report.short_label}`, padX, y + 14);
+    ctx.fillText(report.isAllTime ? "★ HALL DA FAMA · TODOS OS TEMPOS" : `DNA MUSICAL · ${report.short_label}`, padX, y + 14);
     y += 28;
 
     ctx.fillStyle = theme.ink;
@@ -3626,21 +3626,21 @@
 
     [
       {
-        tag: "👑 ARTISTA #1",
+        tag: "♛ ARTISTA #1",
         name: a1.name || "—",
         sub: a1.plays && showMetrics ? `${formatNumber(a1.plays)} plays` : "Líder absoluto",
         img: a1.image,
         circle: true
       },
       {
-        tag: "🎵 MÚSICA #1",
+        tag: "♪ MÚSICA #1",
         name: t1.name || "—",
         sub: t1.plays && showMetrics ? `${formatNumber(t1.plays)}x no repeat` : (t1.artist_names || "Hino"),
         img: t1.album && t1.album.image,
         circle: false
       },
       {
-        tag: "💿 ÁLBUM #1",
+        tag: "◎ ÁLBUM #1",
         name: al1.name || "—",
         sub: al1.plays && showMetrics ? `${formatNumber(al1.plays)} plays` : (al1.artist_name || "Disco #1"),
         img: al1.image,
@@ -3677,42 +3677,42 @@
       const dom = (s.periods && s.periods[s.dominant_period]) || { label: "Noite", pct: 0 };
       return [
         {
-          icon: "⏱️",
+          icon: "⏱",
           title: "Tempo de Som",
           value: `${formatNumber(s.total_minutes || 0)} min`,
           desc: `${s.total_hours || 0}h · ${formatNumber(s.total_plays || 0)} plays`,
           tier: (s.total_minutes || 0) >= 3000 ? "gold" : "green"
         },
         {
-          icon: "👑",
+          icon: "♛",
           title: "Reinado #1",
           value: a1Obj.name || "—",
           desc: a1Obj.plays ? `${formatNumber(a1Obj.plays)} plays · ${formatNumber(a1Obj.minutes || 0)} min` : "Líder absoluto",
           tier: "gold"
         },
         {
-          icon: "🔥",
+          icon: "▲",
           title: "Sequência Ativa",
           value: `${s.longest_streak_days || 0} dias seguidos`,
           desc: `${s.active_days || 0} dias ouvindo no período`,
           tier: (s.longest_streak_days || 0) >= 14 ? "gold" : "green"
         },
         {
-          icon: "🧭",
+          icon: "⌖",
           title: "Catálogo Explorado",
           value: `${formatNumber(s.unique_artists || 0)} artistas`,
           desc: `${formatNumber(s.unique_tracks || 0)} faixas · ${formatNumber(s.unique_albums || 0)} álbuns`,
           tier: "green"
         },
         {
-          icon: "⚡",
+          icon: "◈",
           title: "Dia Recorde",
           value: pd.minutes ? `${formatNumber(pd.minutes)} min` : "—",
           desc: pd.plays ? `${formatNumber(pd.plays)} plays (${pd.weekday_label || ""})` : "Ritmo constante",
           tier: (pd.minutes || 0) >= 240 ? "gold" : "green"
         },
         {
-          icon: "🌙",
+          icon: "☾",
           title: "Turno Dominante",
           value: dom.label || "Noite",
           desc: `${dom.pct || 0}% das plays · pico ${ph.label || "00h"}`,
@@ -3983,7 +3983,7 @@
     ctx.textAlign = "left";
     ctx.fillStyle = theme.accent;
     ctx.font = `700 ${isSquare ? 15 : 17}px "JetBrains Mono", monospace`;
-    drawTruncatedText(ctx, `📅 RETROSPECTIVA ${yrLabel} · RESUMO OFICIAL`, padX, y + 14, innerW, "left");
+    drawTruncatedText(ctx, `◷ RETROSPECTIVA ${yrLabel} · RESUMO OFICIAL`, padX, y + 14, innerW, "left");
     y += isSquare ? 24 : 28;
 
     ctx.fillStyle = theme.ink;
@@ -4031,7 +4031,7 @@
     const colW = (innerW - colGap) / 2;
     const cols = [
       {
-        title: "👑 TOP 5 ARTISTAS",
+        title: "♛ TOP 5 ARTISTAS",
         items: artists.map((a, idx) => ({
           rank: idx + 1,
           name: a.name || "—",
@@ -4041,7 +4041,7 @@
         }))
       },
       {
-        title: "🎵 TOP 5 MÚSICAS",
+        title: "♪ TOP 5 MÚSICAS",
         items: tracks.map((t, idx) => ({
           rank: idx + 1,
           name: t.name || "—",
@@ -4099,7 +4099,7 @@
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = theme.accent2;
     ctx.font = `700 ${isSquare ? 14 : 16}px "JetBrains Mono", monospace`;
-    drawTruncatedText(ctx, "💿 TOP 5 ÁLBUNS", padX + 20, albY + (isSquare ? 26 : 32), innerW - 40, "left");
+    drawTruncatedText(ctx, "◎ TOP 5 ÁLBUNS", padX + 20, albY + (isSquare ? 26 : 32), innerW - 40, "left");
 
     const albHeaderOffset = isSquare ? 36 : 46;
     const albListH = bottomPanelH - albHeaderOffset - 10;

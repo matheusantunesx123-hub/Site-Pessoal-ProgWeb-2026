@@ -118,11 +118,11 @@
     document.documentElement.setAttribute("data-ui-shape", key);
     if (els.btnUiShape) {
       const labels = {
-        organic: "🫧 Orgânico",
-        tech: "⚡ Tech HUD",
-        default: "📰 Editorial"
+        organic: "◎ Orgânico",
+        tech: "◈ Tech HUD",
+        default: "▤ Editorial"
       };
-      els.btnUiShape.textContent = labels[key] || "🫧 Orgânico";
+      els.btnUiShape.textContent = labels[key] || "◎ Orgânico";
       els.btnUiShape.classList.toggle("is-active", key !== "default");
       els.btnUiShape.setAttribute("aria-pressed", String(key !== "default"));
     }
@@ -227,7 +227,7 @@
 
       const lbl = document.createElement("span");
       lbl.className = "month-pill-label";
-      lbl.textContent = "🏆 Todos os Tempos";
+      lbl.textContent = "★ Todos os Tempos";
 
       const meta = document.createElement("span");
       meta.className = "month-pill-meta";
@@ -249,7 +249,7 @@
 
       const lbl = document.createElement("span");
       lbl.className = "month-pill-label";
-      lbl.textContent = `📅 Anual ${y.year}`;
+      lbl.textContent = `◷ Anual ${y.year}`;
 
       const meta = document.createElement("span");
       meta.className = "month-pill-meta";
@@ -347,8 +347,8 @@
       ? `${cov.active_days || s.active_days} dias ativos em ${cov.months_count || s.months_count || 0} meses`
       : `${cov.active_days || s.active_days} de ${cov.days_in_month || 30} dias ativos`;
     els.monthTitle.textContent = allTime
-      ? "🏆 Todos os Tempos"
-      : (yearly ? `📅 Retrospectiva ${report.year}` : report.label);
+      ? "★ Todos os Tempos"
+      : (yearly ? `◷ Retrospectiva ${report.year}` : report.label);
     els.personalitySubtitle.textContent = s.personality_subtitle || "";
 
     // Configura labels da fonte de dados (Histórico Real vs Spotify API)
@@ -489,25 +489,25 @@
 
     const cards = [
       {
-        icon: "🎬",
+        icon: "▣",
         tag: "EQUIVALÊNCIA DE TEMPO",
         value: `${fmtNum(moviesEq)} filmes`,
         desc: `${totalHours}h equivalem a ${flightsEq} voos SP → Lisboa sem pausar.`
       },
       {
-        icon: "💘",
+        icon: "♥",
         tag: "ÍNDICE DE OBSESSÃO",
         value: `${top1Share}% no #1`,
         desc: a1 ? `${a1.name} + Top 5 artistas somam ${top5Share}% de tudo que você ouviu.` : "Medindo fidelidade sonora."
       },
       {
-        icon: "⚡",
+        icon: "◈",
         tag: "RITMO DIÁRIO",
         value: `${fmtNum(avgTracksPerDay)} faixas/dia`,
         desc: `Média de ${s.avg_minutes_per_active_day || 0} min por dia ativo · sequência de ${s.longest_streak_days || 0}d.`
       },
       {
-        icon: "🎧",
+        icon: "♫",
         tag: "ASSINATURA DE HÁBITO",
         value: bestWd ? `${bestWd.label} · ${s.peak_hour ? s.peak_hour.label : "—"}` : (s.peak_hour ? s.peak_hour.label : "—"),
         desc: t1 ? `Seu hino #1 ("${t1.name}") tocou ${fmtNum(t1.plays || 0)} vezes.` : "Pico de energia musical."
@@ -915,7 +915,7 @@
     // Descobertas ou Campeões de cada Mês (em All-Time)
     els.discoveriesGrid.innerHTML = "";
     if (allTime) {
-      els.discoveriesTitle.textContent = "👑 Campeões mês a mês";
+      els.discoveriesTitle.textContent = "♛ Campeões mês a mês";
       const months = [...((state.index && state.index.months) || [])];
       els.discoveriesBadge.textContent = `${months.length} edições mensais`;
       months.forEach((m) => {
@@ -1082,7 +1082,7 @@
         tile.innerHTML = `
           <strong>${escapeHtml(m.label)}</strong>
           <span>${fmtNum(m.total_minutes)} min · ${fmtNum(m.total_plays)} plays</span>
-          <small>👑 ${escapeHtml((m.top_artist && m.top_artist.name) || "—")} · ${m.active_days} dias ativos</small>
+          <small>♛ ${escapeHtml((m.top_artist && m.top_artist.name) || "—")} · ${m.active_days} dias ativos</small>
         `;
         tile.addEventListener("click", () => selectMonth(m.month));
         els.calendarGrid.appendChild(tile);
@@ -1396,21 +1396,21 @@
     const al1 = (rep.top_albums || [])[0];
     const yearly = isYearlyReport(rep);
     const header = allTime
-      ? `🏆 Minha Retrospectiva Spotify · TODOS OS TEMPOS`
+      ? `★ Minha Retrospectiva Spotify · TODOS OS TEMPOS`
       : (yearly
-        ? `📅 Minha Retrospectiva Anual Spotify · ${rep.year}`
-        : `🎧 Minha Máquina do Tempo Spotify · ${rep.label}`);
+        ? `◷ Minha Retrospectiva Anual Spotify · ${rep.year}`
+        : `♫ Minha Máquina do Tempo Spotify · ${rep.label}`);
     const caption = [
       header,
-      `⏱️ ${fmtNum(s.total_minutes)} min (${s.total_hours}h) · ${fmtNum(s.total_plays)} reproduções · ${fmtNum(s.unique_artists)} artistas`,
+      `⏱ ${fmtNum(s.total_minutes)} min (${s.total_hours}h) · ${fmtNum(s.total_plays)} reproduções · ${fmtNum(s.unique_artists)} artistas`,
       ``,
-      `👑 Top 3 Artistas: ${topArtists || "—"}`,
-      `💿 Álbum #1: ${al1 ? `${al1.name} — ${al1.artist_name}` : "—"}`,
+      `♛ Top 3 Artistas: ${topArtists || "—"}`,
+      `◎ Álbum #1: ${al1 ? `${al1.name} — ${al1.artist_name}` : "—"}`,
       ``,
-      `🎵 Top 3 Músicas:`,
+      `♪ Top 3 Músicas:`,
       topTracks || "—",
       ``,
-      state.customQuote ? `“${state.customQuote}”` : `✨ Perfil sonoro: ${s.personality_tag || "Spotify"}`,
+      state.customQuote ? `“${state.customQuote}”` : `✦ Perfil sonoro: ${s.personality_tag || "Spotify"}`,
       `Feito na Máquina do Tempo · ${(state.handle || "@Antuness.matheus").trim()} #Spotify #MaquinaDoTempo #RetrospectivaSpotify`
     ].join("\n");
 
@@ -1591,24 +1591,24 @@
     const peakMin = (s.peak_day && s.peak_day.minutes) || 0;
 
     els.labAchievementsTitle.textContent = allTime
-      ? "🏆 Conquistas & Troféus de Todos os Tempos"
-      : "🏆 Conquistas & Troféus do Mês";
+      ? "★ Conquistas & Troféus de Todos os Tempos"
+      : "★ Conquistas & Troféus do Mês";
 
     const badges = [
       {
-        icon: "🌙",
+        icon: "☾",
         title: "Coruja da Madrugada",
         desc: `${madPct}% das músicas entre 00h e 06h`,
         unlocked: s.dominant_period === "madrugada" || madPct >= 25
       },
       {
-        icon: "⏱️",
+        icon: "⏱",
         title: allTime ? "Lenda 250h+" : "Maratonista 50h+",
         desc: `${fmtNum(s.total_minutes)} min (${s.total_hours || 0}h)`,
         unlocked: allTime ? (s.total_hours || 0) >= 250 : (s.total_minutes || 0) >= 3000
       },
       {
-        icon: "🧭",
+        icon: "⌖",
         title: allTime ? "Enciclopédia 1.000+" : "Caçador de Sons",
         desc: (!allTime && d.new_artists_count)
           ? `${fmtNum(d.new_artists_count)} artistas inéditos`
@@ -1618,19 +1618,19 @@
           : (d.new_artists_count || 0) >= 150 || (s.unique_artists || 0) >= 350
       },
       {
-        icon: "🔁",
+        icon: "↻",
         title: "Fiel ao Repeat",
         desc: `Taxa de repetição ${(s.repeat_ratio || 1).toFixed(2)}x`,
         unlocked: (s.repeat_ratio || 0) >= 1.6
       },
       {
-        icon: "🔥",
+        icon: "▲",
         title: allTime ? "Maratona 30+ Dias" : "Sequência Imbatível",
         desc: `${s.longest_streak_days || 0} dias seguidos ouvindo`,
         unlocked: allTime ? (s.longest_streak_days || 0) >= 30 : (s.longest_streak_days || 0) >= 14
       },
       {
-        icon: "⚡",
+        icon: "◈",
         title: "Dia Lendário",
         desc: `Pico diário de ${fmtNum(peakMin)} min`,
         unlocked: peakMin >= 240
@@ -1721,10 +1721,10 @@
       if (els.labCompareBadge) {
         els.labCompareBadge.textContent =
           winsA > winsB
-            ? `🏆 ${repA.short_label || repA.label} venceu (${winsA}×${winsB})`
+            ? `★ ${repA.short_label || repA.label} venceu (${winsA}×${winsB})`
             : winsB > winsA
-              ? `🏆 ${repB.short_label || repB.label} venceu (${winsB}×${winsA})`
-              : `🤝 Empate técnico (${winsA}×${winsB})`;
+              ? `★ ${repB.short_label || repB.label} venceu (${winsB}×${winsA})`
+              : `◈ Empate técnico (${winsA}×${winsB})`;
       }
 
       const topArtA = (repA.top_artists && repA.top_artists[0] && repA.top_artists[0].name) || "—";
@@ -1742,12 +1742,12 @@
           return `
             <div class="compare-metric-row">
               <div class="compare-side left ${aWins ? "is-winner" : ""}">
-                <span class="compare-val">${aWins ? "🏆 " : ""}${escapeHtml(r.fmt(r.vA))}</span>
+                <span class="compare-val">${aWins ? "★ " : ""}${escapeHtml(r.fmt(r.vA))}</span>
                 <div class="compare-bar-track"><div class="compare-bar-fill" style="width:${pctA}%"></div></div>
               </div>
               <div class="compare-center-label">${escapeHtml(r.label)}</div>
               <div class="compare-side right ${bWins ? "is-winner" : ""}">
-                <span class="compare-val">${bWins ? "🏆 " : ""}${escapeHtml(r.fmt(r.vB))}</span>
+                <span class="compare-val">${bWins ? "★ " : ""}${escapeHtml(r.fmt(r.vB))}</span>
                 <div class="compare-bar-track"><div class="compare-bar-fill" style="width:${pctB}%"></div></div>
               </div>
             </div>
@@ -1760,13 +1760,13 @@
         <div class="compare-champions-row">
           <div class="champ-box">
             <span class="mini-label">${escapeHtml(repA.label)} · Líderes</span>
-            <strong>🎤 ${escapeHtml(topArtA)}</strong>
-            <span>🎵 ${escapeHtml(topTrkA)}</span>
+            <strong>◈ ${escapeHtml(topArtA)}</strong>
+            <span>♪ ${escapeHtml(topTrkA)}</span>
           </div>
           <div class="champ-box">
             <span class="mini-label">${escapeHtml(repB.label)} · Líderes</span>
-            <strong>🎤 ${escapeHtml(topArtB)}</strong>
-            <span>🎵 ${escapeHtml(topTrkB)}</span>
+            <strong>◈ ${escapeHtml(topArtB)}</strong>
+            <span>♪ ${escapeHtml(topTrkB)}</span>
           </div>
         </div>
       `;

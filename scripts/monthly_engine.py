@@ -1282,14 +1282,14 @@ def _build_aggregated_report(
 
     achievements = [
         {
-            "icon": "🏆",
+            "icon": "★",
             "title": f"Ano {year_num} Histórico" if is_yearly else "Acervo Lendário",
             "value": f"{total_hours}h ouvidas",
             "desc": f"{total_plays:,} plays em {len(index_months)} meses".replace(",", "."),
             "tier": "gold",
         },
         {
-            "icon": "👑",
+            "icon": "♛",
             "title": "Reinado Absoluto",
             "value": top_artists[0]["name"] if top_artists else "—",
             "desc": f"{top_artists[0]['plays']} plays · {top_artists[0]['minutes']} min"
@@ -1298,28 +1298,28 @@ def _build_aggregated_report(
             "tier": "gold",
         },
         {
-            "icon": "🔥",
+            "icon": "▲",
             "title": "Sequência Máxima",
             "value": f"{streak_days} dias seguidos",
             "desc": f"{active_days} dias ativos no total",
             "tier": "gold" if streak_days >= 30 else "green",
         },
         {
-            "icon": "🧭",
+            "icon": "⌖",
             "title": "Explorador Total",
             "value": f"{unique_artists:,} artistas".replace(",", "."),
             "desc": f"{unique_tracks:,} músicas · {unique_albums:,} álbuns".replace(",", "."),
             "tier": "green",
         },
         {
-            "icon": "⚡",
+            "icon": "◈",
             "title": "Dia Mais Intenso",
             "value": f"{peak_day['minutes']} min",
             "desc": f"{peak_day['plays']} plays em {peak_day['day']:02d}/{peak_day['month']:02d}/{peak_day['year']}",
             "tier": "green",
         },
         {
-            "icon": "🌙",
+            "icon": "☾",
             "title": "Turno Favorito",
             "value": periods[dominant_period]["label"],
             "desc": f"{periods[dominant_period]['pct']}% das execuções · pico {peak_hour['label']}",
