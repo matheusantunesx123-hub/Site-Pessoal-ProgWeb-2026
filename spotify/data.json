@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T04:48:19.150889+00:00",
+  "updated_at": "2026-12-31T13:48:41.054078+00:00",
   "top_artists": [
     {
       "id": "6BXiBj4eAZsiynbcmSRHUs",
@@ -565,6 +565,24 @@
     }
   ],
   "recently_played": [
+    {
+      "id": "4xdBrk0nFZaP54vvZj0yx7",
+      "name": "HOT TO GO!",
+      "url": "https://open.spotify.com/track/4xdBrk0nFZaP54vvZj0yx7",
+      "artists": [
+        {
+          "id": "7GlBOeep6PqTfFi59PTUUN",
+          "name": "Chappell Roan",
+          "url": "https://open.spotify.com/artist/7GlBOeep6PqTfFi59PTUUN"
+        }
+      ],
+      "album": {
+        "name": "The Rise and Fall of a Midwest Princess",
+        "image": "https://i.scdn.co/image/ab67616d0000b27396fa88fb1789be437d5cb4b6"
+      },
+      "duration_ms": 184841,
+      "played_at": "2026-12-31T10:02:03.563Z"
+    },
     {
       "id": "0GjEhVFGZW8afUYGChu3Rr",
       "name": "Dancing Queen",
@@ -1891,24 +1909,6 @@
       },
       "duration_ms": 79533,
       "played_at": "2026-12-30T18:59:58.954Z"
-    },
-    {
-      "id": "4ZdxWHytUTUfibuspU6UVh",
-      "name": "Me Adora, Mas",
-      "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
-      "artists": [
-        {
-          "id": "57pVvBwa3ZCR9LsVlkLXj7",
-          "name": "Vanessa Da Mata",
-          "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7"
-        }
-      ],
-      "album": {
-        "name": "Todas Elas",
-        "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb"
-      },
-      "duration_ms": 204574,
-      "played_at": "2026-12-30T18:58:39.270Z"
     }
   ]
 }
