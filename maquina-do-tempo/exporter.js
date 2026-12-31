@@ -2605,6 +2605,10 @@
     if (mode === "poster" || mode === "capa") {
       artists.slice(0, 5).forEach((a) => pushUrl(a.image));
       tracks.slice(0, 5).forEach((t) => pushUrl(t.album && t.album.image));
+    } else if (mode === "anual") {
+      artists.slice(0, 5).forEach((a) => pushUrl(a.image));
+      tracks.slice(0, 5).forEach((t) => pushUrl(t.album && t.album.image));
+      (report.top_albums || []).slice(0, 5).forEach((al) => pushUrl(al.image));
     } else if (mode === "artistas") {
       artists.slice(0, 5).forEach((a) => pushUrl(a.image));
       (report.new_discoveries || []).slice(0, 4).forEach((d) => pushUrl(d.image));
@@ -3962,138 +3966,183 @@
   }
 
   function drawAnualSlide(ctx, W, H, report, options, theme, imgs, box) {
-    const { padX, contentTop, contentBottom, isStory, isSquare } = box;
+    const { padX, innerW, contentTop, contentBottom, isStory, isSquare } = box;
     const s = report.summary || {};
-    const a1 = (report.top_artists || [])[0];
-    const t1 = (report.top_tracks || [])[0];
-    const al1 = (report.top_albums || [])[0];
+    const showMetrics = options.showMetrics !== false;
+    const artists = (report.top_artists || []).slice(0, 5);
+    const tracks = (report.top_tracks || []).slice(0, 5);
+    const albums = (report.top_albums || []).slice(0, 5);
     const yrLabel = report.isAllTime || report.is_all_time
       ? "ALL-TIME"
       : String(report.year || new Date().getFullYear());
 
-    let y = contentTop + (isStory ? 6 : 0);
+    let y = contentTop + (isStory ? 4 : 0);
 
-    // Kicker + Título Anual
-    ctx.fillStyle = theme.accent;
-    ctx.font = '700 18px "JetBrains Mono", monospace';
+    // Kicker + Título Anual (truncado dentro de innerW)
+    ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
-    ctx.fillText(`📅 RETROSPECTIVA ${yrLabel} · RESUMO OFICIAL`, padX, y + 12);
-    y += 38;
+    ctx.fillStyle = theme.accent;
+    ctx.font = `700 ${isSquare ? 15 : 17}px "JetBrains Mono", monospace`;
+    drawTruncatedText(ctx, `📅 RETROSPECTIVA ${yrLabel} · RESUMO OFICIAL`, padX, y + 14, innerW, "left");
+    y += isSquare ? 24 : 28;
 
     ctx.fillStyle = theme.ink;
-    const titleSize = isSquare ? 52 : (isStory ? 68 : 58);
+    const titleSize = isSquare ? 42 : (isStory ? 58 : 48);
     ctx.font = displayFont(titleSize, 700);
-    ctx.fillText(`Meu Ano em Música · ${yrLabel}`, padX, y + titleSize * 0.55);
-    y += titleSize + 18;
+    drawTruncatedText(ctx, `Meu Ano em Música · ${yrLabel}`, padX, y + titleSize * 0.78, innerW, "left");
+    y += titleSize + (isStory ? 18 : 12);
 
-    // 4 KPIs em grade 2x2 ou 4x1
-    const kpiGap = 14;
-    const kpiCols = isSquare ? 4 : 2;
-    const kpiW = (W - padX * 2 - kpiGap * (kpiCols - 1)) / kpiCols;
-    const kpiH = isStory ? 104 : (isSquare ? 88 : 92);
+    // 4 KPIs em 1 linha compacta
+    const kpiGap = 12;
+    const kpiW = (innerW - kpiGap * 3) / 4;
+    const kpiH = isStory ? 92 : (isSquare ? 72 : 80);
     const kpis = [
-      { label: "HORAS OUVIDAS", val: `${s.total_hours || 0}h` },
-      { label: "REPRODUÇÕES", val: formatNumber(s.total_plays || 0) },
-      { label: "ARTISTAS ÚNICOS", val: formatNumber(s.unique_artists || 0) },
-      { label: "SEQUÊNCIA MAX", val: `${s.longest_streak_days || 0} dias` }
+      { label: "HORAS", val: `${s.total_hours || 0}h` },
+      { label: "PLAYS", val: formatNumber(s.total_plays || 0) },
+      { label: "ARTISTAS", val: formatNumber(s.unique_artists || 0) },
+      { label: "SEQUÊNCIA", val: `${s.longest_streak_days || 0}d` }
     ];
 
     kpis.forEach((k, idx) => {
-      const col = idx % kpiCols;
-      const row = Math.floor(idx / kpiCols);
-      const kx = padX + col * (kpiW + kpiGap);
-      const ky = y + row * (kpiH + kpiGap);
-      fillRoundRect(ctx, kx, ky, kpiW, kpiH, 18, theme.surface, theme.border);
+      const kx = padX + idx * (kpiW + kpiGap);
+      fillRoundRect(ctx, kx, y, kpiW, kpiH, 16, theme.surface, theme.border);
       ctx.fillStyle = theme.muted;
-      ctx.font = '600 15px "JetBrains Mono", monospace';
+      ctx.font = `600 ${isSquare ? 12 : 14}px "JetBrains Mono", monospace`;
       ctx.textAlign = "left";
-      ctx.fillText(k.label, kx + 18, ky + 28);
+      ctx.textBaseline = "alphabetic";
+      drawTruncatedText(ctx, k.label, kx + 14, y + (isSquare ? 24 : 28), kpiW - 28, "left");
       ctx.fillStyle = idx === 0 ? theme.accent : theme.ink;
-      ctx.font = displayFont(isSquare ? 28 : 34, 700);
-      ctx.fillText(k.val, kx + 18, ky + (isSquare ? 64 : 70));
+      const valSize = k.val.length > 6 ? (isSquare ? 22 : 26) : (isSquare ? 26 : 32);
+      ctx.font = displayFont(valSize, 700);
+      drawTruncatedText(ctx, k.val, kx + 14, y + (isSquare ? 56 : 68), kpiW - 28, "left");
     });
 
-    y += (isSquare ? 1 : 2) * (kpiH + kpiGap) + 14;
+    y += kpiH + (isStory ? 18 : 12);
 
-    // Trindade #1 (Artista, Música, Álbum)
-    const trinGap = 14;
-    const trinW = (W - padX * 2 - trinGap * 2) / 3;
-    const trinH = isStory ? 350 : (isSquare ? 260 : 290);
-    const imgSize = trinW - 32;
-    const trinity = [
-      { kicker: "👑 ARTISTA #1", name: a1 ? a1.name : "—", sub: a1 ? `${formatNumber(a1.plays || 0)} plays` : "", img: a1 && a1.image },
-      { kicker: "🎵 MÚSICA #1", name: t1 ? t1.name : "—", sub: t1 ? (t1.artist_names || "") : "", img: t1 && t1.album && t1.album.image },
-      { kicker: "💿 ÁLBUM #1", name: al1 ? al1.name : "—", sub: al1 ? (al1.artist_name || "") : "", img: al1 && al1.image }
+    // Espaço restante dividido em 2 blocos:
+    // Bloco 1 (superior): Top 5 Artistas | Top 5 Músicas (lado a lado)
+    // Bloco 2 (inferior): Top 5 Álbuns (largura total com capa + artista + plays)
+    const availH = Math.max(240, contentBottom - y);
+    const blockGap = isStory ? 16 : 12;
+    const topPanelH = Math.floor((availH - blockGap) * 0.52);
+    const bottomPanelH = availH - blockGap - topPanelH;
+
+    const colGap = 16;
+    const colW = (innerW - colGap) / 2;
+    const cols = [
+      {
+        title: "👑 TOP 5 ARTISTAS",
+        items: artists.map((a, idx) => ({
+          rank: idx + 1,
+          name: a.name || "—",
+          sub: showMetrics ? `${formatNumber(a.plays || 0)} plays` : ((a.genres && a.genres[0]) || "Artista"),
+          imgUrl: a.image,
+          circle: true
+        }))
+      },
+      {
+        title: "🎵 TOP 5 MÚSICAS",
+        items: tracks.map((t, idx) => ({
+          rank: idx + 1,
+          name: t.name || "—",
+          sub: showMetrics ? `${formatNumber(t.plays || 0)}x · ${t.artist_names || ""}` : (t.artist_names || "—"),
+          imgUrl: t.album && t.album.image,
+          circle: false
+        }))
+      }
     ];
 
-    trinity.forEach((item, idx) => {
-      const tx = padX + idx * (trinW + trinGap);
-      fillRoundRect(ctx, tx, y, trinW, trinH, 22, theme.surface, theme.border);
-      const im = item.img ? imgs.get(item.img) : null;
-      drawCoverOrMonogram(ctx, im, tx + 16, y + 16, imgSize, imgSize, 16, item.name, theme, idx === 0);
-      ctx.fillStyle = theme.accent;
-      ctx.font = '700 13px "JetBrains Mono", monospace';
+    cols.forEach((col, cIdx) => {
+      const cx = padX + cIdx * (colW + colGap);
+      fillRoundRect(ctx, cx, y, colW, topPanelH, 18, theme.surface, theme.border);
       ctx.textAlign = "left";
-      ctx.fillText(item.kicker, tx + 16, y + imgSize + 38);
-      ctx.fillStyle = theme.ink;
-      ctx.font = displayFont(21, 700);
-      drawTruncatedText(ctx, item.name, tx + 16, y + imgSize + 66, trinW - 32, "left");
-      ctx.fillStyle = theme.muted;
-      ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
-      drawTruncatedText(ctx, item.sub, tx + 16, y + imgSize + 92, trinW - 32, "left");
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = theme.accent2;
+      ctx.font = `700 ${isSquare ? 14 : 16}px "JetBrains Mono", monospace`;
+      drawTruncatedText(ctx, col.title, cx + 18, y + (isSquare ? 26 : 32), colW - 36, "left");
+
+      const headerOffset = isSquare ? 36 : 46;
+      const listH = topPanelH - headerOffset - 10;
+      const rowH = Math.floor(listH / 5);
+      const thumb = Math.min(54, Math.max(30, rowH - 12));
+
+      col.items.forEach((item, rIdx) => {
+        const ry = y + headerOffset + rIdx * rowH;
+        const midY = ry + rowH / 2;
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = rIdx === 0 ? theme.accent : theme.muted;
+        ctx.font = `700 ${isSquare ? 15 : 18}px "JetBrains Mono", monospace`;
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${item.rank}`, cx + 18, midY);
+
+        const imgX = cx + 44;
+        drawCoverOrMonogram(ctx, imgs.get(item.imgUrl), imgX, midY - thumb / 2, thumb, thumb, 8, item.name, theme, item.circle);
+
+        const textX = imgX + thumb + 12;
+        const textMaxW = colW - (44 + thumb + 28);
+        ctx.fillStyle = theme.ink;
+        ctx.font = `600 ${isStory ? 19 : (isSquare ? 14 : 16)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.textBaseline = "alphabetic";
+        drawTruncatedText(ctx, item.name, textX, midY - 2, textMaxW, "left");
+
+        ctx.fillStyle = theme.muted;
+        ctx.font = `500 ${isStory ? 15 : (isSquare ? 12 : 13)}px "Plus Jakarta Sans", sans-serif`;
+        drawTruncatedText(ctx, item.sub, textX, midY + (isSquare ? 14 : 18), textMaxW, "left");
+      });
     });
 
-    y += trinH + 18;
+    // Bloco Inferior: Top 5 Álbuns com imagem do lado
+    const albY = y + topPanelH + blockGap;
+    fillRoundRect(ctx, padX, albY, innerW, bottomPanelH, 18, theme.surface, theme.border);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = theme.accent2;
+    ctx.font = `700 ${isSquare ? 14 : 16}px "JetBrains Mono", monospace`;
+    drawTruncatedText(ctx, "💿 TOP 5 ÁLBUNS", padX + 20, albY + (isSquare ? 26 : 32), innerW - 40, "left");
 
-    // Bloco inferior: Top 5 Artistas ou Evolução dos Meses / Trimestres
-    const availH = contentBottom - y - 10;
-    if (availH >= 170) {
-      fillRoundRect(ctx, padX, y, W - padX * 2, availH, 22, theme.surface, theme.border);
-      const quarters = report.quarters || [];
-      const breakdown = report.monthly_breakdown || [];
-      if (quarters.length && availH >= 220) {
-        ctx.fillStyle = theme.muted;
-        ctx.font = '700 16px "JetBrains Mono", monospace';
-        ctx.textAlign = "left";
-        ctx.fillText(breakdown.length ? "EVOLUÇÃO POR MÊS & TRIMESTRE" : "ESTAÇÕES DO ANO (Q1–Q4)", padX + 24, y + 32);
+    const albHeaderOffset = isSquare ? 36 : 46;
+    const albListH = bottomPanelH - albHeaderOffset - 10;
+    const albRowH = Math.floor(albListH / 5);
+    const albThumb = Math.min(56, Math.max(30, albRowH - 12));
 
-        const bars = breakdown.length ? breakdown.slice(-6) : quarters;
-        const maxVal = Math.max(1, ...bars.map((b) => b.total_minutes || b.minutes || b.plays || 1));
-        const chartX = padX + 28;
-        const chartW = W - padX * 2 - 56;
-        const slotW = chartW / bars.length;
-        const barW = Math.min(72, slotW * 0.56);
-        const maxBarH = availH - 108;
-        const baseY = y + availH - 40;
+    albums.forEach((al, idx) => {
+      const ry = albY + albHeaderOffset + idx * albRowH;
+      const midY = ry + albRowH / 2;
 
-        bars.forEach((b, i) => {
-          const val = b.total_minutes || b.minutes || b.plays || 0;
-          const bh = Math.max(12, Math.round((val / maxVal) * maxBarH));
-          const bx = chartX + i * slotW + (slotW - barW) / 2;
-          const by = baseY - bh;
-          fillRoundRect(ctx, bx, by, barW, bh, 10, val === maxVal ? theme.accent2 : theme.accent, null);
-          ctx.fillStyle = theme.ink;
-          ctx.font = '600 14px "JetBrains Mono", monospace';
-          ctx.textAlign = "center";
-          const lbl = b.short_label ? b.short_label.split(" ")[0] : (b.key || b.label);
-          ctx.fillText(lbl, bx + barW / 2, baseY + 22);
-          ctx.fillStyle = theme.muted;
-          ctx.font = '600 13px "JetBrains Mono", monospace';
-          ctx.fillText(b.hours !== undefined ? `${b.hours}h` : `${b.total_hours || 0}h`, bx + barW / 2, by - 10);
-        });
-      } else {
-        const top3 = (report.top_artists || []).slice(0, 3);
-        ctx.fillStyle = theme.muted;
-        ctx.font = '700 16px "JetBrains Mono", monospace';
-        ctx.textAlign = "left";
-        ctx.fillText("PÓDIO DE ARTISTAS DO PERÍODO", padX + 24, y + 32);
-        top3.forEach((ar, i) => {
-          ctx.fillStyle = theme.ink;
-          ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-          drawTruncatedText(ctx, `#${i + 1} ${ar.name} · ${formatNumber(ar.plays || 0)} plays`, padX + 24, y + 72 + i * 34, W - padX * 2 - 48, "left");
-        });
+      ctx.textAlign = "left";
+      ctx.fillStyle = idx === 0 ? theme.accent : theme.muted;
+      ctx.font = `700 ${isSquare ? 15 : 19}px "JetBrains Mono", monospace`;
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${idx + 1}`, padX + 20, midY);
+
+      const imgX = padX + 50;
+      drawCoverOrMonogram(ctx, imgs.get(al.image), imgX, midY - albThumb / 2, albThumb, albThumb, 8, al.name || "Álbum", theme, false);
+
+      const rightLabel = showMetrics ? `${formatNumber(al.plays || 0)} plays` : "";
+      ctx.font = `600 ${isSquare ? 13 : 16}px "JetBrains Mono", monospace`;
+      const rightW = rightLabel ? ctx.measureText(rightLabel).width + 20 : 0;
+
+      const textX = imgX + albThumb + 14;
+      const textMaxW = innerW - (50 + albThumb + 34 + rightW);
+
+      ctx.fillStyle = theme.ink;
+      ctx.font = `600 ${isStory ? 20 : (isSquare ? 14 : 17)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textBaseline = "alphabetic";
+      drawTruncatedText(ctx, al.name || "—", textX, midY - 2, textMaxW, "left");
+
+      ctx.fillStyle = theme.muted;
+      ctx.font = `500 ${isStory ? 15 : (isSquare ? 12 : 14)}px "Plus Jakarta Sans", sans-serif`;
+      drawTruncatedText(ctx, al.artist_name || "—", textX, midY + (isSquare ? 14 : 18), textMaxW, "left");
+
+      if (rightLabel) {
+        ctx.fillStyle = idx === 0 ? theme.accent : theme.muted;
+        ctx.font = `600 ${isSquare ? 13 : 16}px "JetBrains Mono", monospace`;
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "right";
+        ctx.fillText(rightLabel, padX + innerW - 20, midY);
       }
-    }
+    });
   }
 
   async function renderInstagramCanvas(canvas, report, options) {
