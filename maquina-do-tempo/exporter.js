@@ -417,8 +417,205 @@
       accent2: "#FF5C00",
       accentInk: "#09090B",
       border: "rgba(200, 255, 0, 0.34)"
+    },
+    aurarose: {
+      id: "aurarose",
+      name: "Aura Rose",
+      aesthetic: "aurarose",
+      isLight: true,
+      bg: "#FFF5F7",
+      bgGlow: "rgba(244, 114, 182, 0.34)",
+      bgGlow2: "rgba(251, 146, 60, 0.24)",
+      auraColors: ["#F472B6", "#FB923C", "#C084FC"],
+      surface: "rgba(255, 255, 255, 0.72)",
+      surface2: "rgba(255, 241, 245, 0.86)",
+      ink: "#3B1528",
+      muted: "#8C546E",
+      accent: "#DB2777",
+      accent2: "#F97316",
+      accentInk: "#FFFFFF",
+      border: "rgba(219, 39, 119, 0.20)"
+    },
+    matcha: {
+      id: "matcha",
+      name: "Matcha Botânico",
+      aesthetic: "matcha",
+      isLight: true,
+      bg: "#F4F6EE",
+      bgGlow: "rgba(116, 163, 98, 0.24)",
+      bgGlow2: "rgba(186, 146, 98, 0.18)",
+      auraColors: ["#65A30D", "#84CC16", "#D97706"],
+      surface: "rgba(255, 255, 250, 0.80)",
+      surface2: "rgba(234, 240, 223, 0.88)",
+      ink: "#1E2E1A",
+      muted: "#5A6E53",
+      accent: "#4D7C0F",
+      accent2: "#B45309",
+      accentInk: "#FFFFFF",
+      border: "rgba(77, 124, 15, 0.22)"
+    },
+    sunsetglow: {
+      id: "sunsetglow",
+      name: "Golden Hour",
+      aesthetic: "sunsetglow",
+      isLight: true,
+      bg: "#FFF4EC",
+      bgGlow: "rgba(251, 146, 60, 0.36)",
+      bgGlow2: "rgba(244, 63, 94, 0.24)",
+      auraColors: ["#F97316", "#F43F5E", "#FACC15"],
+      surface: "rgba(255, 252, 247, 0.76)",
+      surface2: "rgba(255, 237, 222, 0.86)",
+      ink: "#3A1B12",
+      muted: "#915B47",
+      accent: "#EA580C",
+      accent2: "#E11D48",
+      accentInk: "#FFFFFF",
+      border: "rgba(234, 88, 12, 0.22)"
+    },
+    dreamylilac: {
+      id: "dreamylilac",
+      name: "Lavanda Glass",
+      aesthetic: "dreamylilac",
+      isLight: true,
+      bg: "#F5F2FF",
+      bgGlow: "rgba(167, 139, 250, 0.34)",
+      bgGlow2: "rgba(125, 211, 252, 0.28)",
+      auraColors: ["#A78BFA", "#38BDF8", "#F472B6"],
+      surface: "rgba(255, 255, 255, 0.68)",
+      surface2: "rgba(241, 235, 255, 0.82)",
+      ink: "#231942",
+      muted: "#6B5B95",
+      accent: "#7C3AED",
+      accent2: "#0284C7",
+      accentInk: "#FFFFFF",
+      border: "rgba(124, 58, 237, 0.22)"
+    },
+    terracotta: {
+      id: "terracotta",
+      name: "Cerâmica Orgânica",
+      aesthetic: "terracotta",
+      isLight: true,
+      bg: "#F7EFE6",
+      bgGlow: "rgba(194, 92, 58, 0.20)",
+      bgGlow2: "rgba(217, 155, 82, 0.20)",
+      auraColors: ["#C25C3A", "#D99B52", "#6B8E6B"],
+      surface: "rgba(255, 250, 244, 0.82)",
+      surface2: "rgba(240, 226, 212, 0.88)",
+      ink: "#2E1C14",
+      muted: "#7D5A4B",
+      accent: "#C2410C",
+      accent2: "#A16207",
+      accentInk: "#FFFBF5",
+      border: "rgba(194, 65, 12, 0.22)"
+    },
+    coastal: {
+      id: "coastal",
+      name: "Maré Azul",
+      aesthetic: "coastal",
+      isLight: true,
+      bg: "#F3F8FD",
+      bgGlow: "rgba(37, 99, 235, 0.22)",
+      bgGlow2: "rgba(56, 189, 248, 0.24)",
+      auraColors: ["#1D4ED8", "#38BDF8", "#93C5FD"],
+      surface: "rgba(255, 255, 255, 0.80)",
+      surface2: "rgba(229, 240, 252, 0.86)",
+      ink: "#0F2347",
+      muted: "#4F6B94",
+      accent: "#1D4ED8",
+      accent2: "#0284C7",
+      accentInk: "#FFFFFF",
+      border: "rgba(29, 78, 216, 0.20)"
+    },
+    velvet: {
+      id: "velvet",
+      name: "Veludo Noturno",
+      aesthetic: "velvet",
+      isLight: false,
+      bg: "#190B14",
+      bgGlow: "rgba(225, 29, 72, 0.30)",
+      bgGlow2: "rgba(245, 158, 11, 0.20)",
+      auraColors: ["#E11D48", "#F472B6", "#F59E0B"],
+      surface: "rgba(42, 18, 33, 0.78)",
+      surface2: "rgba(58, 25, 45, 0.86)",
+      ink: "#FDF2F8",
+      muted: "#E2A8C6",
+      accent: "#FB7185",
+      accent2: "#FBBF24",
+      accentInk: "#210914",
+      border: "rgba(251, 113, 133, 0.28)"
+    },
+    cloudcore: {
+      id: "cloudcore",
+      name: "Céu Algodão",
+      aesthetic: "cloudcore",
+      isLight: true,
+      bg: "#EEF6FF",
+      bgGlow: "rgba(147, 197, 253, 0.38)",
+      bgGlow2: "rgba(249, 168, 212, 0.32)",
+      auraColors: ["#60A5FA", "#F9A8D4", "#FDE68A"],
+      surface: "rgba(255, 255, 255, 0.76)",
+      surface2: "rgba(240, 247, 255, 0.88)",
+      ink: "#1E293B",
+      muted: "#64748B",
+      accent: "#3B82F6",
+      accent2: "#EC4899",
+      accentInk: "#FFFFFF",
+      border: "rgba(59, 130, 246, 0.20)"
+    },
+    cyberglass: {
+      id: "cyberglass",
+      name: "Prisma Líquido",
+      aesthetic: "cyberglass",
+      isLight: false,
+      bg: "#090717",
+      bgGlow: "rgba(139, 92, 246, 0.34)",
+      bgGlow2: "rgba(34, 211, 238, 0.28)",
+      auraColors: ["#22D3EE", "#A855F7", "#F472B6"],
+      surface: "rgba(255, 255, 255, 0.08)",
+      surface2: "rgba(255, 255, 255, 0.13)",
+      ink: "#F8FAFC",
+      muted: "#CBD5E1",
+      accent: "#22D3EE",
+      accent2: "#E879F9",
+      accentInk: "#071421",
+      border: "rgba(255, 255, 255, 0.22)"
+    },
+    sagepaper: {
+      id: "sagepaper",
+      name: "Jardim Editorial",
+      aesthetic: "sagepaper",
+      isLight: true,
+      bg: "#F2F4EE",
+      bgGlow: "rgba(101, 163, 13, 0.18)",
+      bgGlow2: "rgba(234, 179, 8, 0.16)",
+      auraColors: ["#4D7C0F", "#10B981", "#D97706"],
+      surface: "rgba(253, 254, 250, 0.84)",
+      surface2: "rgba(231, 237, 224, 0.90)",
+      ink: "#1A261C",
+      muted: "#586B5B",
+      accent: "#15803D",
+      accent2: "#CA8A04",
+      accentInk: "#FFFFFF",
+      border: "rgba(21, 128, 61, 0.22)"
     }
   };
+
+  let activeRenderStyle = {
+    cardShape: "default",
+    fontStyle: "editorial",
+    finish: "clean",
+    isLight: false,
+    theme: null
+  };
+
+  function displayFont(size, weight) {
+    const w = weight || 700;
+    const fs = activeRenderStyle.fontStyle || "editorial";
+    if (fs === "italic") return `italic ${w} ${size}px "Fraunces", Georgia, serif`;
+    if (fs === "clean") return `${w} ${size}px "Plus Jakarta Sans", sans-serif`;
+    if (fs === "mono") return `${w} ${Math.max(14, Math.round(size * 0.86))}px "JetBrains Mono", monospace`;
+    return `${w} ${size}px "Fraunces", Georgia, serif`;
+  }
 
   const imageCache = new Map();
 
@@ -478,28 +675,220 @@
     ctx.closePath();
   }
 
-  function fillRoundRect(ctx, x, y, w, h, r, fillStyle, strokeStyle) {
-    roundRectPath(ctx, x, y, w, h, r);
+  function drawArchPath(ctx, x, y, w, h, bottomR) {
+    const rTop = Math.min(w / 2, h * 0.52);
+    const rBot = Math.min(bottomR || 18, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x, y + rTop);
+    ctx.arc(x + w / 2, y + rTop, w / 2, Math.PI, 0, false);
+    ctx.lineTo(x + w, y + h - rBot);
+    ctx.arcTo(x + w, y + h, x + w - rBot, y + h, rBot);
+    ctx.lineTo(x + rBot, y + h);
+    ctx.arcTo(x, y + h, x, y + h - rBot, rBot);
+    ctx.closePath();
+  }
+
+  function drawOrganicPebblePath(ctx, x, y, w, h) {
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    const rx = w / 2;
+    const ry = h / 2;
+    ctx.beginPath();
+    const steps = 48;
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const wobble = 1 + 0.045 * Math.sin(3 * a + 0.6) + 0.025 * Math.cos(2 * a - 0.8);
+      const px = cx + Math.cos(a) * rx * 0.94 * wobble;
+      const py = cy + Math.sin(a) * ry * 0.94 * wobble;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function drawOrganicBlob(ctx, cx, cy, rx, ry, seed, fillStyle, strokeStyle) {
+    ctx.save();
+    ctx.beginPath();
+    const steps = 64;
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const mod =
+        1 +
+        0.16 * Math.sin(3 * a + seed) +
+        0.11 * Math.cos(2 * a - seed * 1.4) +
+        0.06 * Math.sin(5 * a + seed * 0.7);
+      const px = cx + Math.cos(a) * rx * mod;
+      const py = cy + Math.sin(a) * ry * mod;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
     if (fillStyle) {
       ctx.fillStyle = fillStyle;
       ctx.fill();
     }
     if (strokeStyle) {
       ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawSparkleStar(ctx, cx, cy, size, fillStyle) {
+    ctx.save();
+    ctx.fillStyle = fillStyle;
+    ctx.beginPath();
+    const inner = size * 0.22;
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const rad = i % 2 === 0 ? size : inner;
+      const px = cx + Math.cos(a) * rad;
+      const py = cy + Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBotanicalBranch(ctx, x0, y0, x1, y1, cpX, cpY, color, leafCount) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.quadraticCurveTo(cpX, cpY, x1, y1);
+    ctx.stroke();
+
+    const n = leafCount || 6;
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + 0.6);
+      const mt = 1 - t;
+      const px = mt * mt * x0 + 2 * mt * t * cpX + t * t * x1;
+      const py = mt * mt * y0 + 2 * mt * t * cpY + t * t * y1;
+      const side = i % 2 === 0 ? 1 : -1;
+      const angle = Math.atan2(y1 - y0, x1 - x0) + side * 0.72;
+      const lw = 28 - i * 1.4;
+      const lh = 11 - i * 0.4;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.ellipse(lw * 0.55, 0, Math.max(10, lw * 0.55), Math.max(5, lh * 0.55), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawFlowingRibbon(ctx, W, yBase, amp, freq, phase, color, lineWidth) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth || 2.5;
+    ctx.beginPath();
+    for (let x = -20; x <= W + 20; x += 18) {
+      const y = yBase + Math.sin((x / W) * Math.PI * freq + phase) * amp;
+      if (x === -20) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawFilmGrainOverlay(ctx, W, H, isLight) {
+    ctx.save();
+    ctx.fillStyle = isLight ? "rgba(30, 22, 14, 0.045)" : "rgba(255, 255, 255, 0.045)";
+    let seed = 1337;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    const count = Math.round((W * H) / 480);
+    for (let i = 0; i < count; i++) {
+      const gx = rand() * W;
+      const gy = rand() * H;
+      const gs = rand() > 0.72 ? 2.2 : 1.3;
+      ctx.fillRect(gx, gy, gs, gs);
+    }
+    ctx.restore();
+  }
+
+  function fillRoundRect(ctx, x, y, w, h, r, fillStyle, strokeStyle) {
+    const shape = activeRenderStyle.cardShape || "default";
+    let effR = r;
+    if (shape === "organic" && r < 500) {
+      effR = Math.min(h / 2, Math.max(r * 1.85, 30));
+    } else if (shape === "glass" && r < 500) {
+      effR = Math.min(h / 2, Math.max(r * 1.35, 24));
+    }
+
+    if (shape === "arch" && h >= 130 && w >= 180 && r < 500) {
+      const archTop = Math.min(w * 0.22, 44);
+      ctx.beginPath();
+      ctx.moveTo(x + archTop, y);
+      ctx.arcTo(x + w, y, x + w, y + h, archTop);
+      ctx.arcTo(x + w, y + h, x, y + h, Math.min(r, 18));
+      ctx.arcTo(x, y + h, x, y, Math.min(r, 18));
+      ctx.arcTo(x, y, x + w, y, archTop);
+      ctx.closePath();
+    } else {
+      roundRectPath(ctx, x, y, w, h, effR);
+    }
+
+    if (fillStyle) {
+      if (shape === "glass" && h >= 54 && w >= 140) {
+        const isL = activeRenderStyle.isLight;
+        const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+        if (isL) {
+          grad.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+          grad.addColorStop(1, "rgba(255, 255, 255, 0.36)");
+        } else {
+          grad.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+          grad.addColorStop(1, "rgba(255, 255, 255, 0.05)");
+        }
+        ctx.fillStyle = grad;
+        ctx.fill();
+      } else {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+    }
+
+    if (strokeStyle || (shape === "glass" && h >= 54)) {
+      ctx.strokeStyle = shape === "glass"
+        ? (activeRenderStyle.isLight ? "rgba(255,255,255,0.82)" : "rgba(255,255,255,0.26)")
+        : strokeStyle;
+      ctx.lineWidth = shape === "glass" ? 1.8 : 1.5;
       ctx.stroke();
     }
   }
 
   function drawCoverOrMonogram(ctx, img, x, y, w, h, radius, label, theme, isCircle) {
-    ctx.save();
-    if (isCircle) {
-      ctx.beginPath();
-      ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
-      ctx.closePath();
-    } else {
-      roundRectPath(ctx, x, y, w, h, radius);
+    const shape = activeRenderStyle.cardShape || "default";
+    const useArch = !isCircle && shape === "arch" && w >= 100 && h >= 100;
+    const usePebble = !isCircle && shape === "organic" && w >= 120 && h >= 120;
+    const effR = shape === "organic" ? Math.min(w / 2, Math.max(radius * 1.8, 28)) : radius;
+
+    function traceCoverShape() {
+      if (isCircle) {
+        ctx.beginPath();
+        ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
+        ctx.closePath();
+      } else if (useArch) {
+        drawArchPath(ctx, x, y, w, h, 16);
+      } else if (usePebble) {
+        drawOrganicPebblePath(ctx, x, y, w, h);
+      } else {
+        roundRectPath(ctx, x, y, w, h, effR);
+      }
     }
+
+    ctx.save();
+    traceCoverShape();
     ctx.clip();
 
     if (img && img.width > 0 && img.height > 0) {
@@ -524,7 +913,7 @@
         .join("")
         .toUpperCase();
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${Math.max(18, Math.round(Math.min(w, h) * 0.32))}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(Math.max(18, Math.round(Math.min(w, h) * 0.32)), 700);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(initials || "S", x + w / 2, y + h / 2);
@@ -532,15 +921,11 @@
     ctx.restore();
 
     ctx.save();
-    if (isCircle) {
-      ctx.beginPath();
-      ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
-      ctx.closePath();
-    } else {
-      roundRectPath(ctx, x, y, w, h, radius);
-    }
-    ctx.strokeStyle = theme.border;
-    ctx.lineWidth = 1.5;
+    traceCoverShape();
+    ctx.strokeStyle = shape === "glass"
+      ? (theme.isLight ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.34)")
+      : theme.border;
+    ctx.lineWidth = shape === "glass" ? 2.2 : 1.5;
     ctx.stroke();
     ctx.restore();
   }
@@ -1350,6 +1735,188 @@
     ctx.restore();
   }
 
+  function drawSoftAuraOrb(ctx, cx, cy, r, colorHex, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha === undefined ? 0.52 : alpha;
+    const g = ctx.createRadialGradient(cx, cy, r * 0.04, cx, cy, r);
+    g.addColorStop(0, colorHex);
+    g.addColorStop(0.55, colorHex);
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawAuraRoseDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.84, H * 0.16, W * 0.52, "#F472B6", 0.34);
+    drawSoftAuraOrb(ctx, W * 0.18, H * 0.44, W * 0.46, "#FB923C", 0.24);
+    drawSoftAuraOrb(ctx, W * 0.72, H * 0.82, W * 0.50, "#C084FC", 0.26);
+    drawOrganicBlob(ctx, W * 0.9, H * 0.1, 210, 165, 1.3, "rgba(244, 114, 182, 0.14)", null);
+    drawOrganicBlob(ctx, W * 0.08, H * 0.88, 230, 180, 2.7, "rgba(251, 146, 60, 0.12)", null);
+    drawFlowingRibbon(ctx, W, H * 0.22, 36, 2.2, 0.5, "rgba(219, 39, 119, 0.16)", 2);
+    drawFlowingRibbon(ctx, W, H * 0.78, 44, 1.8, 2.4, "rgba(249, 115, 22, 0.14)", 2);
+    drawSparkleStar(ctx, W - 110, 165, 18, "rgba(219, 39, 119, 0.48)");
+    drawSparkleStar(ctx, 96, H - 230, 14, "rgba(249, 115, 22, 0.45)");
+    drawSparkleStar(ctx, W - 150, H - 205, 11, "rgba(192, 132, 252, 0.55)");
+    ctx.save();
+    ctx.strokeStyle = "rgba(219, 39, 119, 0.22)";
+    ctx.lineWidth = 1.8;
+    roundRectPath(ctx, 32, 32, W - 64, H - 64, 42);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMatchaDecorations(ctx, W, H, theme) {
+    drawOrganicBlob(ctx, W * 0.88, H * 0.12, 250, 210, 0.8, "rgba(132, 204, 22, 0.14)", null);
+    drawOrganicBlob(ctx, W * 0.1, H * 0.84, 270, 220, 2.1, "rgba(77, 124, 15, 0.11)", null);
+    drawOrganicBlob(ctx, W * 0.78, H * 0.62, 180, 145, 3.6, "rgba(217, 119, 6, 0.08)", null);
+    drawBotanicalBranch(ctx, W + 10, 210, W - 210, 48, W - 110, 175, "rgba(77, 124, 15, 0.24)", 6);
+    drawBotanicalBranch(ctx, -10, H - 220, 210, H - 56, 120, H - 170, "rgba(77, 124, 15, 0.22)", 6);
+    ctx.save();
+    ctx.strokeStyle = "rgba(77, 124, 15, 0.24)";
+    ctx.lineWidth = 1.8;
+    roundRectPath(ctx, 32, 32, W - 64, H - 64, 38);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSunsetGlowDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.5, H * 0.24, W * 0.58, "#FB923C", 0.34);
+    drawSoftAuraOrb(ctx, W * 0.82, H * 0.72, W * 0.48, "#F43F5E", 0.22);
+    drawSoftAuraOrb(ctx, W * 0.18, H * 0.76, W * 0.42, "#FACC15", 0.22);
+    drawOrganicBlob(ctx, W * 0.88, H * 0.86, 220, 170, 1.9, "rgba(234, 88, 12, 0.11)", null);
+    drawOrganicBlob(ctx, W * 0.12, H * 0.14, 180, 145, 4.1, "rgba(244, 63, 94, 0.10)", null);
+    ctx.save();
+    ctx.strokeStyle = "rgba(234, 88, 12, 0.24)";
+    ctx.lineWidth = 2;
+    drawArchPath(ctx, 34, 34, W - 68, H - 68, 34);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawDreamyLilacDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.22, H * 0.18, W * 0.52, "#A78BFA", 0.34);
+    drawSoftAuraOrb(ctx, W * 0.84, H * 0.52, W * 0.48, "#38BDF8", 0.26);
+    drawSoftAuraOrb(ctx, W * 0.32, H * 0.86, W * 0.46, "#F472B6", 0.24);
+    drawOrganicBlob(ctx, W * 0.82, H * 0.14, 190, 150, 2.3, "rgba(255,255,255,0.42)", "rgba(124, 58, 237, 0.14)");
+    drawOrganicBlob(ctx, W * 0.14, H * 0.76, 170, 130, 0.6, "rgba(255,255,255,0.36)", "rgba(2, 132, 199, 0.14)");
+    drawSparkleStar(ctx, 118, 176, 17, "rgba(124, 58, 237, 0.42)");
+    drawSparkleStar(ctx, W - 118, H - 220, 20, "rgba(2, 132, 199, 0.42)");
+    drawSparkleStar(ctx, W - 170, 210, 11, "rgba(244, 114, 182, 0.50)");
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+    ctx.lineWidth = 2.5;
+    roundRectPath(ctx, 30, 30, W - 60, H - 60, 44);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTerracottaDecorations(ctx, W, H, theme) {
+    // Recortes orgânicos estilo Matisse & cerâmica artesanal
+    drawOrganicBlob(ctx, W * 0.90, H * 0.14, 240, 200, 1.1, "rgba(194, 92, 58, 0.16)", null);
+    drawOrganicBlob(ctx, W * 0.08, H * 0.82, 260, 205, 3.2, "rgba(217, 155, 82, 0.18)", null);
+    drawOrganicBlob(ctx, W * 0.86, H * 0.78, 165, 130, 0.4, "rgba(107, 142, 107, 0.15)", null);
+    ctx.save();
+    ctx.strokeStyle = "rgba(194, 65, 12, 0.25)";
+    ctx.lineWidth = 2;
+    drawArchPath(ctx, 34, 34, W - 68, H - 68, 28);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCoastalDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.82, H * 0.14, W * 0.46, "#38BDF8", 0.25);
+    drawSoftAuraOrb(ctx, W * 0.16, H * 0.84, W * 0.50, "#1D4ED8", 0.18);
+    for (let i = 0; i < 4; i++) {
+      drawFlowingRibbon(ctx, W, H * 0.18 + i * 22, 28, 2.4, i * 0.7, `rgba(29, 78, 216, ${0.14 - i * 0.025})`, 2.2);
+      drawFlowingRibbon(ctx, W, H * 0.80 + i * 20, 32, 2.1, 1.8 + i * 0.6, `rgba(2, 132, 199, ${0.15 - i * 0.025})`, 2.2);
+    }
+    drawOrganicBlob(ctx, W * 0.90, H * 0.88, 190, 150, 2.9, "rgba(29, 78, 216, 0.08)", null);
+    ctx.save();
+    ctx.strokeStyle = "rgba(29, 78, 216, 0.22)";
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, 32, 32, W - 64, H - 64, 40);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawVelvetDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.82, H * 0.18, W * 0.52, "#E11D48", 0.32);
+    drawSoftAuraOrb(ctx, W * 0.18, H * 0.78, W * 0.48, "#F59E0B", 0.22);
+    drawOrganicBlob(ctx, W * 0.5, H * 0.5, 340, 280, 1.7, "rgba(244, 114, 182, 0.06)", null);
+    drawSparkleStar(ctx, W - 108, 170, 16, "rgba(251, 191, 36, 0.62)");
+    drawSparkleStar(ctx, 104, H - 220, 14, "rgba(251, 113, 133, 0.58)");
+    ctx.save();
+    ctx.strokeStyle = "rgba(251, 191, 36, 0.30)";
+    ctx.lineWidth = 2;
+    drawArchPath(ctx, 34, 34, W - 68, H - 68, 30);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCloudCoreDecorations(ctx, W, H, theme) {
+    ctx.save();
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#DBEAFE");
+    sky.addColorStop(0.52, "#FCE7F3");
+    sky.addColorStop(1, "#FEF3C7");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // Nuvens orgânicas em camadas suaves
+    const clouds = [
+      { x: W * 0.12, y: H * 0.14, r: 150 },
+      { x: W * 0.26, y: H * 0.12, r: 120 },
+      { x: W * 0.84, y: H * 0.22, r: 165 },
+      { x: W * 0.18, y: H * 0.86, r: 190 },
+      { x: W * 0.82, y: H * 0.82, r: 175 }
+    ];
+    clouds.forEach((c, i) => {
+      drawOrganicBlob(ctx, c.x, c.y, c.r, c.r * 0.62, i * 1.3 + 0.5, "rgba(255, 255, 255, 0.55)", null);
+    });
+    drawSparkleStar(ctx, W - 115, 165, 17, "rgba(255, 255, 255, 0.92)");
+    drawSparkleStar(ctx, 108, H - 230, 14, "rgba(236, 72, 153, 0.36)");
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.82)";
+    ctx.lineWidth = 2.4;
+    roundRectPath(ctx, 30, 30, W - 60, H - 60, 44);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCyberGlassDecorations(ctx, W, H, theme) {
+    drawSoftAuraOrb(ctx, W * 0.18, H * 0.18, W * 0.52, "#22D3EE", 0.32);
+    drawSoftAuraOrb(ctx, W * 0.86, H * 0.42, W * 0.52, "#A855F7", 0.34);
+    drawSoftAuraOrb(ctx, W * 0.46, H * 0.86, W * 0.52, "#F472B6", 0.28);
+    drawOrganicBlob(ctx, W * 0.86, H * 0.14, 210, 165, 1.5, "rgba(34, 211, 238, 0.10)", "rgba(255,255,255,0.22)");
+    drawOrganicBlob(ctx, W * 0.12, H * 0.82, 230, 175, 3.1, "rgba(232, 121, 249, 0.10)", "rgba(255,255,255,0.20)");
+    drawFlowingRibbon(ctx, W, H * 0.34, 48, 2.0, 0.8, "rgba(34, 211, 238, 0.22)", 2);
+    drawFlowingRibbon(ctx, W, H * 0.68, 42, 2.3, 2.2, "rgba(232, 121, 249, 0.20)", 2);
+    drawSparkleStar(ctx, W - 110, 170, 18, "rgba(255, 255, 255, 0.78)");
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, 30, 30, W - 60, H - 60, 42);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSagePaperDecorations(ctx, W, H, theme) {
+    drawOrganicBlob(ctx, W * 0.14, H * 0.14, 220, 175, 2.4, "rgba(21, 128, 61, 0.10)", null);
+    drawOrganicBlob(ctx, W * 0.88, H * 0.84, 250, 200, 0.9, "rgba(202, 138, 4, 0.10)", null);
+    drawBotanicalBranch(ctx, -10, 240, 200, 62, 105, 195, "rgba(21, 128, 61, 0.22)", 6);
+    drawBotanicalBranch(ctx, W + 10, H - 230, W - 210, H - 60, W - 110, H - 180, "rgba(21, 128, 61, 0.22)", 6);
+    ctx.save();
+    ctx.strokeStyle = "rgba(21, 128, 61, 0.26)";
+    ctx.lineWidth = 2;
+    drawArchPath(ctx, 34, 34, W - 68, H - 68, 30);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawBackground(ctx, W, H, theme) {
     ctx.fillStyle = theme.bg;
     ctx.fillRect(0, 0, W, H);
@@ -1405,11 +1972,41 @@
       drawBorealDecorations(ctx, W, H, theme);
     } else if (theme.aesthetic === "acidpop") {
       drawAcidPopDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "aurarose") {
+      drawAuraRoseDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "matcha") {
+      drawMatchaDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "sunsetglow") {
+      drawSunsetGlowDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "dreamylilac") {
+      drawDreamyLilacDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "terracotta") {
+      drawTerracottaDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "coastal") {
+      drawCoastalDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "velvet") {
+      drawVelvetDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "cloudcore") {
+      drawCloudCoreDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "cyberglass") {
+      drawCyberGlassDecorations(ctx, W, H, theme);
+    } else if (theme.aesthetic === "sagepaper") {
+      drawSagePaperDecorations(ctx, W, H, theme);
     } else {
       ctx.strokeStyle = theme.border;
       ctx.lineWidth = 1.5;
       roundRectPath(ctx, 30, 30, W - 60, H - 60, 22);
       ctx.stroke();
+    }
+
+    // Formas orgânicas extras quando o usuário ativa o estilo Orgânico ou Vidro em qualquer tema
+    if (activeRenderStyle.cardShape === "organic") {
+      drawOrganicBlob(ctx, W * 0.92, H * 0.30, 175, 140, 1.4, theme.bgGlow, null);
+      drawOrganicBlob(ctx, W * 0.08, H * 0.66, 190, 150, 3.3, theme.bgGlow2, null);
+      drawFlowingRibbon(ctx, W, H * 0.50, 38, 1.9, 1.2, theme.border, 1.6);
+    } else if (activeRenderStyle.cardShape === "glass") {
+      drawSoftAuraOrb(ctx, W * 0.25, H * 0.32, W * 0.42, theme.accent, 0.22);
+      drawSoftAuraOrb(ctx, W * 0.78, H * 0.70, W * 0.42, theme.accent2, 0.20);
     }
   }
 
@@ -1660,7 +2257,7 @@
       (report.top_albums || []).slice(0, 9).forEach((al) => pushUrl(al.image));
       tracks.slice(0, 9).forEach((t) => pushUrl(t.album && t.album.image));
       artists.slice(0, 9).forEach((a) => pushUrl(a.image));
-    } else if (mode === "dna") {
+    } else if (mode === "dna" || mode === "aura") {
       artists.slice(0, 3).forEach((a) => pushUrl(a.image));
       tracks.slice(0, 3).forEach((t) => pushUrl(t.album && t.album.image));
       (report.top_albums || []).slice(0, 3).forEach((al) => pushUrl(al.image));
@@ -1713,7 +2310,7 @@
     ctx.fillStyle = theme.ink;
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    ctx.font = `700 ${isStory ? 76 : 60}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 76 : 60, 700);
     drawTruncatedText(ctx, report.label, padX, y + (isStory ? 60 : 48), innerW, "left");
     y += isStory ? 84 : 68;
 
@@ -1742,7 +2339,7 @@
       ctx.fillText(k.label, kx + 16, y + 32);
       ctx.fillStyle = i === 0 ? theme.accent : theme.ink;
       const valFontSize = k.val.length > 8 ? (isStory ? 26 : 22) : (isStory ? 38 : 31);
-      ctx.font = `700 ${valFontSize}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(valFontSize, 700);
       drawTruncatedText(ctx, k.val, kx + 16, y + (isStory ? 84 : 70), kpiW - 32, "left");
     });
     y += kpiH + (isStory ? 26 : 18);
@@ -1785,7 +2382,7 @@
       ctx.font = '600 16px "JetBrains Mono", monospace';
       ctx.fillText(sp.kicker, tx, y + (isStory ? 54 : 44));
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 30 : 25}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 30 : 25, 700);
       drawTruncatedText(ctx, sp.title, tx, y + (isStory ? 102 : 84), tw, "left");
       ctx.fillStyle = theme.muted;
       ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
@@ -1926,7 +2523,7 @@
     y += isStory ? 88 : 68;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 86 : 68}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 86 : 68, 700);
     drawTruncatedText(ctx, report.label, W / 2, y, innerW, "center");
     y += isStory ? 54 : 42;
 
@@ -1962,7 +2559,7 @@
       ctx.fillText(s.k, sx + cw / 2, y + cardH * 0.34);
       ctx.fillStyle = i === 0 ? theme.accent : theme.ink;
       const fSize = String(s.v).length > 9 ? (isStory ? 30 : 25) : (isStory ? 48 : 40);
-      ctx.font = `700 ${fSize}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(fSize, 700);
       drawTruncatedText(ctx, s.v, sx + cw / 2, y + cardH * 0.72, cw - 24, "center");
     });
   }
@@ -1980,7 +2577,7 @@
     y += 30;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 72 : 58}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 72 : 58, 700);
     ctx.fillText("Top 5 Músicas", padX, y + (isStory ? 56 : 46));
     y += isStory ? 88 : 70;
 
@@ -1996,7 +2593,7 @@
       fillRoundRect(ctx, padX, ry, innerW, rowH, 18, idx === 0 ? theme.surface2 : theme.surface, theme.border);
 
       ctx.fillStyle = idx === 0 ? theme.accent : theme.accent2;
-      ctx.font = `700 ${isStory ? 44 : 36}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 44 : 36, 700);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(`0${idx + 1}`, padX + 52, ry + rowH / 2);
@@ -2072,7 +2669,7 @@
     y += 30;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 72 : 58}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 72 : 58, 700);
     ctx.fillText("Top 5 Artistas", padX, y + (isStory ? 56 : 46));
     y += isStory ? 88 : 70;
 
@@ -2090,7 +2687,7 @@
     ctx.fillText("Nº 1 DO PERÍODO", htx, y + (isStory ? 64 : 50));
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 54 : 42}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 54 : 42, 700);
     drawTruncatedText(ctx, art1.name || "—", htx, y + (isStory ? 128 : 102), htw, "left");
 
     ctx.fillStyle = theme.muted;
@@ -2120,7 +2717,7 @@
       fillRoundRect(ctx, padX, ry, innerW, rowH, 18, theme.surface, theme.border);
 
       ctx.fillStyle = theme.muted;
-      ctx.font = `700 ${isStory ? 38 : 32}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 38 : 32, 700);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(`0${idx + 2}`, padX + 52, ry + rowH / 2);
@@ -2189,7 +2786,7 @@
     y += 30;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 72 : 58}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 72 : 58, 700);
     ctx.fillText("Ritmo & Horários", padX, y + (isStory ? 56 : 46));
     y += isStory ? 92 : 72;
 
@@ -2277,7 +2874,7 @@
       ctx.font = '600 17px "JetBrains Mono", monospace';
       ctx.fillText("DIA MAIS MUSICAL", padX + 24, y + 40);
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 44 : 36}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 44 : 36, 700);
       ctx.fillText(`${String(pday.day).padStart(2, "0")}/${String(report.month_number).padStart(2, "0")} (${pday.weekday_label})`, padX + 24, y + (isStory ? 104 : 88));
       ctx.fillStyle = theme.muted;
       ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
@@ -2295,7 +2892,7 @@
       ctx.font = '600 17px "JetBrains Mono", monospace';
       ctx.fillText("CONSTÂNCIA & REPEAT", rx + 24, y + 40);
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 44 : 36}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 44 : 36, 700);
       ctx.fillText(`${report.summary.longest_streak_days} dias seguidos`, rx + 24, y + (isStory ? 104 : 88));
       ctx.fillStyle = theme.muted;
       ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
@@ -2311,7 +2908,7 @@
       ctx.font = '600 17px "JetBrains Mono", monospace';
       ctx.fillText("TURNO FAVORITO", padX + 24, y + 40);
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 44 : 36}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 44 : 36, 700);
       const dom = report.summary.periods[report.summary.dominant_period];
       ctx.fillText(dom ? dom.label : "Noite", padX + 24, y + (isStory ? 104 : 88));
       ctx.fillStyle = theme.muted;
@@ -2325,7 +2922,7 @@
       ctx.font = '600 17px "JetBrains Mono", monospace';
       ctx.fillText("GÊNEROS DO PERÍODO", rx + 24, y + 40);
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 36 : 30}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 36 : 30, 700);
       drawTruncatedText(ctx, report.summary.top_genre_label || "Mix", rx + 24, y + (isStory ? 104 : 88), cw - 48, "left");
       ctx.fillStyle = theme.muted;
       ctx.font = '500 19px "Plus Jakarta Sans", sans-serif';
@@ -2344,7 +2941,7 @@
     y += 30;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 70 : 54}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 70 : 54, 700);
     ctx.fillText("Álbuns & Descobertas", padX, y + (isStory ? 54 : 44));
     y += isStory ? 86 : 68;
 
@@ -2384,7 +2981,7 @@
       const signMin = delta.minutes_diff >= 0 ? "+" : "";
       const signPl = delta.plays_diff >= 0 ? "+" : "";
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 38 : 30}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 38 : 30, 700);
       ctx.fillText(`${signMin}${formatNumber(delta.minutes_diff)} min (${signMin}${delta.minutes_pct}%)`, padX + 24, y + (isStory ? 96 : 82));
       ctx.fillStyle = theme.muted;
       ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
@@ -2394,7 +2991,7 @@
       ctx.font = '600 17px "JetBrains Mono", monospace';
       ctx.fillText("GÊNEROS PREDOMINANTES", padX + 24, y + 38);
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 36 : 30}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 36 : 30, 700);
       ctx.fillText(report.top_genres.slice(0, 3).map((g) => g.label).join(" · "), padX + 24, y + (isStory ? 96 : 82));
       ctx.fillStyle = theme.muted;
       ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
@@ -2404,7 +3001,7 @@
       ctx.font = '600 17px "JetBrains Mono", monospace';
       ctx.fillText("MARCO INICIAL DO ACERVO", padX + 24, y + 38);
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 36 : 30}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 36 : 30, 700);
       ctx.fillText("Primeiro capítulo da Máquina do Tempo", padX + 24, y + (isStory ? 96 : 82));
       ctx.fillStyle = theme.muted;
       ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
@@ -2443,7 +3040,7 @@
       ctx.font = '600 17px "JetBrains Mono", monospace';
       ctx.fillText("FECHAMENTO DO PERÍODO", padX + 24, y + 38);
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 34 : 28}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 34 : 28, 700);
       const closeHeadline = report.hasExactCounts
         ? `${report.summary.total_hours} horas de música em ${report.summary.active_days} dias`
         : `${report.summary.unique_artists} artistas e ${report.summary.unique_tracks} faixas no radar`;
@@ -2467,7 +3064,7 @@
     y += 28;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 72 : (isSquare ? 48 : 58)}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 72 : (isSquare ? 48 : 58), 700);
     ctx.fillText("Top 5 Álbuns", padX, y + (isStory ? 56 : (isSquare ? 38 : 46)));
     y += isStory ? 86 : (isSquare ? 56 : 68);
 
@@ -2493,7 +3090,7 @@
     ctx.fillText("💿 ÁLBUM Nº 1", htx, y + (isStory ? 62 : 44));
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 46 : (isSquare ? 32 : 38)}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 46 : (isSquare ? 32 : 38), 700);
     drawTruncatedText(ctx, al1.name || "—", htx, y + (isStory ? 122 : (isSquare ? 88 : 96)), htw, "left");
 
     ctx.fillStyle = theme.muted;
@@ -2521,7 +3118,7 @@
       fillRoundRect(ctx, padX, ry, innerW, rowH, 16, theme.surface, theme.border);
 
       ctx.fillStyle = theme.muted;
-      ctx.font = `700 ${isStory ? 38 : (isSquare ? 26 : 32)}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 38 : (isSquare ? 26 : 32), 700);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(`0${idx + 2}`, padX + 48, ry + rowH / 2);
@@ -2564,7 +3161,7 @@
     y += 28;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 66 : (isSquare ? 42 : 52)}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 66 : (isSquare ? 42 : 52), 700);
     drawTruncatedText(ctx, report.label || "Mosaico Musical", padX, y + (isStory ? 50 : (isSquare ? 34 : 42)), innerW, "left");
     y += isStory ? 74 : (isSquare ? 46 : 58);
 
@@ -2628,7 +3225,7 @@
       ctx.font = '700 17px "JetBrains Mono", monospace';
       ctx.fillText("DESTAQUES DA COLAGEM", padX + 24, footY + 38);
       ctx.fillStyle = theme.ink;
-      ctx.font = '700 26px "Fraunces", Georgia, serif';
+      ctx.font = displayFont(26, 700);
       const line1 = `Artista #1: ${a1 ? a1.name : "—"}  ·  Hit #1: ${t1 ? t1.name : "—"}`;
       drawTruncatedText(ctx, line1, padX + 24, footY + 84, innerW - 48, "left");
       ctx.fillStyle = theme.muted;
@@ -2650,7 +3247,7 @@
     y += 28;
 
     ctx.fillStyle = theme.ink;
-    ctx.font = `700 ${isStory ? 66 : (isSquare ? 42 : 52)}px "Fraunces", Georgia, serif`;
+    ctx.font = displayFont(isStory ? 66 : (isSquare ? 42 : 52), 700);
     drawTruncatedText(ctx, report.isAllTime ? "Meu Hall da Fama" : "DNA & Conquistas", padX, y + (isStory ? 50 : (isSquare ? 34 : 42)), innerW, "left");
     y += isStory ? 76 : (isSquare ? 48 : 60);
 
@@ -2697,7 +3294,7 @@
       drawCoverOrMonogram(ctx, imgs.get(card.img), ix, y + 40, triImg, triImg, 14, card.name, theme, card.circle);
 
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 22 : 18}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 22 : 18, 700);
       drawTruncatedText(ctx, card.name, cx + triW / 2, y + 40 + triImg + 30, triW - 20, "center");
 
       ctx.fillStyle = theme.muted;
@@ -2785,7 +3382,7 @@
       drawTruncatedText(ctx, `${b.icon} ${b.title.toUpperCase()}`, bx + 20, by + 34, bW - 40, "left");
 
       ctx.fillStyle = theme.ink;
-      ctx.font = `700 ${isStory ? 30 : 24}px "Fraunces", Georgia, serif`;
+      ctx.font = displayFont(isStory ? 30 : 24, 700);
       drawTruncatedText(ctx, b.value, bx + 20, by + (isStory ? 84 : 68), bW - 40, "left");
 
       if (bH >= 100) {
@@ -2809,6 +3406,201 @@
     }
   }
 
+  function drawAuraSlide(ctx, W, H, report, options, theme, imgs, box) {
+    const { padX, innerW, contentTop, contentBottom, isStory, isSquare } = box;
+    const showMetrics = options.showMetrics !== false;
+    const isAllTime = Boolean(report.isAllTime || report.is_all_time);
+    const s = report.summary || {};
+    const a1 = (report.top_artists || [])[0] || {};
+    const t1 = (report.top_tracks || [])[0] || {};
+    const al1 = (report.top_albums || [])[0] || {};
+    let y = contentTop;
+
+    // Cabeçalho poético centralizado
+    ctx.textAlign = "center";
+    ctx.fillStyle = theme.accent;
+    ctx.font = '600 17px "JetBrains Mono", monospace';
+    ctx.fillText(
+      isAllTime ? "✦ AURA SONORA · TODOS OS TEMPOS ✦" : `✦ AURA SONORA · ${report.short_label} ✦`,
+      W / 2,
+      y + 14
+    );
+    y += 30;
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = displayFont(isStory ? 62 : (isSquare ? 40 : 48), 700);
+    drawTruncatedText(
+      ctx,
+      s.personality_tag || "Sua Aura Musical",
+      W / 2,
+      y + (isStory ? 46 : (isSquare ? 32 : 38)),
+      innerW,
+      "center"
+    );
+    y += isStory ? 68 : (isSquare ? 46 : 54);
+
+    // Grande Orbe de Aura Orgânica concêntrica no centro
+    const auraPalette = theme.auraColors || [theme.accent, theme.accent2, theme.accent];
+    const orbR = isStory ? 265 : (isSquare ? 156 : 196);
+    const orbCx = W / 2;
+    const orbCy = y + orbR + (isStory ? 24 : 10);
+
+    // Camadas suaves difusas de aura
+    drawSoftAuraOrb(ctx, orbCx - orbR * 0.28, orbCy - orbR * 0.14, orbR * 1.18, auraPalette[0], 0.52);
+    drawSoftAuraOrb(ctx, orbCx + orbR * 0.28, orbCy + orbR * 0.10, orbR * 1.08, auraPalette[1], 0.46);
+    drawSoftAuraOrb(ctx, orbCx, orbCy + orbR * 0.22, orbR * 0.95, auraPalette[2] || auraPalette[0], 0.40);
+
+    // Anel orgânico fino orbitando o orbe
+    drawOrganicBlob(ctx, orbCx, orbCy, orbR * 0.88, orbR * 0.84, 1.8, null, theme.border);
+    drawSparkleStar(ctx, orbCx - orbR * 0.82, orbCy - orbR * 0.52, 16, theme.accent);
+    drawSparkleStar(ctx, orbCx + orbR * 0.84, orbCy + orbR * 0.46, 13, theme.accent2);
+
+    // Capa principal em arco/pebble no centro do orbe
+    const coverSize = isStory ? 270 : (isSquare ? 174 : 210);
+    const coverX = orbCx - coverSize / 2;
+    const coverY = orbCy - coverSize / 2;
+    ctx.save();
+    drawArchPath(ctx, coverX, coverY, coverSize, coverSize, 26);
+    ctx.clip();
+    const heroImg = imgs.get(a1.image) || imgs.get(al1.image) || imgs.get(t1.album && t1.album.image);
+    if (heroImg && heroImg.width > 0) {
+      const sc = Math.max(coverSize / heroImg.width, coverSize / heroImg.height);
+      const dw = heroImg.width * sc;
+      const dh = heroImg.height * sc;
+      ctx.drawImage(heroImg, coverX + (coverSize - dw) / 2, coverY + (coverSize - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = theme.surface2;
+      ctx.fillRect(coverX, coverY, coverSize, coverSize);
+    }
+    ctx.restore();
+    ctx.save();
+    drawArchPath(ctx, coverX, coverY, coverSize, coverSize, 26);
+    ctx.strokeStyle = theme.isLight ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.38)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+
+    // Pílulas de energia / turno logo abaixo do orbe
+    let curY = orbCy + orbR + (isStory ? 24 : 10);
+    const domPeriod = (s.periods && s.periods[s.dominant_period]) || { label: "Noite", pct: 0 };
+    const topGenre = ((report.top_genres || [])[0] && report.top_genres[0].label) || "Som Autoral";
+    const pills = [
+      `✦ ${domPeriod.label} (${domPeriod.pct}%)`,
+      `✦ ${topGenre}`,
+      showMetrics ? `✦ ${s.total_hours || 0}h ouvidas` : `✦ ${formatNumber(s.unique_artists || 0)} artistas`
+    ];
+    const pGap = 12;
+    const pW = (innerW - pGap * 2) / 3;
+    const pH = isSquare ? 40 : 46;
+    pills.forEach((txt, idx) => {
+      const px = padX + idx * (pW + pGap);
+      fillRoundRect(ctx, px, curY, pW, pH, 999, theme.surface, theme.border);
+      ctx.fillStyle = theme.ink;
+      ctx.font = '600 15px "JetBrains Mono", monospace';
+      drawTruncatedText(ctx, txt, px + pW / 2, curY + pH / 2 + 1, pW - 22, "center");
+    });
+
+    curY += pH + (isStory ? 24 : 14);
+
+    // Trindade Orgânica (Artista #1, Música #1, Álbum #1) em 3 cards fluidos
+    const triGap = 14;
+    const triW = (innerW - triGap * 2) / 3;
+    const triH = isStory ? 210 : (isSquare ? 128 : 158);
+    const cards = [
+      { k: "ARTISTA #1", v: a1.name || "—", sub: a1.plays && showMetrics ? `${formatNumber(a1.plays)} plays` : "Energia líder", img: a1.image },
+      { k: "HINO #1", v: t1.name || "—", sub: t1.artist_names || "No repeat", img: t1.album && t1.album.image },
+      { k: "ÁLBUM #1", v: al1.name || "—", sub: al1.artist_name || "Disco guia", img: al1.image }
+    ];
+    cards.forEach((c, idx) => {
+      const cx = padX + idx * (triW + triGap);
+      fillRoundRect(ctx, cx, curY, triW, triH, 28, theme.surface, theme.border);
+      const miniSz = isStory ? 66 : (isSquare ? 44 : 52);
+      drawCoverOrMonogram(ctx, imgs.get(c.img), cx + (triW - miniSz) / 2, curY + 14, miniSz, miniSz, miniSz / 2, c.v, theme, true);
+      ctx.fillStyle = theme.accent;
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      drawTruncatedText(ctx, c.k, cx + triW / 2, curY + 14 + miniSz + 22, triW - 20, "center");
+      ctx.fillStyle = theme.ink;
+      ctx.font = displayFont(isStory ? 22 : (isSquare ? 16 : 18), 700);
+      drawTruncatedText(ctx, c.v, cx + triW / 2, curY + 14 + miniSz + (isStory ? 54 : 44), triW - 22, "center");
+      if (!isSquare) {
+        ctx.fillStyle = theme.muted;
+        ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
+        drawTruncatedText(ctx, c.sub, cx + triW / 2, curY + 14 + miniSz + (isStory ? 82 : 68), triW - 22, "center");
+      }
+    });
+
+    // Cartão poético + mini KPIs no rodapé (Story)
+    if (isStory) {
+      curY += triH + 22;
+      const boxH = Math.max(180, contentBottom - curY - 12);
+      fillRoundRect(ctx, padX, curY, innerW, boxH, 34, theme.surface2, theme.border);
+      ctx.textAlign = "center";
+      ctx.fillStyle = theme.accent;
+      ctx.font = '700 15px "JetBrains Mono", monospace';
+      ctx.fillText("✦ ESSÊNCIA SONORA ✦", W / 2, curY + 38);
+
+      const quote = (options.customQuote || "").trim() || `“${s.personality_subtitle || "Música que acompanha cada fase."}”`;
+      ctx.fillStyle = theme.ink;
+      ctx.font = displayFont(25, 600);
+      const words = quote.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > innerW - 92 && line) {
+          lines.push(line);
+          line = w;
+          if (lines.length === 2) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < 3) lines.push(line);
+      const lineStartY = curY + 84;
+      lines.forEach((ln, idx) => {
+        drawTruncatedText(ctx, ln, W / 2, lineStartY + idx * 36, innerW - 84, "center");
+      });
+
+      // Linha divisória suave + 3 mini métricas equilibradas
+      const statY = curY + boxH - 64;
+      ctx.strokeStyle = theme.border;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padX + 44, statY - 26);
+      ctx.lineTo(padX + innerW - 44, statY - 26);
+      ctx.stroke();
+
+      const miniStats = [
+        { k: "MINUTOS", v: formatNumber(s.total_minutes || 0) },
+        { k: "PLAYS REAIS", v: formatNumber(s.total_plays || 0) },
+        { k: "ARTISTAS", v: formatNumber(s.unique_artists || 0) }
+      ];
+      const segW = innerW / 3;
+      miniStats.forEach((st, idx) => {
+        const sx = padX + segW * idx + segW / 2;
+        ctx.fillStyle = theme.ink;
+        ctx.font = displayFont(28, 700);
+        ctx.fillText(st.v, sx, statY + 2);
+        ctx.fillStyle = theme.muted;
+        ctx.font = '600 12px "JetBrains Mono", monospace';
+        ctx.fillText(st.k, sx, statY + 26);
+      });
+    }
+  }
+
+  function drawPostFinishOverlay(ctx, W, H, theme, finish) {
+    if (finish === "sparkle") {
+      drawSoftAuraOrb(ctx, W * 0.14, H * 0.18, W * 0.34, theme.accent, 0.16);
+      drawSoftAuraOrb(ctx, W * 0.88, H * 0.78, W * 0.36, theme.accent2, 0.16);
+      drawSparkleStar(ctx, 84, 150, 16, theme.accent);
+      drawSparkleStar(ctx, W - 86, 200, 12, theme.accent2);
+      drawSparkleStar(ctx, W - 92, H - 210, 18, theme.accent);
+      drawSparkleStar(ctx, 98, H - 245, 11, theme.accent2);
+    } else if (finish === "grain") {
+      drawFilmGrainOverlay(ctx, W, H, Boolean(theme.isLight));
+    }
+  }
+
   async function renderInstagramCanvas(canvas, report, options) {
     await ensureFontsReady();
 
@@ -2817,6 +3609,14 @@
     const theme = THEMES[options.theme] || THEMES.prensa;
     const W = 1080;
     const H = format === "feed" ? 1350 : (format === "playlist" ? 1080 : 1920);
+
+    activeRenderStyle = {
+      cardShape: options.cardShape || "default",
+      fontStyle: options.fontStyle || "editorial",
+      finish: options.finish || "clean",
+      isLight: Boolean(theme.isLight),
+      theme
+    };
 
     if (canvas.width !== W) canvas.width = W;
     if (canvas.height !== H) canvas.height = H;
@@ -2830,6 +3630,8 @@
 
     if (mode === "capa") {
       drawCapaSlide(ctx, W, H, report, options, theme, imgs, box);
+    } else if (mode === "aura") {
+      drawAuraSlide(ctx, W, H, report, options, theme, imgs, box);
     } else if (mode === "artistas") {
       drawArtistasSlide(ctx, W, H, report, options, theme, imgs, box);
     } else if (mode === "musicas") {
@@ -2848,6 +3650,7 @@
       drawPosterSlide(ctx, W, H, report, options, theme, imgs, box);
     }
 
+    drawPostFinishOverlay(ctx, W, H, theme, activeRenderStyle.finish);
     return canvas;
   }
 

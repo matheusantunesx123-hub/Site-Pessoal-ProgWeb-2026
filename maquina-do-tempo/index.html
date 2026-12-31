@@ -11,14 +11,19 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F0E'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%231ED760' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23E89B3C' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23F4F1EA'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <!-- SNAKE_GLOBAL_THEME_V2 -->
 <meta name="theme-color" content="#0A0C0B" />
 <link rel="stylesheet" href="https://matheusantunesx123-hub.github.io/painel/design-system/light-organic.css?v=2" />
 <link rel="stylesheet" href="https://matheusantunesx123-hub.github.io/painel/design-system/light-organic-compat.css?v=2" />
-  <link rel="stylesheet" href="./styles.css?v=20261231b" />
+  <link rel="stylesheet" href="./styles.css?v=20261231c" />
 </head>
 <body>
+  <div class="organic-ambient-blobs" aria-hidden="true">
+    <span class="ambient-blob blob-1"></span>
+    <span class="ambient-blob blob-2"></span>
+    <span class="ambient-blob blob-3"></span>
+  </div>
   <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
 
   <header class="site-header">
@@ -45,6 +50,21 @@
           <button type="button" class="ui-theme-dot" data-ui-theme="editorial" title="Papel Editorial (Claro)" aria-label="Tema Papel Editorial Claro">
             <i style="background:linear-gradient(135deg,#F6F2E8 50%,#15803D 50%)"></i>
           </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="aurarose" title="🌸 Aura Rose (Aesthetic Claro)" aria-label="Tema Aura Rose">
+            <i style="background:linear-gradient(135deg,#FFF1F5 45%,#F472B6 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="matcha" title="🍵 Matcha Zen (Orgânico Botânico)" aria-label="Tema Matcha Zen">
+            <i style="background:linear-gradient(135deg,#F4F6EE 45%,#65A30D 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="lilac" title="🫧 Lavanda Glass (Sonhador)" aria-label="Tema Lavanda Glass">
+            <i style="background:linear-gradient(135deg,#F5F2FF 45%,#8B5CF6 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="peach" title="🌅 Sunset Peach (Golden Hour)" aria-label="Tema Sunset Peach">
+            <i style="background:linear-gradient(135deg,#FFF4EC 45%,#F97316 100%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="prism" title="🔮 Glass Aura (Dark Prismático)" aria-label="Tema Glass Aura">
+            <i style="background:linear-gradient(135deg,#0B081A 40%,#22D3EE 75%,#E879F9 100%)"></i>
+          </button>
           <button type="button" class="ui-theme-dot" data-ui-theme="ocean" title="Midnight Ocean (Azul)" aria-label="Tema Midnight Ocean">
             <i style="background:linear-gradient(135deg,#070C18 50%,#38BDF8 50%)"></i>
           </button>
@@ -53,6 +73,10 @@
           </button>
           <button type="button" class="ui-theme-dot" data-ui-theme="gold" title="Ouro &amp; Ébano (Luxo)" aria-label="Tema Ouro e Ébano">
             <i style="background:linear-gradient(135deg,#0B0905 50%,#FACC15 50%)"></i>
+          </button>
+          <span class="ui-theme-sep" aria-hidden="true"></span>
+          <button type="button" class="ui-shape-toggle is-active" id="btn-ui-shape" title="Alternar formas orgânicas e fluidas no site" aria-pressed="true">
+            🫧 Orgânico
           </button>
         </div>
         <a class="btn btn-ghost" href="../index.html">Voltar ao site</a>
@@ -541,16 +565,16 @@
       </div>
     </section>
 
-    <!-- Estúdio de Exportação para Instagram (25 temas, 8 modos, 6 slides) -->
+    <!-- Estúdio de Exportação para Instagram (35 temas, 9 modos, formas orgânicas, 6 slides) -->
     <section class="section-block studio-section" id="estudio-instagram" aria-labelledby="titulo-estudio">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="section-kicker">ESTÚDIO INSTAGRAM · 25 TEMAS</span>
+            <span class="section-kicker">ESTÚDIO INSTAGRAM · 35 TEMAS &amp; FORMAS ORGÂNICAS</span>
             <h2 id="titulo-estudio">Exportar arte em alta resolução</h2>
           </div>
           <p class="section-note">
-            Renderização local em 1080px (Story 9:16, Feed 4:5, Capa Playlist 1:1 ou Carrossel completo com 6 slides em .zip).
+            Renderização local em 1080px com estilos aesthetic, formas orgânicas, vidro translúcido, arcos editoriais, tipografias e acabamentos exclusivos.
           </p>
         </div>
 
@@ -579,6 +603,7 @@
               <span class="control-label">2. Tipo de arte</span>
               <div class="pill-group wrap-pills" id="ctrl-mode" role="group" aria-label="Tipo de card">
                 <button type="button" class="ctrl-btn is-active" data-mode="poster">Poster Completo</button>
+                <button type="button" class="ctrl-btn" data-mode="aura">✨ Aura Musical</button>
                 <button type="button" class="ctrl-btn" data-mode="dna">🏆 DNA &amp; Hall da Fama</button>
                 <button type="button" class="ctrl-btn" data-mode="artistas">Top 5 Artistas</button>
                 <button type="button" class="ctrl-btn" data-mode="musicas">Top 5 Músicas</button>
@@ -591,21 +616,64 @@
 
             <div class="control-group">
               <div class="control-label-row">
-                <span class="control-label">3. Estética &amp; Tema visual (25 estilos)</span>
+                <span class="control-label">3. Estética &amp; Tema visual (35 estilos)</span>
                 <button type="button" class="btn btn-small btn-ghost" id="btn-random-theme" title="Sortear um tema visual aleatório">
                   🎲 Sortear
                 </button>
               </div>
 
               <div class="theme-filter-tabs" id="ctrl-theme-cat" role="tablist" aria-label="Filtrar temas visuais">
-                <button type="button" class="theme-cat-btn is-active" data-cat="all">Todos (25)</button>
-                <button type="button" class="theme-cat-btn" data-cat="novo">✨ Novos (10)</button>
+                <button type="button" class="theme-cat-btn is-active" data-cat="all">Todos (35)</button>
+                <button type="button" class="theme-cat-btn" data-cat="aesthetic">🌸 Aesthetic (10)</button>
+                <button type="button" class="theme-cat-btn" data-cat="novo">✨ Novos (20)</button>
                 <button type="button" class="theme-cat-btn" data-cat="retro">📼 Retrô</button>
                 <button type="button" class="theme-cat-btn" data-cat="pop">⚡ Pop &amp; Neon</button>
                 <button type="button" class="theme-cat-btn" data-cat="editorial">📰 Editorial</button>
               </div>
 
               <div class="theme-group" id="ctrl-theme" role="group" aria-label="Tema visual">
+                <!-- 10 Novos Temas Aesthetic & Orgânicos -->
+                <button type="button" class="theme-btn is-new-theme" data-theme="aurarose" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#FFF5F7"></i><i style="background:#F472B6"></i></span>
+                  <span>🌸 Aura Rose</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="matcha" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#F4F6EE"></i><i style="background:#65A30D"></i></span>
+                  <span>🍵 Matcha Botânico</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="sunsetglow" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#FFF4EC"></i><i style="background:#F97316"></i></span>
+                  <span>🌅 Golden Hour</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="dreamylilac" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#F5F2FF"></i><i style="background:#8B5CF6"></i></span>
+                  <span>🫧 Lavanda Glass</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="terracotta" data-cat="aesthetic novo editorial">
+                  <span class="swatch-pair"><i style="background:#F7EFE6"></i><i style="background:#C2410C"></i></span>
+                  <span>🏺 Cerâmica Orgânica</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="coastal" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#F3F8FD"></i><i style="background:#1D4ED8"></i></span>
+                  <span>🌊 Maré Azul</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="velvet" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#190B14"></i><i style="background:#FB7185"></i></span>
+                  <span>🍷 Veludo Noturno</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="cloudcore" data-cat="aesthetic novo">
+                  <span class="swatch-pair"><i style="background:#DBEAFE"></i><i style="background:#F472B6"></i></span>
+                  <span>☁️ Céu Algodão</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="cyberglass" data-cat="aesthetic novo pop">
+                  <span class="swatch-pair"><i style="background:#090717"></i><i style="background:#22D3EE"></i></span>
+                  <span>🔮 Prisma Líquido</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="sagepaper" data-cat="aesthetic novo editorial">
+                  <span class="swatch-pair"><i style="background:#F2F4EE"></i><i style="background:#15803D"></i></span>
+                  <span>🌿 Jardim Editorial</span>
+                </button>
+
                 <!-- 15 Clássicos -->
                 <button type="button" class="theme-btn is-active" data-theme="prensa" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#0D0F0E"></i><i style="background:#1ED760"></i></span>
@@ -668,7 +736,7 @@
                   <span>🎬 Ingresso Cinema</span>
                 </button>
 
-                <!-- 10 Novos Temas Instagram -->
+                <!-- 10 Temas Pop/Editorial/Retrô -->
                 <button type="button" class="theme-btn is-new-theme" data-theme="acidpop" data-cat="novo pop">
                   <span class="swatch-pair"><i style="background:#0B0814"></i><i style="background:#C6FF00"></i></span>
                   <span>⚡ Acid Pop</span>
@@ -712,8 +780,42 @@
               </div>
             </div>
 
+            <!-- 4. Opções Aesthetic & Formas Orgânicas -->
+            <div class="aesthetic-options-box">
+              <div class="control-group">
+                <span class="control-label">4. Forma dos cards &amp; molduras</span>
+                <div class="pill-group wrap-pills" id="ctrl-card-shape" role="group" aria-label="Forma dos cards">
+                  <button type="button" class="ctrl-btn is-active" data-card-shape="default">Editorial</button>
+                  <button type="button" class="ctrl-btn" data-card-shape="organic">🫧 Orgânico</button>
+                  <button type="button" class="ctrl-btn" data-card-shape="glass">🪟 Vidro Glass</button>
+                  <button type="button" class="ctrl-btn" data-card-shape="arch">🏛️ Arco Galeria</button>
+                </div>
+              </div>
+
+              <div class="control-row-split">
+                <div class="control-group">
+                  <span class="control-label">5. Tipografia</span>
+                  <div class="pill-group wrap-pills" id="ctrl-font-style" role="group" aria-label="Tipografia do card">
+                    <button type="button" class="ctrl-btn is-active" data-font-style="editorial">Serif</button>
+                    <button type="button" class="ctrl-btn" data-font-style="italic">✨ Itálico</button>
+                    <button type="button" class="ctrl-btn" data-font-style="clean">Clean</button>
+                    <button type="button" class="ctrl-btn" data-font-style="mono">Mono</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">6. Acabamento</span>
+                  <div class="pill-group wrap-pills" id="ctrl-finish" role="group" aria-label="Acabamento visual">
+                    <button type="button" class="ctrl-btn is-active" data-finish="clean">Limpo</button>
+                    <button type="button" class="ctrl-btn" data-finish="sparkle">✨ Aura &amp; Brilhos</button>
+                    <button type="button" class="ctrl-btn" data-finish="grain">🎞️ Grão Filme</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="control-group" id="group-export-source">
-              <span class="control-label">4. Dados na arte</span>
+              <span class="control-label">7. Dados na arte</span>
               <div class="pill-group" id="ctrl-export-source" role="group" aria-label="Fonte dos dados na imagem">
                 <button type="button" class="ctrl-btn is-active" data-export-source="real">Histórico Real</button>
                 <button type="button" class="ctrl-btn" data-export-source="spotify_api" id="btn-export-short">
@@ -826,7 +928,7 @@
     </div>
   </footer>
 
-  <script src="./exporter.js?v=20261231b"></script>
-  <script src="./app.js?v=20261231b"></script>
+  <script src="./exporter.js?v=20261231c"></script>
+  <script src="./app.js?v=20261231c"></script>
 </body>
 </html>

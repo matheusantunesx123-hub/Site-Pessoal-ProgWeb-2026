@@ -4,10 +4,16 @@
   const DATA_BASE = "../spotify/monthly";
   const HANDLE_STORAGE_KEY = "spotify_time_machine_handle_v1";
   const UI_THEME_STORAGE_KEY = "spotify_time_machine_ui_theme_v1";
+  const UI_SHAPE_STORAGE_KEY = "spotify_time_machine_ui_shape_v1";
 
   const UI_THEME_META = {
     obsidian: { color: "#0D0F0E", barAccent: "#1ED760", barAmber: "#E89B3C", muted: "#A6ADA8", ink: "#F4F1EA", barIdle: "#2D4235" },
     editorial: { color: "#F6F2E8", barAccent: "#15803D", barAmber: "#B45309", muted: "#5C5852", ink: "#181715", barIdle: "#C9C0B0" },
+    aurarose: { color: "#FFF5F8", barAccent: "#DB2777", barAmber: "#EA580C", muted: "#844C66", ink: "#3B1528", barIdle: "#F5C6D8" },
+    matcha: { color: "#F3F6ED", barAccent: "#4D7C0F", barAmber: "#B45309", muted: "#566B4F", ink: "#1D2C19", barIdle: "#CAD9B8" },
+    lilac: { color: "#F4F1FF", barAccent: "#7C3AED", barAmber: "#0284C7", muted: "#61528C", ink: "#221840", barIdle: "#D2C6FA" },
+    peach: { color: "#FFF4EC", barAccent: "#EA580C", barAmber: "#E11D48", muted: "#8A5643", ink: "#381A10", barIdle: "#F7D0B5" },
+    prism: { color: "#080614", barAccent: "#22D3EE", barAmber: "#E879F9", muted: "#C4CEDF", ink: "#F8FAFC", barIdle: "#28224A" },
     ocean: { color: "#070C18", barAccent: "#38BDF8", barAmber: "#F59E0B", muted: "#94A3B8", ink: "#F1F5F9", barIdle: "#1E314F" },
     vinil: { color: "#18100C", barAccent: "#E76F51", barAmber: "#F4A261", muted: "#C4A999", ink: "#FDF6EE", barIdle: "#473026" },
     gold: { color: "#0B0905", barAccent: "#FACC15", barAmber: "#F59E0B", muted: "#B8AE94", ink: "#FAF5E8", barIdle: "#3A311B" }
@@ -19,6 +25,7 @@
     currentMonthKey: null,
     currentReport: null,
     uiTheme: "obsidian",
+    uiShape: "organic",
     dataSource: "real", // "real" | "spotify_api"
     rankSearch: "",
     rankSort: "plays", // "plays" | "minutes"
@@ -31,6 +38,9 @@
     exportMode: "poster",
     exportTheme: "prensa",
     exportThemeCat: "all",
+    exportCardShape: "default",
+    exportFontStyle: "editorial",
+    exportFinish: "clean",
     exportSource: "real", // "real" | "spotify_api"
     carouselSlideIdx: 0,
     handle: "@Antuness.matheus",
@@ -85,6 +95,22 @@
 
   function getUiPalette() {
     return UI_THEME_META[state.uiTheme] || UI_THEME_META.obsidian;
+  }
+
+  function applyUiShape(shapeName, persist = true) {
+    const key = shapeName === "default" ? "default" : "organic";
+    state.uiShape = key;
+    document.documentElement.setAttribute("data-ui-shape", key);
+    if (els.btnUiShape) {
+      const isOrg = key === "organic";
+      els.btnUiShape.classList.toggle("is-active", isOrg);
+      els.btnUiShape.setAttribute("aria-pressed", String(isOrg));
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(UI_SHAPE_STORAGE_KEY, key);
+      } catch (_) {}
+    }
   }
 
   function applyUiTheme(themeName, persist = true) {
@@ -1053,6 +1079,9 @@
       format: isCarousel ? state.carouselRatio : state.exportFormat,
       mode: isCarousel ? slide.key : state.exportMode,
       theme: state.exportTheme,
+      cardShape: state.exportCardShape,
+      fontStyle: state.exportFontStyle,
+      finish: state.exportFinish,
       dataSource: state.exportSource,
       handle: state.handle,
       customQuote: state.customQuote,
@@ -1135,6 +1164,9 @@
             format: state.carouselRatio,
             mode: slide.key,
             theme: state.exportTheme,
+            cardShape: state.exportCardShape,
+            fontStyle: state.exportFontStyle,
+            finish: state.exportFinish,
             dataSource: state.exportSource,
             handle: state.handle,
             customQuote: state.customQuote,
@@ -1594,6 +1626,9 @@
     try {
       await window.SpotifyExporter.renderMosaicCanvas(els.matheusMosaicCanvas, buildExportReport(state.currentReport), {
         theme: state.exportTheme,
+        cardShape: state.exportCardShape,
+        fontStyle: state.exportFontStyle,
+        finish: state.exportFinish,
         handle: state.handle,
         customQuote: state.customQuote
       });
@@ -1667,10 +1702,16 @@
   }
 
   function bindEvents() {
-    // 5 estilos visuais da UI
+    // 10 estilos visuais da UI + toggle orgânico
     if (els.uiThemeSwitcher) {
       els.uiThemeSwitcher.querySelectorAll("[data-ui-theme]").forEach((btn) => {
         btn.addEventListener("click", () => applyUiTheme(btn.dataset.uiTheme, true));
+      });
+    }
+
+    if (els.btnUiShape) {
+      els.btnUiShape.addEventListener("click", () => {
+        applyUiShape(state.uiShape === "organic" ? "default" : "organic", true);
       });
     }
 
@@ -1801,6 +1842,39 @@
       });
     }
 
+    if (els.ctrlCardShape) {
+      els.ctrlCardShape.querySelectorAll("[data-card-shape]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.exportCardShape = btn.dataset.cardShape;
+          els.ctrlCardShape.querySelectorAll("[data-card-shape]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          refreshPreview();
+          refreshMatheusMosaic();
+        });
+      });
+    }
+
+    if (els.ctrlFontStyle) {
+      els.ctrlFontStyle.querySelectorAll("[data-font-style]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.exportFontStyle = btn.dataset.fontStyle;
+          els.ctrlFontStyle.querySelectorAll("[data-font-style]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          refreshPreview();
+          refreshMatheusMosaic();
+        });
+      });
+    }
+
+    if (els.ctrlFinish) {
+      els.ctrlFinish.querySelectorAll("[data-finish]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.exportFinish = btn.dataset.finish;
+          els.ctrlFinish.querySelectorAll("[data-finish]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          refreshPreview();
+          refreshMatheusMosaic();
+        });
+      });
+    }
+
     els.ctrlExportSource.querySelectorAll("[data-export-source]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
@@ -1912,6 +1986,7 @@
 
   function cacheElements() {
     els.uiThemeSwitcher = qs("ui-theme-switcher");
+    els.btnUiShape = qs("btn-ui-shape");
     els.archiveStats = qs("archive-stats");
     els.monthPills = qs("month-pills");
     els.btnPrevMonth = qs("btn-prev-month");
@@ -1976,6 +2051,9 @@
     els.ctrlThemeCat = qs("ctrl-theme-cat");
     els.ctrlTheme = qs("ctrl-theme");
     els.btnRandomTheme = qs("btn-random-theme");
+    els.ctrlCardShape = qs("ctrl-card-shape");
+    els.ctrlFontStyle = qs("ctrl-font-style");
+    els.ctrlFinish = qs("ctrl-finish");
     els.ctrlExportSource = qs("ctrl-export-source");
     els.btnExportShort = qs("btn-export-short");
     els.inputHandle = qs("input-handle");
@@ -2044,6 +2122,8 @@
       } else {
         applyUiTheme("obsidian", false);
       }
+      const savedShape = localStorage.getItem(UI_SHAPE_STORAGE_KEY);
+      applyUiShape(savedShape || "organic", false);
       const savedHandle = localStorage.getItem(HANDLE_STORAGE_KEY);
       if (savedHandle) {
         state.handle = savedHandle;
@@ -2051,6 +2131,7 @@
       }
     } catch (_) {
       applyUiTheme("obsidian", false);
+      applyUiShape("organic", false);
     }
 
     bindEvents();

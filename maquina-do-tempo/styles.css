@@ -2817,3 +2817,390 @@ html[data-ui-theme="editorial"] .cal-day.lvl-4 {
     order: -1;
   }
 }
+
+/* ============================================================
+   ESTILOS AESTHETIC & FORMAS ORGÂNICAS (5 NOVOS TEMAS DE UI
+   + BLOBS AMBIENTES FLUIDOS + MODO ORGÂNICO GLOBAL)
+   ============================================================ */
+
+/* 1. 5 Novos Temas Aesthetic da Interface */
+html[data-ui-theme="aurarose"] {
+  --ui-bg: #FFF5F8;
+  --ui-bg-grad-a: rgba(244, 114, 182, 0.24);
+  --ui-bg-grad-b: rgba(251, 146, 60, 0.18);
+  --ui-blob-a: rgba(244, 114, 182, 0.28);
+  --ui-blob-b: rgba(251, 146, 60, 0.22);
+  --ui-blob-c: rgba(192, 132, 252, 0.24);
+  --ui-header: rgba(255, 245, 248, 0.86);
+  --ui-band: rgba(255, 232, 240, 0.72);
+  --ui-surface: rgba(255, 255, 255, 0.82);
+  --ui-surface-2: rgba(255, 240, 246, 0.88);
+  --ui-ink: #3B1528;
+  --ui-muted: #844C66;
+  --ui-accent: #DB2777;
+  --ui-accent-ink: #FFFFFF;
+  --ui-amber: #EA580C;
+  --ui-border: rgba(219, 39, 119, 0.16);
+  --ui-border-strong: rgba(219, 39, 119, 0.30);
+  --ui-lab-bg: linear-gradient(180deg, rgba(255, 236, 244, 0.55) 0%, rgba(255, 245, 248, 0.78) 100%);
+}
+
+html[data-ui-theme="matcha"] {
+  --ui-bg: #F3F6ED;
+  --ui-bg-grad-a: rgba(101, 163, 13, 0.18);
+  --ui-bg-grad-b: rgba(217, 119, 6, 0.12);
+  --ui-blob-a: rgba(132, 204, 22, 0.22);
+  --ui-blob-b: rgba(77, 124, 15, 0.16);
+  --ui-blob-c: rgba(217, 119, 6, 0.16);
+  --ui-header: rgba(243, 246, 237, 0.88);
+  --ui-band: rgba(232, 239, 221, 0.76);
+  --ui-surface: rgba(255, 255, 250, 0.86);
+  --ui-surface-2: rgba(234, 241, 223, 0.90);
+  --ui-ink: #1D2C19;
+  --ui-muted: #566B4F;
+  --ui-accent: #4D7C0F;
+  --ui-accent-ink: #FFFFFF;
+  --ui-amber: #B45309;
+  --ui-border: rgba(77, 124, 15, 0.18);
+  --ui-border-strong: rgba(77, 124, 15, 0.32);
+  --ui-lab-bg: linear-gradient(180deg, rgba(231, 238, 220, 0.55) 0%, rgba(243, 246, 237, 0.80) 100%);
+}
+
+html[data-ui-theme="lilac"] {
+  --ui-bg: #F4F1FF;
+  --ui-bg-grad-a: rgba(167, 139, 250, 0.26);
+  --ui-bg-grad-b: rgba(56, 189, 248, 0.20);
+  --ui-blob-a: rgba(167, 139, 250, 0.30);
+  --ui-blob-b: rgba(56, 189, 248, 0.24);
+  --ui-blob-c: rgba(244, 114, 182, 0.22);
+  --ui-header: rgba(244, 241, 255, 0.86);
+  --ui-band: rgba(234, 228, 255, 0.74);
+  --ui-surface: rgba(255, 255, 255, 0.78);
+  --ui-surface-2: rgba(240, 234, 255, 0.88);
+  --ui-ink: #221840;
+  --ui-muted: #61528C;
+  --ui-accent: #7C3AED;
+  --ui-accent-ink: #FFFFFF;
+  --ui-amber: #0284C7;
+  --ui-border: rgba(124, 58, 237, 0.18);
+  --ui-border-strong: rgba(124, 58, 237, 0.32);
+  --ui-lab-bg: linear-gradient(180deg, rgba(235, 229, 255, 0.55) 0%, rgba(244, 241, 255, 0.80) 100%);
+}
+
+html[data-ui-theme="peach"] {
+  --ui-bg: #FFF4EC;
+  --ui-bg-grad-a: rgba(251, 146, 60, 0.24);
+  --ui-bg-grad-b: rgba(244, 63, 94, 0.16);
+  --ui-blob-a: rgba(251, 146, 60, 0.28);
+  --ui-blob-b: rgba(244, 63, 94, 0.20);
+  --ui-blob-c: rgba(250, 204, 21, 0.22);
+  --ui-header: rgba(255, 244, 236, 0.88);
+  --ui-band: rgba(255, 232, 215, 0.76);
+  --ui-surface: rgba(255, 252, 248, 0.84);
+  --ui-surface-2: rgba(255, 237, 223, 0.90);
+  --ui-ink: #381A10;
+  --ui-muted: #8A5643;
+  --ui-accent: #EA580C;
+  --ui-accent-ink: #FFFFFF;
+  --ui-amber: #E11D48;
+  --ui-border: rgba(234, 88, 12, 0.18);
+  --ui-border-strong: rgba(234, 88, 12, 0.32);
+  --ui-lab-bg: linear-gradient(180deg, rgba(255, 234, 218, 0.55) 0%, rgba(255, 244, 236, 0.82) 100%);
+}
+
+html[data-ui-theme="prism"] {
+  --ui-bg: #080614;
+  --ui-bg-grad-a: rgba(34, 211, 238, 0.18);
+  --ui-bg-grad-b: rgba(232, 121, 249, 0.18);
+  --ui-blob-a: rgba(34, 211, 238, 0.24);
+  --ui-blob-b: rgba(168, 85, 247, 0.26);
+  --ui-blob-c: rgba(244, 114, 182, 0.22);
+  --ui-header: rgba(8, 6, 20, 0.82);
+  --ui-band: rgba(18, 14, 38, 0.66);
+  --ui-surface: rgba(255, 255, 255, 0.065);
+  --ui-surface-2: rgba(255, 255, 255, 0.105);
+  --ui-ink: #F8FAFC;
+  --ui-muted: #C4CEDF;
+  --ui-accent: #22D3EE;
+  --ui-accent-ink: #041521;
+  --ui-amber: #E879F9;
+  --ui-border: rgba(255, 255, 255, 0.15);
+  --ui-border-strong: rgba(255, 255, 255, 0.28);
+  --ui-lab-bg: linear-gradient(180deg, rgba(16, 12, 36, 0.55) 0%, rgba(26, 16, 48, 0.55) 100%);
+}
+
+/* Contraste limpo nos temas aesthetic claros */
+html[data-ui-theme="aurarose"] .rank-row,
+html[data-ui-theme="matcha"] .rank-row,
+html[data-ui-theme="lilac"] .rank-row,
+html[data-ui-theme="peach"] .rank-row,
+html[data-ui-theme="aurarose"] .lab-insight-item,
+html[data-ui-theme="matcha"] .lab-insight-item,
+html[data-ui-theme="lilac"] .lab-insight-item,
+html[data-ui-theme="peach"] .lab-insight-item,
+html[data-ui-theme="aurarose"] .compare-metric-row,
+html[data-ui-theme="matcha"] .compare-metric-row,
+html[data-ui-theme="lilac"] .compare-metric-row,
+html[data-ui-theme="peach"] .compare-metric-row {
+  background: rgba(24, 18, 22, 0.032) !important;
+}
+
+html[data-ui-theme="aurarose"] .vibe-bar-track,
+html[data-ui-theme="matcha"] .vibe-bar-track,
+html[data-ui-theme="lilac"] .vibe-bar-track,
+html[data-ui-theme="peach"] .vibe-bar-track,
+html[data-ui-theme="aurarose"] .rank-bar-track,
+html[data-ui-theme="matcha"] .rank-bar-track,
+html[data-ui-theme="lilac"] .rank-bar-track,
+html[data-ui-theme="peach"] .rank-bar-track,
+html[data-ui-theme="aurarose"] .compare-bar-track,
+html[data-ui-theme="matcha"] .compare-bar-track,
+html[data-ui-theme="lilac"] .compare-bar-track,
+html[data-ui-theme="peach"] .compare-bar-track {
+  background: rgba(24, 18, 22, 0.10) !important;
+}
+
+html[data-ui-theme="aurarose"] .cal-day,
+html[data-ui-theme="matcha"] .cal-day,
+html[data-ui-theme="lilac"] .cal-day,
+html[data-ui-theme="peach"] .cal-day {
+  background: var(--ui-surface-2) !important;
+  color: var(--ui-ink) !important;
+}
+
+html[data-ui-theme="aurarose"] .cal-day.lvl-3,
+html[data-ui-theme="aurarose"] .cal-day.lvl-4,
+html[data-ui-theme="matcha"] .cal-day.lvl-3,
+html[data-ui-theme="matcha"] .cal-day.lvl-4,
+html[data-ui-theme="lilac"] .cal-day.lvl-3,
+html[data-ui-theme="lilac"] .cal-day.lvl-4,
+html[data-ui-theme="peach"] .cal-day.lvl-3,
+html[data-ui-theme="peach"] .cal-day.lvl-4 {
+  background: var(--ui-accent) !important;
+  color: var(--ui-accent-ink) !important;
+}
+
+html[data-ui-theme="aurarose"] .achievement-pill.is-unlocked,
+html[data-ui-theme="matcha"] .achievement-pill.is-unlocked,
+html[data-ui-theme="lilac"] .achievement-pill.is-unlocked,
+html[data-ui-theme="peach"] .achievement-pill.is-unlocked {
+  background: var(--ui-surface) !important;
+  border-color: var(--ui-accent) !important;
+}
+
+/* 2. Camada de Blobs Orgânicos Flutuantes no Fundo */
+.organic-ambient-blobs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+html[data-ui-shape="organic"] .organic-ambient-blobs {
+  opacity: 1;
+}
+
+body > *:not(.organic-ambient-blobs) {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-blob {
+  position: absolute;
+  filter: blur(72px);
+  border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+  animation: organicFloat 18s ease-in-out infinite alternate;
+}
+
+.ambient-blob.blob-1 {
+  width: 460px;
+  height: 420px;
+  top: -110px;
+  right: -90px;
+  background: var(--ui-blob-a, var(--ui-bg-grad-a));
+}
+
+.ambient-blob.blob-2 {
+  width: 420px;
+  height: 380px;
+  top: 42%;
+  left: -130px;
+  background: var(--ui-blob-b, var(--ui-bg-grad-b));
+  animation-duration: 22s;
+  animation-delay: -5s;
+}
+
+.ambient-blob.blob-3 {
+  width: 390px;
+  height: 360px;
+  bottom: -110px;
+  right: 18%;
+  background: var(--ui-blob-c, var(--ui-bg-grad-a));
+  animation-duration: 26s;
+  animation-delay: -11s;
+}
+
+@keyframes organicFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+  }
+  50% {
+    transform: translate3d(26px, -22px, 0) rotate(10deg) scale(1.06);
+    border-radius: 58% 42% 46% 54% / 54% 58% 42% 46%;
+  }
+  100% {
+    transform: translate3d(-18px, 24px, 0) rotate(-8deg) scale(0.96);
+    border-radius: 48% 52% 58% 42% / 40% 52% 48% 60%;
+  }
+}
+
+/* 3. Modo Formas Orgânicas na Interface (data-ui-shape="organic") */
+html[data-ui-shape="organic"] .panel-card,
+html[data-ui-shape="organic"] .lab-card {
+  border-radius: 28px !important;
+  backdrop-filter: blur(14px);
+}
+
+html[data-ui-shape="organic"] .spotlight-card {
+  border-radius: 30px !important;
+  backdrop-filter: blur(14px);
+}
+
+html[data-ui-shape="organic"] .spotlight-media {
+  border-radius: 44% 44% 18px 18px / 36% 36% 18px 18px !important;
+}
+
+html[data-ui-shape="organic"] .kpi-card {
+  border-radius: 24px !important;
+  backdrop-filter: blur(12px);
+}
+
+html[data-ui-shape="organic"] .btn,
+html[data-ui-shape="organic"] .month-pill,
+html[data-ui-shape="organic"] .ctrl-btn,
+html[data-ui-shape="organic"] .theme-btn,
+html[data-ui-shape="organic"] .segmented,
+html[data-ui-shape="organic"] .seg-btn,
+html[data-ui-shape="organic"] .search-input {
+  border-radius: 999px !important;
+}
+
+html[data-ui-shape="organic"] .theme-btn {
+  border-radius: 18px !important;
+}
+
+html[data-ui-shape="organic"] .rank-row,
+html[data-ui-shape="organic"] .album-card,
+html[data-ui-shape="organic"] .discovery-card,
+html[data-ui-shape="organic"] .achievement-pill,
+html[data-ui-shape="organic"] .lab-tool-action,
+html[data-ui-shape="organic"] .alltime-month-tile {
+  border-radius: 20px !important;
+}
+
+html[data-ui-shape="organic"] .rank-cover {
+  border-radius: 14px !important;
+}
+
+/* 4. Controles de UI Orgânico no Header & Box de Opções Aesthetic no Estúdio */
+.ui-theme-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--ui-border-strong);
+  margin: 0 2px;
+}
+
+.ui-shape-toggle {
+  border: 1px solid var(--ui-border);
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.ui-shape-toggle:hover {
+  color: var(--ui-ink);
+  border-color: var(--ui-border-strong);
+}
+
+.ui-shape-toggle.is-active {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  border-color: transparent;
+}
+
+.aesthetic-options-box {
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--ui-surface-2);
+  border: 1px dashed var(--ui-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 980px) {
+  .ui-theme-switcher {
+    flex-wrap: wrap;
+    border-radius: 18px;
+    justify-content: center;
+  }
+}
+
+/* 5. Reforço de especificidade para botões e palco do Estúdio contra light-organic-compat.css */
+html[data-ui-theme] body .ctrl-btn,
+html[data-ui-theme] body .theme-btn,
+html[data-ui-theme] body .theme-cat-btn,
+html[data-ui-theme] body .slide-tab,
+html[data-ui-theme] body .btn-secondary,
+html[data-ui-theme] body .btn-small:not(.btn-primary) {
+  background: var(--ui-surface-2) !important;
+  color: var(--ui-ink) !important;
+  border: 1px solid var(--ui-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-ui-theme] body .ctrl-btn:hover,
+html[data-ui-theme] body .theme-btn:hover,
+html[data-ui-theme] body .theme-cat-btn:hover {
+  border-color: var(--ui-accent) !important;
+}
+
+html[data-ui-theme] body .ctrl-btn.is-active,
+html[data-ui-theme] body .theme-cat-btn.is-active,
+html[data-ui-theme] body .slide-tab.is-active,
+html[data-ui-theme] body .btn-primary,
+html[data-ui-theme] body .ui-shape-toggle.is-active {
+  background: var(--ui-accent) !important;
+  color: var(--ui-accent-ink) !important;
+  border-color: transparent !important;
+}
+
+html[data-ui-theme] body .theme-btn.is-active {
+  background: var(--ui-surface) !important;
+  color: var(--ui-ink) !important;
+  border: 2px solid var(--ui-accent) !important;
+  box-shadow: 0 4px 14px var(--ui-bg-grad-a) !important;
+}
+
+html[data-ui-theme] body .btn-ghost {
+  background: transparent !important;
+  color: var(--ui-ink) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+html[data-ui-theme] body .canvas-frame,
+html[data-ui-theme] body .mosaic-preview-box {
+  background: var(--ui-surface-2) !important;
+  border-color: var(--ui-border-strong) !important;
+  border-radius: 24px !important;
+}
