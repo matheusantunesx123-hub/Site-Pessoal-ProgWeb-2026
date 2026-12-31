@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-31T17:37:45.430765+00:00",
-  "default_month": "2026-11",
+  "generated_at": "2026-12-31T17:45:41.260560+00:00",
+  "default_month": "2026-12",
   "has_all_time": true,
   "all_time": {
-    "total_plays": 6559,
-    "total_minutes": 22185,
-    "total_hours": 369.7,
-    "unique_artists": 1780,
-    "unique_tracks": 2836,
-    "unique_albums": 2112,
-    "months_count": 4,
+    "total_plays": 6609,
+    "total_minutes": 22364,
+    "total_hours": 372.7,
+    "unique_artists": 1791,
+    "unique_tracks": 2851,
+    "unique_albums": 2120,
+    "months_count": 5,
     "first_month": "2026-08",
-    "last_month": "2026-11",
-    "has_spotify_long_term": false,
+    "last_month": "2026-12",
+    "has_spotify_long_term": true,
     "top_artist": {
       "name": "Urias",
       "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
-      "plays": 691
+      "plays": 694
     },
     "top_track": {
       "name": "Espelhos d'água",
@@ -33,10 +33,36 @@
   },
   "months": [
     {
+      "month": "2026-12",
+      "label": "Dezembro 2026",
+      "short_label": "DEZ 2026",
+      "is_current_month": true,
+      "total_plays": 50,
+      "total_minutes": 179,
+      "total_hours": 3.0,
+      "unique_artists": 66,
+      "unique_tracks": 35,
+      "active_days": 2,
+      "dominant_period": "noite",
+      "personality_tag": "Coruja Noturna",
+      "top_artist": {
+        "name": "MC Jvila",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
+        "plays": 10
+      },
+      "top_track": {
+        "name": "Geme Baixo",
+        "artist_names": "MC Jvila, Menor MC, DJ Dael, G.A, DJ JOÃO PEREIRA, Galdino, Honaiser",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
+        "plays": 7
+      },
+      "has_short_term": true
+    },
+    {
       "month": "2026-11",
       "label": "Novembro 2026",
       "short_label": "NOV 2026",
-      "is_current_month": true,
+      "is_current_month": false,
       "total_plays": 1469,
       "total_minutes": 5255,
       "total_hours": 87.6,
@@ -99,7 +125,7 @@
       "personality_tag": "Trilha da Madrugada",
       "top_artist": {
         "name": "CACAU CHUU",
-        "image": "https://i.scdn.co/image/ab67616d0000b2736e8f716e4c98f79ef3fcacb4",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb6a6b549b05f7d3855273290b",
         "plays": 116
       },
       "top_track": {
