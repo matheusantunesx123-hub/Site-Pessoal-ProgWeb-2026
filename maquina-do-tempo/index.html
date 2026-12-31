@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-ui-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Máquina do Tempo · Spotify Mensal</title>
-  <meta name="description" content="Arquivo mensal real do Spotify desde agosto de 2026: minutos ouvidos, rankings, horários de pico e exportação em alta resolução para Stories, Feed e Carrossel do Instagram." />
-  <meta property="og:title" content="Máquina do Tempo · Spotify Mensal" />
-  <meta property="og:description" content="Retrospectiva mensal real da sua conta Spotify com exportação pronta para o Instagram." />
+  <title>Máquina do Tempo · Spotify Pessoal &amp; Todos os Tempos</title>
+  <meta name="description" content="Arquivo pessoal completo do Spotify: Todos os Tempos e retrospectivas mensais com Top Artistas, Músicas, Álbuns, 5 estilos visuais e 25 temas em 1080px para Stories, Feed e Carrossel do Instagram." />
+  <meta property="og:title" content="Máquina do Tempo · Spotify Pessoal &amp; Todos os Tempos" />
+  <meta property="og:description" content="Retrospectiva mensal e de Todos os Tempos da sua conta Spotify com 25 temas prontos para o Instagram." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F0E'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%231ED760' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23E89B3C' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23F4F1EA'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261201b" />
 <!-- SNAKE_GLOBAL_THEME_V2 -->
 <meta name="theme-color" content="#0A0C0B" />
 <link rel="stylesheet" href="https://matheusantunesx123-hub.github.io/painel/design-system/light-organic.css?v=2" />
 <link rel="stylesheet" href="https://matheusantunesx123-hub.github.io/painel/design-system/light-organic-compat.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=20261231b" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
@@ -33,11 +33,28 @@
         </span>
         <span class="brand-text">
           <strong>Máquina do Tempo</strong>
-          <small>Arquivo Mensal · Spotify</small>
+          <small>Acervo Pessoal · Spotify</small>
         </span>
       </a>
 
       <nav class="header-actions" aria-label="Ações principais">
+        <div class="ui-theme-switcher" id="ui-theme-switcher" role="group" aria-label="Estilo visual do site">
+          <button type="button" class="ui-theme-dot is-active" data-ui-theme="obsidian" title="Obsidian Spotify (Escuro)" aria-label="Tema Obsidian Spotify">
+            <i style="background:linear-gradient(135deg,#0D0F0E 50%,#1ED760 50%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="editorial" title="Papel Editorial (Claro)" aria-label="Tema Papel Editorial Claro">
+            <i style="background:linear-gradient(135deg,#F6F2E8 50%,#15803D 50%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="ocean" title="Midnight Ocean (Azul)" aria-label="Tema Midnight Ocean">
+            <i style="background:linear-gradient(135deg,#070C18 50%,#38BDF8 50%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="vinil" title="Vinil Terracota (Quente)" aria-label="Tema Vinil Terracota">
+            <i style="background:linear-gradient(135deg,#18100C 50%,#E76F51 50%)"></i>
+          </button>
+          <button type="button" class="ui-theme-dot" data-ui-theme="gold" title="Ouro &amp; Ébano (Luxo)" aria-label="Tema Ouro e Ébano">
+            <i style="background:linear-gradient(135deg,#0B0905 50%,#FACC15 50%)"></i>
+          </button>
+        </div>
         <a class="btn btn-ghost" href="../index.html">Voltar ao site</a>
         <a class="btn btn-primary" href="#estudio-instagram">Exportar para Instagram</a>
       </nav>
@@ -45,28 +62,28 @@
   </header>
 
   <main id="conteudo-principal">
-    <!-- Barra de linha do tempo dos meses + acervo total -->
-    <section class="timeline-band" aria-label="Navegação entre meses">
+    <!-- Barra de linha do tempo dos meses + Todos os Tempos -->
+    <section class="timeline-band" aria-label="Navegação entre Todos os Tempos e meses">
       <div class="wrap">
         <div class="timeline-top">
           <div class="archive-summary" id="archive-summary">
             <span class="mono-tag">ACERVO CONTÍNUO</span>
-            <span class="archive-stats" id="archive-stats">Carregando histórico mensal...</span>
+            <span class="archive-stats" id="archive-stats">Carregando histórico completo...</span>
           </div>
           <div class="month-steppers">
-            <button type="button" class="btn btn-icon" id="btn-prev-month" aria-label="Ir para o mês anterior">
+            <button type="button" class="btn btn-icon" id="btn-prev-month" aria-label="Ir para o período anterior">
               <span aria-hidden="true">←</span>
               <span>Anterior</span>
             </button>
-            <button type="button" class="btn btn-icon" id="btn-next-month" aria-label="Ir para o próximo mês">
+            <button type="button" class="btn btn-icon" id="btn-next-month" aria-label="Ir para o próximo período">
               <span>Próximo</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
 
-        <div class="month-pills" id="month-pills" role="tablist" aria-label="Meses disponíveis">
-          <!-- Preenchido via JS -->
+        <div class="month-pills" id="month-pills" role="tablist" aria-label="Períodos disponíveis">
+          <!-- Preenchido via JS (Todos os Tempos + Meses) -->
         </div>
       </div>
     </section>
@@ -74,7 +91,7 @@
     <!-- Estado de carregamento / erro -->
     <div class="wrap" id="status-banner" aria-live="polite"></div>
 
-    <!-- Hero editorial do mês -->
+    <!-- Hero editorial do período -->
     <section class="hero-section" id="secao-hero" aria-labelledby="month-title">
       <div class="wrap">
         <div class="hero-head">
@@ -86,31 +103,31 @@
             </div>
             <h1 class="month-title" id="month-title">—</h1>
             <p class="personality-subtitle" id="personality-subtitle">
-              Reconstruindo seus dados mensais do Spotify...
+              Reconstruindo seus dados do Spotify...
             </p>
           </div>
 
           <div class="source-switch-wrap" id="source-switch-wrap">
-            <span class="switch-label">Fonte dos rankings</span>
-            <div class="segmented" role="group" aria-label="Alternar fonte dos dados do mês">
+            <span class="switch-label" id="source-switch-label">Fonte dos rankings</span>
+            <div class="segmented" role="group" aria-label="Alternar fonte dos dados">
               <button type="button" class="seg-btn is-active" data-source="real" id="btn-source-real">
                 Histórico Real
               </button>
-              <button type="button" class="seg-btn" data-source="short_term" id="btn-source-short">
+              <button type="button" class="seg-btn" data-source="spotify_api" id="btn-source-short">
                 Top 4 Semanas (Spotify)
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Destaque duplo: Artista #1 e Música #1 -->
-        <div class="spotlight-grid" id="spotlight-grid">
+        <!-- Trindade #1: Artista #1, Música #1 e Álbum #1 -->
+        <div class="spotlight-grid spotlight-grid-3" id="spotlight-grid">
           <article class="spotlight-card" id="spotlight-artist">
             <div class="spotlight-media">
               <div class="media-skeleton"></div>
             </div>
             <div class="spotlight-body">
-              <span class="spotlight-kicker">ARTISTA Nº 1 DO MÊS</span>
+              <span class="spotlight-kicker">ARTISTA Nº 1</span>
               <h2 class="spotlight-name">—</h2>
               <p class="spotlight-meta">—</p>
             </div>
@@ -121,7 +138,18 @@
               <div class="media-skeleton"></div>
             </div>
             <div class="spotlight-body">
-              <span class="spotlight-kicker">MÚSICA Nº 1 DO MÊS</span>
+              <span class="spotlight-kicker">MÚSICA Nº 1</span>
+              <h2 class="spotlight-name">—</h2>
+              <p class="spotlight-meta">—</p>
+            </div>
+          </article>
+
+          <article class="spotlight-card" id="spotlight-album">
+            <div class="spotlight-media">
+              <div class="media-skeleton"></div>
+            </div>
+            <div class="spotlight-body">
+              <span class="spotlight-kicker">ÁLBUM Nº 1</span>
               <h2 class="spotlight-name">—</h2>
               <p class="spotlight-meta">—</p>
             </div>
@@ -146,7 +174,7 @@
             <span class="kpi-sub" id="kpi-artists-sub">—</span>
           </article>
           <article class="kpi-card">
-            <span class="kpi-label">Dia mais musical</span>
+            <span class="kpi-label" id="kpi-peak-label">Dia mais musical</span>
             <strong class="kpi-value" id="kpi-peak-day">—</strong>
             <span class="kpi-sub" id="kpi-peak-day-sub">—</span>
           </article>
@@ -154,21 +182,43 @@
       </div>
     </section>
 
-    <!-- Rankings interativos: Top Músicas & Top Artistas -->
+    <!-- Rankings interativos: Top Músicas, Top Artistas & Top Álbuns -->
     <section class="section-block" id="secao-rankings" aria-labelledby="titulo-rankings">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="section-kicker">PARADA MENSAL</span>
-            <h2 id="titulo-rankings">Mais tocadas e mais ouvidos</h2>
+            <span class="section-kicker" id="rankings-kicker">PARADA PESSOAL</span>
+            <h2 id="titulo-rankings">Artistas, músicas e álbuns mais ouvidos</h2>
           </div>
-          <p class="section-note" id="rankings-note">Ordenado por reproduções reais registradas no mês.</p>
+          <p class="section-note" id="rankings-note">Ordenado por reproduções reais registradas (fuso de Brasília). Clique em ▶ para ouvir prévia de 30s.</p>
         </div>
 
-        <div class="rankings-grid">
+        <!-- Barra de busca e ordenação -->
+        <div class="rankings-toolbar">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="input-rank-search" class="text-input search-input" placeholder="Buscar artista, música ou álbum no ranking..." aria-label="Filtrar rankings" />
+          </div>
+          <div class="segmented" id="ctrl-rank-sort" role="group" aria-label="Ordenar ranking por">
+            <button type="button" class="seg-btn is-active" data-sort="plays">Por Plays</button>
+            <button type="button" class="seg-btn" data-sort="minutes">Por Minutos</button>
+          </div>
+        </div>
+
+        <div class="rankings-grid rankings-grid-3">
           <div class="panel-card">
             <div class="panel-header">
-              <h3>Top Músicas</h3>
+              <h3>🎤 Top Artistas</h3>
+              <button type="button" class="btn btn-small" id="btn-toggle-artists" aria-expanded="false">
+                Mostrar Top 20
+              </button>
+            </div>
+            <ol class="rank-list" id="top-artists-list"></ol>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>🎵 Top Músicas</h3>
               <button type="button" class="btn btn-small" id="btn-toggle-tracks" aria-expanded="false">
                 Mostrar Top 20
               </button>
@@ -178,12 +228,12 @@
 
           <div class="panel-card">
             <div class="panel-header">
-              <h3>Top Artistas</h3>
-              <button type="button" class="btn btn-small" id="btn-toggle-artists" aria-expanded="false">
+              <h3>💿 Top Álbuns</h3>
+              <button type="button" class="btn btn-small" id="btn-toggle-albums" aria-expanded="false">
                 Mostrar Top 20
               </button>
             </div>
-            <ol class="rank-list" id="top-artists-list"></ol>
+            <ol class="rank-list" id="top-albums-list"></ol>
           </div>
         </div>
       </div>
@@ -194,13 +244,13 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="section-kicker">RECORTES DO MÊS</span>
-            <h2 id="titulo-curadoria">Obsessão, álbuns e descobertas</h2>
+            <span class="section-kicker" id="curadoria-kicker">RECORTES DO PERÍODO</span>
+            <h2 id="titulo-curadoria">Obsessão, vitrine de álbuns e descobertas</h2>
           </div>
         </div>
 
         <div class="curadoria-grid">
-          <!-- Obsessão do Mês -->
+          <!-- Obsessão -->
           <article class="panel-card obsession-card" id="obsession-card">
             <div class="panel-header">
               <h3>Obsessão no Repeat</h3>
@@ -218,19 +268,19 @@
             <div class="genres-body" id="genres-body"></div>
           </article>
 
-          <!-- Top Álbuns -->
+          <!-- Vitrine Visual de Álbuns -->
           <article class="panel-card span-2" id="albums-card">
             <div class="panel-header">
-              <h3>Álbuns mais girados</h3>
+              <h3>Vitrine de álbuns mais girados</h3>
               <span class="mono-badge" id="albums-count-badge">—</span>
             </div>
             <div class="albums-grid" id="top-albums-grid"></div>
           </article>
 
-          <!-- Descobertas do Mês -->
+          <!-- Descobertas / Marcos Históricos -->
           <article class="panel-card span-2" id="discoveries-card">
             <div class="panel-header">
-              <h3>Descobertas do mês</h3>
+              <h3 id="discoveries-title">Descobertas do mês</h3>
               <span class="mono-badge" id="discoveries-badge">Artistas inéditos</span>
             </div>
             <div class="discoveries-grid" id="discoveries-grid"></div>
@@ -239,7 +289,7 @@
       </div>
     </section>
 
-    <!-- Ritmo do Mês: 24h, Calendário Diário e Evolução Multi-Mês -->
+    <!-- Ritmo: 24h, Dias da Semana, Calendário Diário e Evolução Multi-Mês -->
     <section class="section-block" id="secao-ritmo" aria-labelledby="titulo-ritmo">
       <div class="wrap">
         <div class="section-head">
@@ -261,13 +311,23 @@
             <div class="periods-row" id="periods-row"></div>
           </article>
 
-          <!-- Calendário Diário -->
+          <!-- Dias da Semana (Seg–Dom) -->
           <article class="panel-card">
             <div class="panel-header">
-              <h3>Calendário do mês</h3>
+              <h3>Dias da semana (Seg–Dom)</h3>
+              <span class="mono-badge amber" id="peak-weekday-badge">Dia forte —</span>
+            </div>
+            <div class="chart-wrap" id="weekday-chart-wrap"></div>
+            <p class="weekday-note" id="weekday-note">Distribuição das reproduções por dia da semana.</p>
+          </article>
+
+          <!-- Calendário Diário (ou Resumo dos Meses em All-Time) -->
+          <article class="panel-card span-2" id="calendar-panel">
+            <div class="panel-header">
+              <h3 id="calendar-title">Calendário do mês</h3>
               <span class="mono-badge" id="streak-badge">Sequência —</span>
             </div>
-            <div class="calendar-weekdays" aria-hidden="true">
+            <div class="calendar-weekdays" id="calendar-weekdays" aria-hidden="true">
               <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
             </div>
             <div class="calendar-grid" id="calendar-grid"></div>
@@ -300,7 +360,7 @@
             <h2 id="titulo-matheus-lab">Laboratório Musical &amp; Análise Pessoal</h2>
           </div>
           <p class="section-note">
-            Métricas de profundidade sonora, telemetria de hábitos, comparativo temporal e ferramentas de exportação de dados exclusivos.
+            Métricas de profundidade sonora, telemetria de hábitos, conquistas, batalha de meses, mosaico 3×3 e exportação de dados.
           </p>
         </div>
 
@@ -315,9 +375,7 @@
               <div class="vibe-profile-badge" id="lab-vibe-tag">VIBE SONORA</div>
               <p class="lab-vibe-desc" id="lab-vibe-desc">Calculando telemetria...</p>
 
-              <div class="vibe-bars-list" id="lab-periods-progress">
-                <!-- Injetado dinamicamente: Madrugada, Manhã, Tarde, Noite -->
-              </div>
+              <div class="vibe-bars-list" id="lab-periods-progress"></div>
 
               <div class="vibe-stats-mini">
                 <div class="mini-stat">
@@ -335,20 +393,20 @@
           <!-- Card 2: Comparativo Mês a Mês & Picos -->
           <article class="panel-card lab-card" id="lab-delta-card">
             <div class="panel-header">
-              <h3>Comparativo vs Mês Anterior</h3>
+              <h3 id="lab-delta-title">Comparativo vs Mês Anterior</h3>
               <span class="mono-badge amber" id="lab-delta-ref">Mês Anterior</span>
             </div>
             <div class="lab-delta-content">
               <div class="delta-metrics-grid">
                 <div class="delta-metric-box" id="delta-box-minutes">
-                  <span class="delta-metric-label">Minutos Ouvidos</span>
+                  <span class="delta-metric-label" id="lab-delta-min-label">Minutos Ouvidos</span>
                   <div class="delta-metric-val-row">
                     <strong class="delta-metric-val" id="lab-delta-min-val">—</strong>
                     <span class="delta-pill" id="lab-delta-min-pct">—</span>
                   </div>
                 </div>
                 <div class="delta-metric-box" id="delta-box-plays">
-                  <span class="delta-metric-label">Total de Reproduções</span>
+                  <span class="delta-metric-label" id="lab-delta-plays-label">Total de Reproduções</span>
                   <div class="delta-metric-val-row">
                     <strong class="delta-metric-val" id="lab-delta-plays-val">—</strong>
                     <span class="delta-pill" id="lab-delta-plays-pct">—</span>
@@ -360,14 +418,14 @@
                 <div class="lab-insight-item">
                   <span class="insight-icon">✨</span>
                   <div class="insight-text">
-                    <strong>Artistas Inéditos Descobertos:</strong>
+                    <strong id="lab-insight-1-title">Artistas Inéditos Descobertos:</strong>
                     <span id="lab-new-artists-text">—</span>
                   </div>
                 </div>
                 <div class="lab-insight-item">
                   <span class="insight-icon">🔥</span>
                   <div class="insight-text">
-                    <strong>Pico Histórico do Mês:</strong>
+                    <strong>Pico Histórico do Período:</strong>
                     <span id="lab-peak-record-text">—</span>
                   </div>
                 </div>
@@ -382,10 +440,10 @@
             </div>
           </article>
 
-          <!-- Card 3: Conquistas & Troféus Musicais do Mês -->
+          <!-- Card 3: Conquistas & Troféus Musicais -->
           <article class="panel-card lab-card span-2" id="lab-achievements-card">
             <div class="panel-header">
-              <h3>🏆 Conquistas &amp; Troféus do Mês</h3>
+              <h3 id="lab-achievements-title">🏆 Conquistas &amp; Troféus do Período</h3>
               <span class="mono-badge green" id="lab-achievements-badge">—</span>
             </div>
             <div class="achievements-grid" id="lab-achievements-grid"></div>
@@ -419,12 +477,12 @@
             </div>
             <div class="mosaic-layout">
               <div class="mosaic-preview-box">
-                <canvas id="matheus-mosaic-canvas" width="1080" height="1080" aria-label="Mosaico 3x3 de capas do mês"></canvas>
+                <canvas id="matheus-mosaic-canvas" width="1080" height="1080" aria-label="Mosaico 3x3 de capas"></canvas>
               </div>
               <div class="mosaic-info-box">
-                <h4>Colagem oficial das 9 capas do seu mês</h4>
+                <h4>Colagem oficial das 9 capas do seu período</h4>
                 <p>
-                  Monta automaticamente um mosaico 3×3 em <strong>1080×1080 px</strong> com as capas dos seus Top Álbuns e Músicas, acompanhando o tema visual selecionado no estúdio e já com sua assinatura <code>@Antuness.matheus</code>.
+                  Monta automaticamente um mosaico 3×3 em <strong>1080×1080 px</strong> com as capas dos seus Top Álbuns e Músicas, acompanhando qualquer um dos <strong>25 temas</strong> do estúdio e já com sua assinatura <code>@Antuness.matheus</code>.
                 </p>
                 <div class="mosaic-actions">
                   <button type="button" class="btn btn-primary" id="btn-matheus-dl-mosaic">
@@ -438,7 +496,7 @@
             </div>
           </article>
 
-          <!-- Card 6: Ferramentas Pro de Exportação & Automação -->
+          <!-- Card 6: Ferramentas Pro de Exportação -->
           <article class="panel-card lab-card span-2" id="lab-tools-card">
             <div class="panel-header">
               <h3>Ferramentas Pro do Proprietário</h3>
@@ -448,8 +506,8 @@
               <div class="lab-tool-action">
                 <div class="tool-icon">💾</div>
                 <div class="tool-info">
-                  <h4>Baixar JSON Bruto do Mês</h4>
-                  <p>Exporta toda a telemetria, metadados, faixas, artistas e histórico diário completo deste mês em JSON puro.</p>
+                  <h4>Baixar JSON Bruto</h4>
+                  <p>Exporta toda a telemetria, metadados, artistas, músicas, álbuns e ritmo completo deste período em JSON puro.</p>
                 </div>
                 <button type="button" class="btn btn-secondary btn-small" id="btn-matheus-dl-json">
                   Baixar JSON (.json)
@@ -459,8 +517,8 @@
               <div class="lab-tool-action">
                 <div class="tool-icon">📊</div>
                 <div class="tool-info">
-                  <h4>Exportar Músicas para Tabela (CSV)</h4>
-                  <p>Gera um arquivo CSV legível no Excel e Google Sheets com posição, música, artista, álbum, plays e minutos.</p>
+                  <h4>Exportar Ranking para Tabela (CSV)</h4>
+                  <p>Gera um arquivo CSV compatível com Excel e Google Sheets com até Top 50 músicas, artista, álbum, plays e minutos.</p>
                 </div>
                 <button type="button" class="btn btn-secondary btn-small" id="btn-matheus-dl-csv">
                   Exportar CSV (.csv)
@@ -483,16 +541,16 @@
       </div>
     </section>
 
-    <!-- Estúdio de Exportação para Instagram -->
+    <!-- Estúdio de Exportação para Instagram (25 temas, 8 modos, 6 slides) -->
     <section class="section-block studio-section" id="estudio-instagram" aria-labelledby="titulo-estudio">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="section-kicker">ESTÚDIO INSTAGRAM</span>
+            <span class="section-kicker">ESTÚDIO INSTAGRAM · 25 TEMAS</span>
             <h2 id="titulo-estudio">Exportar arte em alta resolução</h2>
           </div>
           <p class="section-note">
-            Renderização local em 1080px (Story 9:16, Feed 4:5 ou Carrossel completo com 5 slides em .zip).
+            Renderização local em 1080px (Story 9:16, Feed 4:5, Capa Playlist 1:1 ou Carrossel completo com 6 slides em .zip).
           </p>
         </div>
 
@@ -505,7 +563,7 @@
                 <button type="button" class="ctrl-btn is-active" data-format="story">Story (9:16)</button>
                 <button type="button" class="ctrl-btn" data-format="feed">Feed (4:5)</button>
                 <button type="button" class="ctrl-btn" data-format="playlist">Capa Playlist (1:1)</button>
-                <button type="button" class="ctrl-btn" data-format="carousel">Carrossel (5 Slides)</button>
+                <button type="button" class="ctrl-btn" data-format="carousel">Carrossel (6 Slides)</button>
               </div>
             </div>
 
@@ -521,75 +579,135 @@
               <span class="control-label">2. Tipo de arte</span>
               <div class="pill-group wrap-pills" id="ctrl-mode" role="group" aria-label="Tipo de card">
                 <button type="button" class="ctrl-btn is-active" data-mode="poster">Poster Completo</button>
-                <button type="button" class="ctrl-btn" data-mode="capa">Capa do Mês</button>
-                <button type="button" class="ctrl-btn" data-mode="musicas">Top 5 Músicas</button>
+                <button type="button" class="ctrl-btn" data-mode="dna">🏆 DNA &amp; Hall da Fama</button>
                 <button type="button" class="ctrl-btn" data-mode="artistas">Top 5 Artistas</button>
+                <button type="button" class="ctrl-btn" data-mode="musicas">Top 5 Músicas</button>
+                <button type="button" class="ctrl-btn" data-mode="albuns">💿 Top 5 Álbuns</button>
+                <button type="button" class="ctrl-btn" data-mode="mosaico">🖼️ Mosaico 3×3</button>
                 <button type="button" class="ctrl-btn" data-mode="ritmo">Ritmo &amp; Horários</button>
+                <button type="button" class="ctrl-btn" data-mode="capa">Capa Destaque</button>
               </div>
             </div>
 
             <div class="control-group">
-              <span class="control-label">3. Estética &amp; Tema visual</span>
+              <div class="control-label-row">
+                <span class="control-label">3. Estética &amp; Tema visual (25 estilos)</span>
+                <button type="button" class="btn btn-small btn-ghost" id="btn-random-theme" title="Sortear um tema visual aleatório">
+                  🎲 Sortear
+                </button>
+              </div>
+
+              <div class="theme-filter-tabs" id="ctrl-theme-cat" role="tablist" aria-label="Filtrar temas visuais">
+                <button type="button" class="theme-cat-btn is-active" data-cat="all">Todos (25)</button>
+                <button type="button" class="theme-cat-btn" data-cat="novo">✨ Novos (10)</button>
+                <button type="button" class="theme-cat-btn" data-cat="retro">📼 Retrô</button>
+                <button type="button" class="theme-cat-btn" data-cat="pop">⚡ Pop &amp; Neon</button>
+                <button type="button" class="theme-cat-btn" data-cat="editorial">📰 Editorial</button>
+              </div>
+
               <div class="theme-group" id="ctrl-theme" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn is-active" data-theme="prensa">
+                <!-- 15 Clássicos -->
+                <button type="button" class="theme-btn is-active" data-theme="prensa" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#0D0F0E"></i><i style="background:#1ED760"></i></span>
                   <span>Prensa Noturna</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="mixtape">
+                <button type="button" class="theme-btn" data-theme="mixtape" data-cat="retro">
                   <span class="swatch-pair"><i style="background:#121316"></i><i style="background:#F59E0B"></i></span>
                   <span>📼 Mixtape K-7</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="receipt">
+                <button type="button" class="theme-btn" data-theme="receipt" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#F2EFE9"></i><i style="background:#18181B"></i></span>
                   <span>🧾 Cupom Fiscal</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="festival">
+                <button type="button" class="theme-btn" data-theme="festival" data-cat="pop">
                   <span class="swatch-pair"><i style="background:#0B0716"></i><i style="background:#E879F9"></i></span>
                   <span>🎫 Festival VIP</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="cyber">
+                <button type="button" class="theme-btn" data-theme="cyber" data-cat="pop">
                   <span class="swatch-pair"><i style="background:#040906"></i><i style="background:#00FF88"></i></span>
                   <span>🖥️ Cyber Terminal</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="gazette">
+                <button type="button" class="theme-btn" data-theme="gazette" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#F6F1E7"></i><i style="background:#1C1917"></i></span>
                   <span>📰 Gazeta Clássica</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="vinil">
+                <button type="button" class="theme-btn" data-theme="vinil" data-cat="retro">
                   <span class="swatch-pair"><i style="background:#1B120E"></i><i style="background:#E76F51"></i></span>
                   <span>Vinil Quente</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="cartaz">
+                <button type="button" class="theme-btn" data-theme="cartaz" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#F4EFE4"></i><i style="background:#15803D"></i></span>
                   <span>Cartaz Editorial</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="solaris">
+                <button type="button" class="theme-btn" data-theme="solaris" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#120E0A"></i><i style="background:#F59E0B"></i></span>
                   <span>Solaris Gold</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="monochrome">
+                <button type="button" class="theme-btn" data-theme="monochrome" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#09090B"></i><i style="background:#FAFAFA"></i></span>
                   <span>Monocromo Luxo</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="midnight">
+                <button type="button" class="theme-btn" data-theme="midnight" data-cat="pop">
                   <span class="swatch-pair"><i style="background:#090D16"></i><i style="background:#38BDF8"></i></span>
                   <span>Midnight Blue</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="polaroid">
+                <button type="button" class="theme-btn" data-theme="polaroid" data-cat="retro">
                   <span class="swatch-pair"><i style="background:#F5F2EB"></i><i style="background:#C2410C"></i></span>
                   <span>📸 Polaroid Instax</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="golddisc">
+                <button type="button" class="theme-btn" data-theme="golddisc" data-cat="editorial">
                   <span class="swatch-pair"><i style="background:#0C0A06"></i><i style="background:#FACC15"></i></span>
                   <span>💿 Disco de Ouro</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="gameboy">
+                <button type="button" class="theme-btn" data-theme="gameboy" data-cat="retro">
                   <span class="swatch-pair"><i style="background:#9BBC0F"></i><i style="background:#0F380F"></i></span>
                   <span>🕹️ Gameboy Retrô</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="cinema">
+                <button type="button" class="theme-btn" data-theme="cinema" data-cat="retro">
                   <span class="swatch-pair"><i style="background:#180A0E"></i><i style="background:#F59E0B"></i></span>
                   <span>🎬 Ingresso Cinema</span>
+                </button>
+
+                <!-- 10 Novos Temas Instagram -->
+                <button type="button" class="theme-btn is-new-theme" data-theme="acidpop" data-cat="novo pop">
+                  <span class="swatch-pair"><i style="background:#0B0814"></i><i style="background:#C6FF00"></i></span>
+                  <span>⚡ Acid Pop</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="y2k" data-cat="novo pop">
+                  <span class="swatch-pair"><i style="background:#131722"></i><i style="background:#F472B6"></i></span>
+                  <span>💿 Y2K Chrome</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="boarding" data-cat="novo editorial">
+                  <span class="swatch-pair"><i style="background:#F5F3EC"></i><i style="background:#2563EB"></i></span>
+                  <span>✈️ Cartão Embarque</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="vhs" data-cat="novo retro">
+                  <span class="swatch-pair"><i style="background:#0E0B1A"></i><i style="background:#FF2E63"></i></span>
+                  <span>📼 VHS 1994</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="tropical" data-cat="novo pop">
+                  <span class="swatch-pair"><i style="background:#08241C"></i><i style="background:#FACC15"></i></span>
+                  <span>🌴 Tropicália BR</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="tokyo" data-cat="novo pop">
+                  <span class="swatch-pair"><i style="background:#070512"></i><i style="background:#00F0FF"></i></span>
+                  <span>🗼 Tokyo Neon</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="disco" data-cat="novo retro">
+                  <span class="swatch-pair"><i style="background:#12071F"></i><i style="background:#E5E7EB"></i></span>
+                  <span>🪩 Disco Ball 79</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="zine" data-cat="novo editorial">
+                  <span class="swatch-pair"><i style="background:#F2ECE1"></i><i style="background:#E11D48"></i></span>
+                  <span>✂️ Punk Zine</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="bauhaus" data-cat="novo editorial">
+                  <span class="swatch-pair"><i style="background:#F5F0E1"></i><i style="background:#D9381E"></i></span>
+                  <span>📐 Bauhaus 1923</span>
+                </button>
+                <button type="button" class="theme-btn is-new-theme" data-theme="boreal" data-cat="novo pop">
+                  <span class="swatch-pair"><i style="background:#04111B"></i><i style="background:#34D399"></i></span>
+                  <span>🌌 Aurora Boreal</span>
                 </button>
               </div>
             </div>
@@ -598,7 +716,7 @@
               <span class="control-label">4. Dados na arte</span>
               <div class="pill-group" id="ctrl-export-source" role="group" aria-label="Fonte dos dados na imagem">
                 <button type="button" class="ctrl-btn is-active" data-export-source="real">Histórico Real</button>
-                <button type="button" class="ctrl-btn" data-export-source="short_term" id="btn-export-short">
+                <button type="button" class="ctrl-btn" data-export-source="spotify_api" id="btn-export-short">
                   Top 4 Semanas
                 </button>
               </div>
@@ -610,12 +728,17 @@
                 <input type="text" id="input-handle" class="text-input" maxlength="32" placeholder="@Antuness.matheus" value="@Antuness.matheus" />
               </div>
 
-              <div class="control-group checkbox-group">
-                <label class="checkbox-label">
-                  <input type="checkbox" id="chk-show-metrics" checked />
-                  <span>Exibir minutos e reproduções</span>
-                </label>
+              <div class="control-group">
+                <label class="control-label" for="input-custom-quote">Frase opcional no rodapé</label>
+                <input type="text" id="input-custom-quote" class="text-input" maxlength="38" placeholder="Ex: Trilha sonora da minha vida" />
               </div>
+            </div>
+
+            <div class="control-group checkbox-group-inline">
+              <label class="checkbox-label">
+                <input type="checkbox" id="chk-show-metrics" checked />
+                <span>Exibir minutos e reproduções na imagem</span>
+              </label>
             </div>
 
             <div class="creator-credit-badge">
@@ -640,6 +763,12 @@
               <button type="button" class="btn btn-secondary" id="btn-download-slide" hidden>
                 Baixar Slide Atual (PNG)
               </button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-image">
+                📋 Copiar imagem
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-caption">
+                ✍️ Copiar legenda IG
+              </button>
               <button type="button" class="btn btn-ghost" id="btn-share-image">
                 Compartilhar imagem
               </button>
@@ -654,13 +783,14 @@
               <span class="stage-status" id="preview-status">Pronto</span>
             </div>
 
-            <!-- Seletor dos 5 slides no modo Carrossel -->
+            <!-- Seletor dos 6 slides no modo Carrossel -->
             <div class="carousel-strip" id="carousel-strip" hidden role="tablist" aria-label="Slides do carrossel">
               <button type="button" class="slide-tab is-active" data-slide="0">01 Capa</button>
               <button type="button" class="slide-tab" data-slide="1">02 Artistas</button>
               <button type="button" class="slide-tab" data-slide="2">03 Músicas</button>
-              <button type="button" class="slide-tab" data-slide="3">04 Ritmo</button>
-              <button type="button" class="slide-tab" data-slide="4">05 Resumo</button>
+              <button type="button" class="slide-tab" data-slide="3">04 Álbuns</button>
+              <button type="button" class="slide-tab" data-slide="4">05 Ritmo</button>
+              <button type="button" class="slide-tab" data-slide="5">06 DNA</button>
             </div>
 
             <div class="canvas-frame" id="canvas-frame">
@@ -672,19 +802,31 @@
     </section>
   </main>
 
+  <!-- Mini-player flutuante para prévias de 30s -->
+  <div class="preview-audio-bar" id="preview-audio-bar" hidden role="region" aria-label="Prévia musical de 30 segundos">
+    <div class="preview-audio-cover" id="preview-audio-cover"></div>
+    <div class="preview-audio-info">
+      <strong id="preview-audio-title">—</strong>
+      <span id="preview-audio-artist">—</span>
+    </div>
+    <button type="button" class="btn btn-small btn-primary" id="btn-audio-toggle">Pausar</button>
+    <button type="button" class="btn btn-small btn-ghost" id="btn-audio-close" aria-label="Fechar prévia">✕</button>
+  </div>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>
-        Máquina do Tempo Mensal · Dados reais coletados automaticamente via Spotify Web API e GitHub Actions.
+        Máquina do Tempo · Dados reais coletados automaticamente via Spotify Web API e GitHub Actions.
       </p>
       <p class="footer-links">
         <a href="../index.html">Site principal</a>
         <a href="../spotify/monthly/index.json" target="_blank" rel="noopener noreferrer">JSON Mensal</a>
+        <a href="../spotify/monthly/all_time.json" target="_blank" rel="noopener noreferrer">JSON All-Time</a>
       </p>
     </div>
   </footer>
 
-  <script src="./exporter.js?v=20261201b"></script>
-  <script src="./app.js?v=20261201b"></script>
+  <script src="./exporter.js?v=20261231b"></script>
+  <script src="./app.js?v=20261231b"></script>
 </body>
 </html>

@@ -1,15 +1,35 @@
 {
-  "generated_at": "2026-11-25T13:57:48.749792+00:00",
+  "generated_at": "2026-12-31T17:37:45.430765+00:00",
   "default_month": "2026-11",
+  "has_all_time": true,
   "all_time": {
     "total_plays": 6559,
     "total_minutes": 22185,
     "total_hours": 369.7,
     "unique_artists": 1780,
     "unique_tracks": 2836,
+    "unique_albums": 2112,
     "months_count": 4,
     "first_month": "2026-08",
-    "last_month": "2026-11"
+    "last_month": "2026-11",
+    "has_spotify_long_term": false,
+    "top_artist": {
+      "name": "Urias",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
+      "plays": 691
+    },
+    "top_track": {
+      "name": "Espelhos d'água",
+      "artist_names": "Preta Gil",
+      "album_image": "https://i.scdn.co/image/ab67616d0000b2735f46bc8a4692e3d7d356181e",
+      "plays": 100
+    },
+    "top_album": {
+      "name": "HER MIND",
+      "artist_name": "Urias",
+      "image": "https://i.scdn.co/image/ab67616d0000b2731408c1b60f71e68d0b84b789",
+      "plays": 170
+    }
   },
   "months": [
     {

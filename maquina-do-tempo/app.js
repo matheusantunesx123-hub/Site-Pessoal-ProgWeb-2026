@@ -3,25 +3,42 @@
 
   const DATA_BASE = "../spotify/monthly";
   const HANDLE_STORAGE_KEY = "spotify_time_machine_handle_v1";
+  const UI_THEME_STORAGE_KEY = "spotify_time_machine_ui_theme_v1";
+
+  const UI_THEME_META = {
+    obsidian: { color: "#0D0F0E", barAccent: "#1ED760", barAmber: "#E89B3C", muted: "#A6ADA8", ink: "#F4F1EA", barIdle: "#2D4235" },
+    editorial: { color: "#F6F2E8", barAccent: "#15803D", barAmber: "#B45309", muted: "#5C5852", ink: "#181715", barIdle: "#C9C0B0" },
+    ocean: { color: "#070C18", barAccent: "#38BDF8", barAmber: "#F59E0B", muted: "#94A3B8", ink: "#F1F5F9", barIdle: "#1E314F" },
+    vinil: { color: "#18100C", barAccent: "#E76F51", barAmber: "#F4A261", muted: "#C4A999", ink: "#FDF6EE", barIdle: "#473026" },
+    gold: { color: "#0B0905", barAccent: "#FACC15", barAmber: "#F59E0B", muted: "#B8AE94", ink: "#FAF5E8", barIdle: "#3A311B" }
+  };
 
   const state = {
     index: null,
     monthCache: new Map(),
     currentMonthKey: null,
     currentReport: null,
-    dataSource: "real",
-    tracksExpanded: false,
-    artistsExpanded: false,
+    uiTheme: "obsidian",
+    dataSource: "real", // "real" | "spotify_api"
+    rankSearch: "",
+    rankSort: "plays", // "plays" | "minutes"
+    tracksLimit: 5,
+    artistsLimit: 5,
+    albumsLimit: 5,
     selectedDay: null,
     exportFormat: "story",
     carouselRatio: "feed",
     exportMode: "poster",
     exportTheme: "prensa",
-    exportSource: "real",
+    exportThemeCat: "all",
+    exportSource: "real", // "real" | "spotify_api"
     carouselSlideIdx: 0,
     handle: "@Antuness.matheus",
+    customQuote: "",
     showMetrics: true,
-    renderToken: 0
+    renderToken: 0,
+    audio: null,
+    audioTrackKey: null
   };
 
   const els = {};
@@ -51,6 +68,44 @@
       .map((p) => p[0] || "")
       .join("")
       .toUpperCase() || "S";
+  }
+
+  function isAllTimeReport(report) {
+    return Boolean(report && (report.is_all_time || report.isAllTime || report.month === "all_time"));
+  }
+
+  function getPeriodKeys() {
+    const keys = [];
+    if (state.index && state.index.has_all_time) {
+      keys.push("all_time");
+    }
+    ((state.index && state.index.months) || []).forEach((m) => keys.push(m.month));
+    return keys;
+  }
+
+  function getUiPalette() {
+    return UI_THEME_META[state.uiTheme] || UI_THEME_META.obsidian;
+  }
+
+  function applyUiTheme(themeName, persist = true) {
+    const key = UI_THEME_META[themeName] ? themeName : "obsidian";
+    state.uiTheme = key;
+    document.documentElement.setAttribute("data-ui-theme", key);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", UI_THEME_META[key].color);
+    if (els.uiThemeSwitcher) {
+      els.uiThemeSwitcher.querySelectorAll("[data-ui-theme]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.uiTheme === key);
+      });
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(UI_THEME_STORAGE_KEY, key);
+      } catch (_) {}
+    }
+    if (state.currentReport) {
+      renderRhythm(state.currentReport);
+    }
   }
 
   function createCoverImage(url, altText, fallbackLabel) {
@@ -108,11 +163,35 @@
     const index = state.index;
     if (!index || !index.all_time) return;
     const at = index.all_time;
+    const albumsPart = at.unique_albums ? ` · ${fmtNum(at.unique_albums)} álbuns` : "";
     els.archiveStats.textContent =
       `${fmtNum(at.total_plays)} reproduções · ${fmtNum(at.total_minutes)} min (${at.total_hours} h) · ` +
-      `${at.months_count} meses registrados`;
+      `${fmtNum(at.unique_artists)} artistas${albumsPart} · ${at.months_count} meses`;
 
     els.monthPills.innerHTML = "";
+
+    // Pill especial fixa: Todos os Tempos
+    if (index.has_all_time) {
+      const atBtn = document.createElement("button");
+      atBtn.type = "button";
+      atBtn.className = `month-pill is-alltime${state.currentMonthKey === "all_time" ? " is-active" : ""}`;
+      atBtn.setAttribute("role", "tab");
+      atBtn.setAttribute("aria-selected", state.currentMonthKey === "all_time" ? "true" : "false");
+      atBtn.dataset.month = "all_time";
+
+      const lbl = document.createElement("span");
+      lbl.className = "month-pill-label";
+      lbl.textContent = "🏆 Todos os Tempos";
+
+      const meta = document.createElement("span");
+      meta.className = "month-pill-meta";
+      meta.textContent = `${fmtNum(at.total_plays)} plays`;
+
+      atBtn.append(lbl, meta);
+      atBtn.addEventListener("click", () => selectMonth("all_time"));
+      els.monthPills.appendChild(atBtn);
+    }
+
     (index.months || []).forEach((m) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -138,59 +217,102 @@
   }
 
   function updateStepperButtons() {
-    const months = (state.index && state.index.months) || [];
-    const idx = months.findIndex((m) => m.month === state.currentMonthKey);
-    // months[] está em ordem decrescente (mais recente no índice 0)
-    els.btnPrevMonth.disabled = idx < 0 || idx >= months.length - 1;
+    const keys = getPeriodKeys();
+    const idx = keys.findIndex((k) => k === state.currentMonthKey);
+    // keys[] está em ordem: ["all_time", mais recente, ..., mais antigo]
+    els.btnPrevMonth.disabled = idx < 0 || idx >= keys.length - 1;
     els.btnNextMonth.disabled = idx <= 0;
   }
 
-  function getActiveRankings(report) {
-    if (state.dataSource === "short_term" && report.spotify_short_term) {
+  function getSpotifyApiBlock(report) {
+    if (!report) return null;
+    return isAllTimeReport(report) ? report.spotify_long_term : report.spotify_short_term;
+  }
+
+  function getActiveRankings(report, sourceOverride) {
+    const src = sourceOverride || state.dataSource;
+    const apiBlock = getSpotifyApiBlock(report);
+    if (src === "spotify_api" && apiBlock) {
       return {
-        artists: report.spotify_short_term.top_artists || [],
-        tracks: report.spotify_short_term.top_tracks || [],
-        isShortTerm: true
+        artists: apiBlock.top_artists || [],
+        tracks: apiBlock.top_tracks || [],
+        albums: apiBlock.top_albums || report.top_albums || [],
+        isSpotifyApi: true,
+        isLongTerm: isAllTimeReport(report)
       };
     }
     return {
       artists: report.top_artists || [],
       tracks: report.top_tracks || [],
-      isShortTerm: false
+      albums: report.top_albums || [],
+      isSpotifyApi: false,
+      isLongTerm: false
+    };
+  }
+
+  function buildExportReport(report) {
+    if (!report) return report;
+    const view = getActiveRankings(report, state.exportSource);
+    if (!view.isSpotifyApi) return report;
+    return {
+      ...report,
+      top_artists: view.artists.length ? view.artists : report.top_artists,
+      top_tracks: view.tracks.length ? view.tracks : report.top_tracks,
+      top_albums: view.albums.length ? view.albums : report.top_albums
     };
   }
 
   function renderHero(report) {
-    const s = report.summary;
+    const s = report.summary || {};
     const cov = report.coverage || {};
-    els.editionBadge.textContent = `EDIÇÃO ${String(report.month_number).padStart(2, "0")}/${report.year}`;
-    els.personalityPill.textContent = s.personality_tag;
-    els.coverageNote.textContent = `${cov.active_days || s.active_days} de ${cov.days_in_month || 30} dias ativos`;
-    els.monthTitle.textContent = report.label;
-    els.personalitySubtitle.textContent = s.personality_subtitle;
+    const allTime = isAllTimeReport(report);
 
-    const hasShort = Boolean(report.spotify_short_term);
-    els.btnSourceShort.disabled = !hasShort;
-    els.btnExportShort.disabled = !hasShort;
-    if (!hasShort && state.dataSource === "short_term") {
-      state.dataSource = "real";
-    }
-    if (!hasShort && state.exportSource === "short_term") {
-      state.exportSource = "real";
-    }
+    els.editionBadge.textContent = allTime
+      ? (report.edition_tag || "TODOS OS TEMPOS · ACERVO COMPLETO")
+      : `EDIÇÃO ${String(report.month_number).padStart(2, "0")}/${report.year}`;
+    els.personalityPill.textContent = s.personality_tag || "—";
+    els.coverageNote.textContent = allTime
+      ? `${cov.active_days || s.active_days} dias ativos em ${cov.months_count || s.months_count || 0} meses`
+      : `${cov.active_days || s.active_days} de ${cov.days_in_month || 30} dias ativos`;
+    els.monthTitle.textContent = allTime ? "🏆 Todos os Tempos" : report.label;
+    els.personalitySubtitle.textContent = s.personality_subtitle || "";
+
+    // Configura labels da fonte de dados (Histórico Real vs Spotify API)
+    const apiBlock = getSpotifyApiBlock(report);
+    const hasApi = Boolean(apiBlock);
+    els.btnSourceReal.textContent = allTime ? "Acervo Real Completo" : "Histórico Real";
+    els.btnSourceShort.textContent = allTime ? "Top Oficial Spotify (All-Time)" : "Top 4 Semanas (Spotify)";
+    els.btnExportShort.textContent = allTime ? "Top Oficial All-Time" : "Top 4 Semanas";
+    els.btnSourceShort.title = hasApi
+      ? ""
+      : (allTime
+        ? "O Top Oficial All-Time da Spotify API será preenchido automaticamente na próxima sincronização do GitHub Actions."
+        : "Snapshot de 4 semanas disponível para meses sincronizados via Spotify API.");
+    els.btnSourceShort.disabled = !hasApi;
+    els.btnExportShort.disabled = !hasApi;
+    if (!hasApi && state.dataSource === "spotify_api") state.dataSource = "real";
+    if (!hasApi && state.exportSource === "spotify_api") state.exportSource = "real";
+
     els.btnSourceReal.classList.toggle("is-active", state.dataSource === "real");
-    els.btnSourceShort.classList.toggle("is-active", state.dataSource === "short_term");
+    els.btnSourceShort.classList.toggle("is-active", state.dataSource === "spotify_api");
+    els.ctrlExportSource.querySelectorAll("[data-export-source]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.exportSource === state.exportSource);
+    });
 
     const view = getActiveRankings(report);
     const a1 = view.artists[0];
     const t1 = view.tracks[0];
+    const al1 = view.albums[0];
+    const scopeSuffix = allTime ? "DE TODOS OS TEMPOS" : "DO MÊS";
 
     renderSpotlightCard(
       els.spotlightArtist,
-      view.isShortTerm ? "ARTISTA Nº 1 (TOP 4 SEMANAS)" : "ARTISTA Nº 1 DO MÊS",
+      view.isSpotifyApi
+        ? (view.isLongTerm ? "ARTISTA Nº 1 · SPOTIFY ALL-TIME" : "ARTISTA Nº 1 · TOP 4 SEMANAS")
+        : `ARTISTA Nº 1 ${scopeSuffix}`,
       a1 ? a1.name : "—",
       a1
-        ? view.isShortTerm
+        ? view.isSpotifyApi
           ? ((a1.genres && a1.genres.slice(0, 2).join(" · ")) || "Ranking oficial Spotify")
           : `${fmtNum(a1.plays)} reproduções · ${fmtNum(a1.minutes)} min`
         : "Sem registros",
@@ -200,52 +322,79 @@
 
     renderSpotlightCard(
       els.spotlightTrack,
-      view.isShortTerm ? "MÚSICA Nº 1 (TOP 4 SEMANAS)" : "MÚSICA Nº 1 DO MÊS",
+      view.isSpotifyApi
+        ? (view.isLongTerm ? "MÚSICA Nº 1 · SPOTIFY ALL-TIME" : "MÚSICA Nº 1 · TOP 4 SEMANAS")
+        : `MÚSICA Nº 1 ${scopeSuffix}`,
       t1 ? t1.name : "—",
       t1
-        ? view.isShortTerm
-          ? t1.artist_names
+        ? view.isSpotifyApi
+          ? (t1.artist_names || "Ranking oficial Spotify")
           : `${t1.artist_names} · ${fmtNum(t1.plays)} plays`
         : "Sem registros",
       t1 && t1.album && t1.album.image,
       t1 && t1.url
     );
 
+    renderSpotlightCard(
+      els.spotlightAlbum,
+      view.isSpotifyApi
+        ? (view.isLongTerm ? "ÁLBUM Nº 1 · SPOTIFY ALL-TIME" : "ÁLBUM Nº 1 · TOP 4 SEMANAS")
+        : `ÁLBUM Nº 1 ${scopeSuffix}`,
+      al1 ? al1.name : "—",
+      al1
+        ? al1.plays
+          ? `${al1.artist_name} · ${fmtNum(al1.plays)} plays (${fmtNum(al1.minutes)} min)`
+          : `${al1.artist_name} · ${al1.unique_tracks || 1} faixas no Top`
+        : "Sem registros",
+      al1 && al1.image,
+      al1 && al1.url
+    );
+
     // KPIs
     els.kpiMinutes.textContent = fmtNum(s.total_minutes);
     const d = s.delta_vs_prev;
-    if (d && d.minutes_pct !== null) {
+    if (!allTime && d && d.minutes_pct !== null) {
       const sign = d.minutes_pct >= 0 ? "+" : "";
       const cls = d.minutes_pct >= 0 ? "delta-pos" : "delta-neg";
       els.kpiMinutesSub.innerHTML = `${s.total_hours} h · <span class="${cls}">${sign}${d.minutes_pct}% vs. ${escapeHtml(d.prev_label)}</span>`;
     } else {
-      els.kpiMinutesSub.textContent = `${s.total_hours} horas ouvidas no mês`;
+      els.kpiMinutesSub.textContent = allTime
+        ? `${s.total_hours} horas acumuladas (${(s.total_hours / 24).toFixed(1)} dias de música)`
+        : `${s.total_hours} horas ouvidas no mês`;
     }
 
     els.kpiPlays.textContent = fmtNum(s.total_plays);
-    if (d && d.plays_pct !== null) {
+    if (!allTime && d && d.plays_pct !== null) {
       const sign = d.plays_pct >= 0 ? "+" : "";
       const cls = d.plays_pct >= 0 ? "delta-pos" : "delta-neg";
       els.kpiPlaysSub.innerHTML = `${s.avg_minutes_per_active_day} min/dia ativo · <span class="${cls}">${sign}${d.plays_pct}%</span>`;
     } else {
-      els.kpiPlaysSub.textContent = `Média de ${s.avg_minutes_per_active_day} min/dia ativo`;
+      els.kpiPlaysSub.textContent = `Média de ${s.avg_minutes_per_active_day} min/dia ativo · Repeat ${(s.repeat_ratio || 1).toFixed(2)}x`;
     }
 
     els.kpiArtists.textContent = fmtNum(s.unique_artists);
-    els.kpiArtistsSub.textContent = d
-      ? `${fmtNum(d.new_artists_count)} inéditos neste mês · ${fmtNum(s.unique_tracks)} faixas`
-      : `${fmtNum(s.unique_tracks)} faixas · ${fmtNum(s.unique_albums)} álbuns`;
+    els.kpiArtistsSub.textContent = (!allTime && d)
+      ? `${fmtNum(d.new_artists_count)} inéditos · ${fmtNum(s.unique_tracks)} faixas · ${fmtNum(s.unique_albums)} álbuns`
+      : `${fmtNum(s.unique_tracks)} músicas · ${fmtNum(s.unique_albums)} álbuns únicos`;
 
     const pd = s.peak_day || {};
-    els.kpiPeakDay.textContent = pd.day
-      ? `${String(pd.day).padStart(2, "0")}/${String(report.month_number).padStart(2, "0")} (${pd.weekday_label})`
-      : "—";
-    els.kpiPeakDaySub.textContent = pd.plays
-      ? `${fmtNum(pd.plays)} plays · ${fmtNum(pd.minutes)} min`
-      : "—";
+    if (allTime && s.peak_month) {
+      els.kpiPeakLabel.textContent = "Mês recorde do acervo";
+      els.kpiPeakDay.textContent = s.peak_month.short_label || s.peak_month.label;
+      els.kpiPeakDaySub.textContent = `${fmtNum(s.peak_month.minutes)} min · ${fmtNum(s.peak_month.plays)} plays`;
+    } else {
+      els.kpiPeakLabel.textContent = "Dia mais musical";
+      els.kpiPeakDay.textContent = pd.day
+        ? `${String(pd.day).padStart(2, "0")}/${String(pd.month || report.month_number).padStart(2, "0")} (${pd.weekday_label})`
+        : "—";
+      els.kpiPeakDaySub.textContent = pd.plays
+        ? `${fmtNum(pd.plays)} plays · ${fmtNum(pd.minutes)} min`
+        : "—";
+    }
   }
 
   function renderSpotlightCard(cardEl, kicker, title, meta, imgUrl, spotifyUrl) {
+    if (!cardEl) return;
     const mediaBox = cardEl.querySelector(".spotlight-media");
     const bodyBox = cardEl.querySelector(".spotlight-body");
     mediaBox.innerHTML = "";
@@ -273,44 +422,98 @@
     return { text: `▼ ${String(rankDelta).replace("-", "")}`, cls: "down" };
   }
 
-  function renderRankings(report) {
-    const view = getActiveRankings(report);
-    els.rankingsNote.textContent = view.isShortTerm
-      ? "Ranking oficial Top 4 Semanas retornado pela API do Spotify."
-      : "Ordenado por reproduções reais registradas no mês (fuso de Brasília).";
-
-    const tracksLimit = state.tracksExpanded ? 20 : 5;
-    const artistsLimit = state.artistsExpanded ? 20 : 5;
-
-    els.btnToggleTracks.textContent = state.tracksExpanded ? "Recolher Top 5" : "Mostrar Top 20";
-    els.btnToggleTracks.setAttribute("aria-expanded", String(state.tracksExpanded));
-    els.btnToggleArtists.textContent = state.artistsExpanded ? "Recolher Top 5" : "Mostrar Top 20";
-    els.btnToggleArtists.setAttribute("aria-expanded", String(state.artistsExpanded));
-
-    renderRankList(els.topTracksList, view.tracks.slice(0, tracksLimit), "track", view.isShortTerm);
-    renderRankList(els.topArtistsList, view.artists.slice(0, artistsLimit), "artist", view.isShortTerm);
+  function filterAndSortItems(items, kind, isSpotifyApi) {
+    let list = [...(items || [])];
+    const q = (state.rankSearch || "").trim().toLowerCase();
+    if (q) {
+      list = list.filter((item) => {
+        const hay = [
+          item.name,
+          item.artist_names,
+          item.artist_name,
+          item.album && item.album.name,
+          item.top_track_name,
+          (item.genres || []).join(" ")
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+    if (!isSpotifyApi && state.rankSort === "minutes") {
+      list.sort((a, b) => (b.minutes || 0) - (a.minutes || 0) || (b.plays || 0) - (a.plays || 0));
+    }
+    return list;
   }
 
-  function renderRankList(container, items, kind, isShortTerm) {
+  function nextExpandLabel(currentLimit, totalAvailable) {
+    if (totalAvailable <= 5) return "Top 5";
+    if (currentLimit <= 5) return totalAvailable > 20 ? "Mostrar Top 20" : `Mostrar Top ${totalAvailable}`;
+    if (currentLimit <= 20 && totalAvailable > 20) return `Mostrar Top ${Math.min(50, totalAvailable)}`;
+    return "Recolher Top 5";
+  }
+
+  function cycleLimit(currentLimit, totalAvailable) {
+    if (currentLimit <= 5) return Math.min(20, totalAvailable);
+    if (currentLimit <= 20 && totalAvailable > 20) return Math.min(50, totalAvailable);
+    return 5;
+  }
+
+  function renderRankings(report) {
+    const view = getActiveRankings(report);
+    const allTime = isAllTimeReport(report);
+    els.rankingsKicker.textContent = allTime ? "HALL DA FAMA · TODOS OS TEMPOS" : "PARADA MENSAL";
+    els.rankingsNote.textContent = view.isSpotifyApi
+      ? (view.isLongTerm
+        ? "Ranking oficial de Todos os Tempos retornado diretamente pela API do Spotify."
+        : "Ranking oficial Top 4 Semanas retornado pela API do Spotify.")
+      : (state.rankSort === "minutes"
+        ? "Ordenado por minutos ouvidos. Clique em ▶ nas músicas para ouvir prévia de 30s."
+        : "Ordenado por reproduções reais registradas (fuso de Brasília). Clique em ▶ para prévia de 30s.");
+
+    const artistsAll = filterAndSortItems(view.artists, "artist", view.isSpotifyApi);
+    const tracksAll = filterAndSortItems(view.tracks, "track", view.isSpotifyApi);
+    const albumsAll = filterAndSortItems(view.albums, "album", view.isSpotifyApi);
+
+    const hasQuery = Boolean((state.rankSearch || "").trim());
+    const aLimit = hasQuery ? artistsAll.length : state.artistsLimit;
+    const tLimit = hasQuery ? tracksAll.length : state.tracksLimit;
+    const alLimit = hasQuery ? albumsAll.length : state.albumsLimit;
+
+    els.btnToggleArtists.textContent = nextExpandLabel(state.artistsLimit, view.artists.length);
+    els.btnToggleArtists.disabled = view.artists.length <= 5;
+    els.btnToggleTracks.textContent = nextExpandLabel(state.tracksLimit, view.tracks.length);
+    els.btnToggleTracks.disabled = view.tracks.length <= 5;
+    els.btnToggleAlbums.textContent = nextExpandLabel(state.albumsLimit, view.albums.length);
+    els.btnToggleAlbums.disabled = view.albums.length <= 5;
+
+    renderRankList(els.topArtistsList, artistsAll.slice(0, aLimit), "artist", view.isSpotifyApi, allTime);
+    renderRankList(els.topTracksList, tracksAll.slice(0, tLimit), "track", view.isSpotifyApi, allTime);
+    renderRankList(els.topAlbumsList, albumsAll.slice(0, alLimit), "album", view.isSpotifyApi, allTime);
+  }
+
+  function renderRankList(container, items, kind, isSpotifyApi, isAllTime) {
     container.innerHTML = "";
     if (!items.length) {
-      container.innerHTML = `<li class="empty-note">Sem itens para exibir nesta visualização.</li>`;
+      container.innerHTML = `<li class="empty-note">Nenhum item encontrado com este filtro.</li>`;
       return;
     }
-    const maxVal = Math.max(1, ...items.map((x) => (isShortTerm ? 21 - (x.rank || 1) : x.plays || 1)));
+    const metricOf = (x, idx) => {
+      if (isSpotifyApi) return Math.max(1, 51 - (x.rank || idx + 1));
+      return state.rankSort === "minutes" ? (x.minutes || 1) : (x.plays || 1);
+    };
+    const maxVal = Math.max(1, ...items.map((x, idx) => metricOf(x, idx)));
 
     items.forEach((item, idx) => {
       const li = document.createElement("li");
-      li.className = `rank-row${idx === 0 ? " is-top1" : ""}`;
+      li.className = `rank-row${idx === 0 ? " is-top1" : ""}${kind === "track" ? " has-preview" : ""}`;
 
       const posDiv = document.createElement("div");
       posDiv.className = "rank-pos";
       const numSpan = document.createElement("span");
       numSpan.className = "rank-num";
-      numSpan.textContent = `${item.rank || idx + 1}`;
+      numSpan.textContent = `${state.rankSort === "minutes" || state.rankSearch ? idx + 1 : (item.rank || idx + 1)}`;
       posDiv.appendChild(numSpan);
 
-      if (!isShortTerm) {
+      if (!isSpotifyApi && !isAllTime && kind !== "album" && !state.rankSearch && state.rankSort === "plays") {
         const d = formatDeltaBadge(item.rank_delta);
         const dSpan = document.createElement("span");
         dSpan.className = `rank-delta ${d.cls}`;
@@ -318,7 +521,7 @@
         posDiv.appendChild(dSpan);
       }
 
-      const imgUrl = kind === "track" ? item.album && item.album.image : item.image;
+      const imgUrl = kind === "track" ? (item.album && item.album.image) : item.image;
       const coverBox = document.createElement("div");
       coverBox.className = "rank-cover";
       const coverInner = createCoverImage(imgUrl, item.name, item.name);
@@ -339,15 +542,22 @@
 
       const subEl = document.createElement("span");
       subEl.className = "rank-sub";
-      subEl.textContent = kind === "track"
-        ? item.artist_names || ""
-        : (item.genres && item.genres.length ? item.genres.slice(0, 2).join(" · ") : (item.top_track_name ? `Hit: ${item.top_track_name}` : "Artista"));
+      if (kind === "track") {
+        subEl.textContent = item.artist_names || "";
+      } else if (kind === "album") {
+        const hitPart = item.top_track_name ? ` · Hit: ${item.top_track_name}` : "";
+        subEl.textContent = `${item.artist_name || "Artista"}${hitPart}`;
+      } else {
+        subEl.textContent = (item.genres && item.genres.length)
+          ? item.genres.slice(0, 2).join(" · ")
+          : (item.top_track_name ? `Hit: ${item.top_track_name}` : `${item.unique_tracks || 1} faixas`);
+      }
 
       const barTrack = document.createElement("div");
       barTrack.className = "rank-bar-track";
       const barFill = document.createElement("div");
       barFill.className = "rank-bar-fill";
-      const val = isShortTerm ? 21 - (item.rank || idx + 1) : item.plays || 0;
+      const val = metricOf(item, idx);
       barFill.style.width = `${Math.max(8, Math.round((val / maxVal) * 100))}%`;
       barTrack.appendChild(barFill);
 
@@ -355,21 +565,149 @@
 
       const metrics = document.createElement("div");
       metrics.className = "rank-metrics";
-      if (isShortTerm) {
-        metrics.innerHTML = `<strong>#${item.rank || idx + 1}</strong><span>Spotify</span>`;
+      if (isSpotifyApi) {
+        metrics.innerHTML = kind === "album"
+          ? `<strong>${item.unique_tracks || 1} faixas</strong><span>Top Spotify</span>`
+          : `<strong>#${item.rank || idx + 1}</strong><span>Spotify</span>`;
+      } else if (state.rankSort === "minutes") {
+        metrics.innerHTML = `<strong>${fmtNum(item.minutes)} min</strong><span>${fmtNum(item.plays)}x</span>`;
       } else {
         metrics.innerHTML = `<strong>${fmtNum(item.plays)}x</strong><span>${fmtNum(item.minutes)} min</span>`;
       }
 
       li.append(posDiv, coverBox, info, metrics);
+
+      if (kind === "track") {
+        const trackKey = `${item.name}::${item.artist_names || ""}`;
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = `rank-play-btn${state.audioTrackKey === trackKey ? " is-playing" : ""}`;
+        playBtn.title = "Ouvir prévia de 30 segundos";
+        playBtn.setAttribute("aria-label", `Ouvir prévia de ${item.name}`);
+        playBtn.textContent = state.audioTrackKey === trackKey && state.audio && !state.audio.paused ? "❚❚" : "▶";
+        playBtn.addEventListener("click", () => toggleTrackPreview(item, playBtn));
+        li.appendChild(playBtn);
+      }
+
       container.appendChild(li);
     });
   }
 
+  // Prévia de 30 segundos via Deezer JSONP (sem chave de API)
+  function lookupDeezerPreview(trackName, artistName) {
+    return new Promise((resolve) => {
+      const cbName = `__dzCb_${Date.now()}_${Math.floor(Math.random() * 1e6)}`;
+      const script = document.createElement("script");
+      const timer = setTimeout(() => {
+        cleanup();
+        resolve(null);
+      }, 6500);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.remove();
+      }
+
+      window[cbName] = (payload) => {
+        cleanup();
+        const item = payload && payload.data && payload.data.find((d) => d.preview);
+        resolve(item ? item.preview : null);
+      };
+
+      const primaryArtist = String(artistName || "").split(",")[0].trim();
+      const q = encodeURIComponent(`${trackName} ${primaryArtist}`.trim());
+      script.src = `https://api.deezer.com/search?q=${q}&limit=5&output=jsonp&callback=${cbName}`;
+      script.onerror = () => {
+        cleanup();
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function updateAudioPlayButtons() {
+    document.querySelectorAll(".rank-play-btn").forEach((b) => {
+      b.classList.remove("is-playing");
+      b.textContent = "▶";
+    });
+    if (els.btnAudioToggle && state.audio) {
+      els.btnAudioToggle.textContent = state.audio.paused ? "Tocar" : "Pausar";
+    }
+  }
+
+  function stopAudioPreview() {
+    if (state.audio) {
+      state.audio.pause();
+      state.audio = null;
+    }
+    state.audioTrackKey = null;
+    if (els.previewAudioBar) els.previewAudioBar.hidden = true;
+    updateAudioPlayButtons();
+  }
+
+  async function toggleTrackPreview(track, btnEl) {
+    const trackKey = `${track.name}::${track.artist_names || ""}`;
+    if (state.audio && state.audioTrackKey === trackKey) {
+      if (state.audio.paused) {
+        state.audio.play().catch(() => {});
+        btnEl.textContent = "❚❚";
+        btnEl.classList.add("is-playing");
+      } else {
+        state.audio.pause();
+        btnEl.textContent = "▶";
+      }
+      if (els.btnAudioToggle) els.btnAudioToggle.textContent = state.audio.paused ? "Tocar" : "Pausar";
+      return;
+    }
+
+    stopAudioPreview();
+    btnEl.textContent = "…";
+    const previewUrl = await lookupDeezerPreview(track.name, track.artist_names);
+    if (!previewUrl) {
+      btnEl.textContent = "▶";
+      setStatusBanner(`Prévia de 30s não disponível para "${track.name}" — abra diretamente no Spotify.`);
+      setTimeout(() => setStatusBanner(""), 4200);
+      return;
+    }
+
+    const audio = new Audio(previewUrl);
+    audio.volume = 0.78;
+    state.audio = audio;
+    state.audioTrackKey = trackKey;
+
+    if (els.previewAudioBar) {
+      els.previewAudioBar.hidden = false;
+      els.previewAudioTitle.textContent = track.name;
+      els.previewAudioArtist.textContent = track.artist_names || "";
+      els.previewAudioCover.innerHTML = "";
+      const cov = createCoverImage(track.album && track.album.image, track.name, track.name);
+      while (cov.firstChild) els.previewAudioCover.appendChild(cov.firstChild);
+      els.btnAudioToggle.textContent = "Pausar";
+    }
+
+    btnEl.textContent = "❚❚";
+    btnEl.classList.add("is-playing");
+
+    audio.addEventListener("ended", () => {
+      btnEl.textContent = "▶";
+      btnEl.classList.remove("is-playing");
+      if (els.btnAudioToggle) els.btnAudioToggle.textContent = "Tocar";
+    });
+    audio.play().catch(() => {
+      btnEl.textContent = "▶";
+    });
+  }
+
   function renderCuradoria(report) {
+    const allTime = isAllTimeReport(report);
+    els.curadoriaKicker.textContent = allTime ? "MARCOS DO ACERVO COMPLETO" : "RECORTES DO MÊS";
+
     // Obsession
     const obs = report.obsession || {};
-    els.obsessionBadge.textContent = obs.plays ? `${obs.plays} plays no mês` : "—";
+    els.obsessionBadge.textContent = obs.plays
+      ? `${fmtNum(obs.plays)} plays ${allTime ? "no acervo" : "no mês"}`
+      : "—";
     els.obsessionContent.innerHTML = "";
     const obsCover = document.createElement("div");
     obsCover.className = "obsession-cover";
@@ -382,12 +720,12 @@
     obsInfo.innerHTML = `
       <h4>${escapeHtml(obs.name || "—")}</h4>
       <p>${escapeHtml(obs.artist_names || "—")} · ${escapeHtml(obs.album_name || "")}</p>
-      <span class="obsession-stat">Recorde: ${fmtNum(obs.max_day_plays || 0)} plays em ${escapeHtml(peakDateBr)}</span>
+      <span class="obsession-stat">Recorde: ${fmtNum(obs.max_day_plays || 0)} plays em ${escapeHtml(peakDateBr)} (${fmtNum(obs.minutes || 0)} min no total)</span>
     `;
     els.obsessionContent.append(obsCover, obsInfo);
 
     // Genres or profile fallback
-    els.repeatBadge.textContent = `Repeat ${report.summary.repeat_ratio.toFixed(2)}x`;
+    els.repeatBadge.textContent = `Repeat ${(report.summary.repeat_ratio || 1).toFixed(2)}x`;
     const genres = report.top_genres || [];
     els.genresBody.innerHTML = "";
     if (genres.length > 0) {
@@ -406,15 +744,15 @@
       const s = report.summary;
       els.genresBody.innerHTML = `
         <p class="empty-note">
-          Os gêneros detalhados da Spotify API são acumulados nas execuções automáticas a partir de agora.
-          Neste mês, você girou <strong>${fmtNum(s.unique_albums)} álbuns</strong>,
+          Os gêneros detalhados da Spotify API são acumulados nas execuções automáticas.
+          Neste período, você girou <strong>${fmtNum(s.unique_albums)} álbuns</strong>,
           <strong>${fmtNum(s.unique_tracks)} faixas</strong> e manteve índice de repetição de
-          <strong>${s.repeat_ratio.toFixed(2)}x por música</strong>.
+          <strong>${(s.repeat_ratio || 1).toFixed(2)}x por música</strong>.
         </p>
       `;
     }
 
-    // Top Albums
+    // Vitrine Top Álbuns
     const albums = (report.top_albums || []).slice(0, 6);
     els.albumsCountBadge.textContent = `${fmtNum(report.summary.unique_albums)} no total`;
     els.topAlbumsGrid.innerHTML = "";
@@ -437,45 +775,76 @@
       els.topAlbumsGrid.appendChild(card);
     });
 
-    // New Discoveries
-    const discoveries = report.new_discoveries || [];
+    // Descobertas ou Campeões de cada Mês (em All-Time)
     els.discoveriesGrid.innerHTML = "";
-    if (!discoveries.length) {
-      els.discoveriesBadge.textContent = "Mês inicial do acervo";
-      els.discoveriesGrid.innerHTML = `<p class="empty-note span-2">Agosto de 2026 é o marco inicial do seu arquivo; descobertas inéditas passam a ser comparadas a partir de setembro.</p>`;
-    } else {
-      els.discoveriesBadge.textContent = `${report.summary.delta_vs_prev ? report.summary.delta_vs_prev.new_artists_count : discoveries.length} inéditos`;
-      discoveries.forEach((d) => {
-        const card = document.createElement(d.url ? "a" : "div");
+    if (allTime) {
+      els.discoveriesTitle.textContent = "👑 Campeões mês a mês";
+      const months = [...((state.index && state.index.months) || [])];
+      els.discoveriesBadge.textContent = `${months.length} edições mensais`;
+      months.forEach((m) => {
+        const card = document.createElement("button");
+        card.type = "button";
         card.className = "discovery-card";
-        if (d.url) {
-          card.href = d.url;
-          card.target = "_blank";
-          card.rel = "noopener noreferrer";
-        }
+        card.style.textAlign = "left";
+        card.style.cursor = "pointer";
         const av = document.createElement("div");
         av.className = "discovery-avatar";
-        const ai = createCoverImage(d.image, d.name, d.name);
+        const ai = createCoverImage(m.top_artist && m.top_artist.image, m.label, (m.top_artist && m.top_artist.name) || m.label);
         while (ai.firstChild) av.appendChild(ai.firstChild);
 
         const info = document.createElement("div");
         info.className = "discovery-info";
         info.innerHTML = `
-          <span class="discovery-name" title="${escapeHtml(d.name)}">${escapeHtml(d.name)}</span>
-          <span class="discovery-plays">${fmtNum(d.plays)} plays · ${fmtNum(d.minutes)} min</span>
+          <span class="discovery-name">${escapeHtml(m.label)} · ${escapeHtml((m.top_artist && m.top_artist.name) || "—")}</span>
+          <span class="discovery-plays">${fmtNum(m.total_plays)} plays · ${m.total_hours}h · Hit: ${escapeHtml((m.top_track && m.top_track.name) || "—")}</span>
         `;
         card.append(av, info);
+        card.addEventListener("click", () => selectMonth(m.month));
         els.discoveriesGrid.appendChild(card);
       });
+    } else {
+      els.discoveriesTitle.textContent = "Descobertas do mês";
+      const discoveries = report.new_discoveries || [];
+      if (!discoveries.length) {
+        els.discoveriesBadge.textContent = "Mês inicial do acervo";
+        els.discoveriesGrid.innerHTML = `<p class="empty-note span-2">Agosto de 2026 é o marco inicial do seu arquivo; descobertas inéditas passam a ser comparadas a partir de setembro.</p>`;
+      } else {
+        els.discoveriesBadge.textContent = `${report.summary.delta_vs_prev ? report.summary.delta_vs_prev.new_artists_count : discoveries.length} inéditos`;
+        discoveries.forEach((d) => {
+          const card = document.createElement(d.url ? "a" : "div");
+          card.className = "discovery-card";
+          if (d.url) {
+            card.href = d.url;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+          }
+          const av = document.createElement("div");
+          av.className = "discovery-avatar";
+          const ai = createCoverImage(d.image, d.name, d.name);
+          while (ai.firstChild) av.appendChild(ai.firstChild);
+
+          const info = document.createElement("div");
+          info.className = "discovery-info";
+          info.innerHTML = `
+            <span class="discovery-name" title="${escapeHtml(d.name)}">${escapeHtml(d.name)}</span>
+            <span class="discovery-plays">${fmtNum(d.plays)} plays · ${fmtNum(d.minutes)} min</span>
+          `;
+          card.append(av, info);
+          els.discoveriesGrid.appendChild(card);
+        });
+      }
     }
   }
 
   function renderRhythm(report) {
-    // 24h SVG chart
+    const pal = getUiPalette();
+    const allTime = isAllTimeReport(report);
+
+    // 1. Gráfico 24h SVG
     const hourly = report.hourly_distribution || new Array(24).fill(0);
     const maxH = Math.max(1, ...hourly);
     const peakHour = report.summary.peak_hour || { hour: 0, label: "00h", plays: 0 };
-    els.peakHourBadge.textContent = `Pico ${peakHour.label} (${peakHour.plays} plays)`;
+    els.peakHourBadge.textContent = `Pico ${peakHour.label} (${fmtNum(peakHour.plays)} plays)`;
 
     const svgW = 640;
     const svgH = 210;
@@ -492,13 +861,13 @@
         const bh = Math.max(4, Math.round((val / maxH) * plotH));
         const x = (padL + h * slotW + 2.5).toFixed(1);
         const y = plotTop + plotH - bh;
-        const fill = h === peakHour.hour ? "#E89B3C" : "#1ED760";
+        const fill = h === peakHour.hour ? pal.barAmber : pal.barAccent;
         const lbl = h % 3 === 0 || h === peakHour.hour
-          ? `<text x="${(Number(x) + barW / 2).toFixed(1)}" y="${svgH - 12}" text-anchor="middle" fill="${h === peakHour.hour ? "#E89B3C" : "#A6ADA8"}" font-family="JetBrains Mono, monospace" font-size="11">${String(h).padStart(2, "0")}h</text>`
+          ? `<text x="${(Number(x) + barW / 2).toFixed(1)}" y="${svgH - 12}" text-anchor="middle" fill="${h === peakHour.hour ? pal.barAmber : pal.muted}" font-family="JetBrains Mono, monospace" font-size="11">${String(h).padStart(2, "0")}h</text>`
           : "";
         return `
           <g>
-            <title>${String(h).padStart(2, "0")}h: ${val} reproduções</title>
+            <title>${String(h).padStart(2, "0")}h: ${fmtNum(val)} reproduções</title>
             <rect x="${x}" y="${y}" width="${barW.toFixed(1)}" height="${bh}" rx="3" fill="${fill}" opacity="${val === 0 ? 0.22 : 0.92}"></rect>
             ${lbl}
           </g>
@@ -508,60 +877,122 @@
 
     els.hourlyChartWrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Gráfico de reproduções por hora do dia">${barsSvg}</svg>`;
 
-    // Periods
+    // Periods chips
     els.periodsRow.innerHTML = "";
     ["madrugada", "manha", "tarde", "noite"].forEach((pk) => {
       const p = report.summary.periods[pk];
+      if (!p) return;
       const div = document.createElement("div");
       div.className = `period-chip${pk === report.summary.dominant_period ? " is-dominant" : ""}`;
       div.innerHTML = `<strong>${escapeHtml(p.label)}</strong><span>${p.pct}%</span>`;
       els.periodsRow.appendChild(div);
     });
 
-    // Daily Calendar
-    els.streakBadge.textContent = `Sequência ${report.summary.longest_streak_days}d`;
-    const cal = report.daily_calendar || [];
-    const maxDayPlays = Math.max(1, ...cal.map((c) => c.plays));
-    els.calendarGrid.innerHTML = "";
+    // 2. Gráfico Dias da Semana (Seg–Dom)
+    const weekdays = report.weekday_distribution || [];
+    if (weekdays.length && els.weekdayChartWrap) {
+      const maxWd = Math.max(1, ...weekdays.map((w) => w.plays || 0));
+      const bestWd = weekdays.reduce((best, cur) => ((cur.plays || 0) > (best.plays || 0) ? cur : best), weekdays[0]);
+      els.peakWeekdayBadge.textContent = `Forte: ${bestWd.label} (${fmtNum(bestWd.plays)} plays)`;
+      els.weekdayNote.textContent = `${bestWd.label} concentra ${fmtNum(bestWd.minutes)} min (${fmtNum(bestWd.plays)} reproduções) neste período.`;
 
-    if (cal.length > 0) {
-      const leadingEmpty = cal[0].weekday || 0;
-      for (let i = 0; i < leadingEmpty; i++) {
-        const empty = document.createElement("div");
-        empty.className = "cal-empty";
-        els.calendarGrid.appendChild(empty);
-      }
+      const wSvgW = 560;
+      const wSvgH = 210;
+      const wSlot = wSvgW / 7;
+      const wBarW = 46;
+      const wTop = 30;
+      const wPlotH = 132;
+      const wdSvg = weekdays
+        .map((w, i) => {
+          const cx = i * wSlot + wSlot / 2;
+          const bh = Math.max(8, Math.round(((w.plays || 0) / maxWd) * wPlotH));
+          const by = wTop + wPlotH - bh;
+          const isBest = w.key === bestWd.key;
+          const fill = isBest ? pal.barAmber : pal.barAccent;
+          return `
+            <g>
+              <title>${w.label}: ${fmtNum(w.plays)} plays (${fmtNum(w.minutes)} min)</title>
+              <rect x="${(cx - wBarW / 2).toFixed(1)}" y="${by}" width="${wBarW}" height="${bh}" rx="8" fill="${fill}" opacity="${isBest ? 1 : 0.82}"></rect>
+              <text x="${cx.toFixed(1)}" y="${by - 8}" text-anchor="middle" fill="${isBest ? pal.barAmber : pal.ink}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">${fmtNum(w.plays)}</text>
+              <text x="${cx.toFixed(1)}" y="${wSvgH - 18}" text-anchor="middle" fill="${isBest ? pal.ink : pal.muted}" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="${isBest ? "700" : "500"}">${escapeHtml(w.label)}</text>
+            </g>
+          `;
+        })
+        .join("");
+      els.weekdayChartWrap.innerHTML = `<svg viewBox="0 0 ${wSvgW} ${wSvgH}" role="img" aria-label="Reproduções por dia da semana">${wdSvg}</svg>`;
     }
 
-    const defaultDay = state.selectedDay || (report.summary.peak_day && report.summary.peak_day.day) || (cal[0] && cal[0].day);
-    cal.forEach((dayObj) => {
-      const ratio = dayObj.plays / maxDayPlays;
-      let lvl = 0;
-      if (dayObj.plays > 0) {
-        if (ratio >= 0.78) lvl = 4;
-        else if (ratio >= 0.52) lvl = 3;
-        else if (ratio >= 0.26) lvl = 2;
-        else lvl = 1;
-      }
+    // 3. Calendário Diário (ou Mapa de Meses quando em Todos os Tempos)
+    els.streakBadge.textContent = `Sequência ${report.summary.longest_streak_days || 0}d`;
+    els.calendarGrid.innerHTML = "";
 
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `cal-day lvl-${lvl}${dayObj.day === defaultDay ? " is-selected" : ""}`;
-      btn.title = `${dayObj.day}/${report.month_number}: ${dayObj.plays} plays`;
-      btn.innerHTML = `<span class="cal-day-num">${dayObj.day}</span><span class="cal-day-plays">${dayObj.plays || "·"}</span>`;
-      btn.addEventListener("click", () => {
-        state.selectedDay = dayObj.day;
-        els.calendarGrid.querySelectorAll(".cal-day").forEach((b) => b.classList.remove("is-selected"));
-        btn.classList.add("is-selected");
-        updateCalendarInspector(dayObj, report.month_number);
+    if (allTime) {
+      els.calendarTitle.textContent = "Resumo de todos os meses arquivados";
+      els.calendarWeekdays.hidden = true;
+      els.calendarGrid.className = "alltime-months-grid";
+      const months = [...((state.index && state.index.months) || [])].reverse();
+      months.forEach((m) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "alltime-month-tile";
+        tile.innerHTML = `
+          <strong>${escapeHtml(m.label)}</strong>
+          <span>${fmtNum(m.total_minutes)} min · ${fmtNum(m.total_plays)} plays</span>
+          <small>👑 ${escapeHtml((m.top_artist && m.top_artist.name) || "—")} · ${m.active_days} dias ativos</small>
+        `;
+        tile.addEventListener("click", () => selectMonth(m.month));
+        els.calendarGrid.appendChild(tile);
       });
-      els.calendarGrid.appendChild(btn);
-      if (dayObj.day === defaultDay) {
-        updateCalendarInspector(dayObj, report.month_number);
-      }
-    });
+      const pd = report.summary.peak_day || {};
+      els.calendarInspector.innerHTML = pd.date
+        ? `Recorde absoluto em um único dia: <strong>${pd.date.split("-").reverse().join("/")} (${escapeHtml(pd.weekday_label)})</strong> com <strong>${fmtNum(pd.plays)} plays (${fmtNum(pd.minutes)} min)</strong> · Mais tocada: <strong>${escapeHtml(pd.top_track || "—")}</strong>`
+        : "Clique em qualquer mês acima para abrir o calendário diário completo.";
+    } else {
+      els.calendarTitle.textContent = "Calendário do mês";
+      els.calendarWeekdays.hidden = false;
+      els.calendarGrid.className = "calendar-grid";
+      const cal = report.daily_calendar || [];
+      const maxDayPlays = Math.max(1, ...cal.map((c) => c.plays));
 
-    // Multi-month evolution
+      if (cal.length > 0) {
+        const leadingEmpty = cal[0].weekday || 0;
+        for (let i = 0; i < leadingEmpty; i++) {
+          const empty = document.createElement("div");
+          empty.className = "cal-empty";
+          els.calendarGrid.appendChild(empty);
+        }
+      }
+
+      const defaultDay = state.selectedDay || (report.summary.peak_day && report.summary.peak_day.day) || (cal[0] && cal[0].day);
+      cal.forEach((dayObj) => {
+        const ratio = dayObj.plays / maxDayPlays;
+        let lvl = 0;
+        if (dayObj.plays > 0) {
+          if (ratio >= 0.78) lvl = 4;
+          else if (ratio >= 0.52) lvl = 3;
+          else if (ratio >= 0.26) lvl = 2;
+          else lvl = 1;
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cal-day lvl-${lvl}${dayObj.day === defaultDay ? " is-selected" : ""}`;
+        btn.title = `${dayObj.day}/${report.month_number}: ${dayObj.plays} plays`;
+        btn.innerHTML = `<span class="cal-day-num">${dayObj.day}</span><span class="cal-day-plays">${dayObj.plays || "·"}</span>`;
+        btn.addEventListener("click", () => {
+          state.selectedDay = dayObj.day;
+          els.calendarGrid.querySelectorAll(".cal-day").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          updateCalendarInspector(dayObj, report.month_number);
+        });
+        els.calendarGrid.appendChild(btn);
+        if (dayObj.day === defaultDay) {
+          updateCalendarInspector(dayObj, report.month_number);
+        }
+      });
+    }
+
+    // 4. Multi-month evolution
     renderEvolutionChart();
   }
 
@@ -576,6 +1007,7 @@
   }
 
   function renderEvolutionChart() {
+    const pal = getUiPalette();
     const months = [...((state.index && state.index.months) || [])].reverse();
     if (!months.length) {
       els.evolutionChartWrap.innerHTML = "";
@@ -594,15 +1026,15 @@
         const cx = idx * slotW + slotW / 2;
         const bh = Math.max(14, Math.round((m.total_minutes / maxMin) * plotH));
         const by = plotTop + plotH - bh;
-        const isCurrent = m.month === state.currentMonthKey;
-        const fill = isCurrent ? "#1ED760" : "#2D4235";
+        const isCurrent = m.month === state.currentMonthKey || state.currentMonthKey === "all_time";
+        const fill = isCurrent ? pal.barAccent : pal.barIdle;
         return `
           <g class="evo-bar" data-month="${m.month}" style="cursor:pointer">
             <title>${m.label}: ${fmtNum(m.total_minutes)} min (${fmtNum(m.total_plays)} plays)</title>
             <rect x="${(cx - barW / 2).toFixed(1)}" y="${by}" width="${barW.toFixed(1)}" height="${bh}" rx="8" fill="${fill}"></rect>
-            <text x="${cx.toFixed(1)}" y="${by - 8}" text-anchor="middle" fill="${isCurrent ? "#1ED760" : "#F4F1EA"}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">${fmtNum(m.total_minutes)}m</text>
-            <text x="${cx.toFixed(1)}" y="${svgH - 22}" text-anchor="middle" fill="${isCurrent ? "#F4F1EA" : "#A6ADA8"}" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="${isCurrent ? "700" : "500"}">${escapeHtml(m.short_label)}</text>
-            <text x="${cx.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="#A6ADA8" font-family="JetBrains Mono, monospace" font-size="10">${fmtNum(m.total_plays)} plays</text>
+            <text x="${cx.toFixed(1)}" y="${by - 8}" text-anchor="middle" fill="${isCurrent ? pal.barAccent : pal.ink}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">${fmtNum(m.total_minutes)}m</text>
+            <text x="${cx.toFixed(1)}" y="${svgH - 22}" text-anchor="middle" fill="${isCurrent ? pal.ink : pal.muted}" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="${isCurrent ? "700" : "500"}">${escapeHtml(m.short_label)}</text>
+            <text x="${cx.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="${pal.muted}" font-family="JetBrains Mono, monospace" font-size="10">${fmtNum(m.total_plays)} plays</text>
           </g>
         `;
       })
@@ -623,6 +1055,7 @@
       theme: state.exportTheme,
       dataSource: state.exportSource,
       handle: state.handle,
+      customQuote: state.customQuote,
       showMetrics: state.showMetrics,
       badgeRightText: isCarousel ? slide.title : null
     };
@@ -630,7 +1063,6 @@
 
   function syncExportControlsUI() {
     const isCarousel = state.exportFormat === "carousel";
-    const isPlaylist = state.exportFormat === "playlist";
     els.groupCarouselRatio.hidden = !isCarousel;
     els.groupCardMode.hidden = isCarousel;
     els.carouselStrip.hidden = !isCarousel;
@@ -646,9 +1078,10 @@
       dims = "1080 × 1080 px · Capa Playlist 1:1";
       downloadLabel = "Baixar Capa Playlist (1080×1080)";
     }
-    els.previewMeta.textContent = isCarousel ? `${dims} · Slide ${state.carouselSlideIdx + 1}/5` : dims;
+    const totalSlides = (window.SpotifyExporter && window.SpotifyExporter.CAROUSEL_SLIDES.length) || 6;
+    els.previewMeta.textContent = isCarousel ? `${dims} · Slide ${state.carouselSlideIdx + 1}/${totalSlides}` : dims;
     els.btnDownloadMain.textContent = isCarousel
-      ? "Baixar Carrossel Completo (.zip)"
+      ? `Baixar Carrossel Completo (${totalSlides} PNGs .zip)`
       : downloadLabel;
   }
 
@@ -660,7 +1093,8 @@
     els.previewStatus.textContent = "Renderizando capas...";
     try {
       const opts = getExportOptions();
-      await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, state.currentReport, opts);
+      const exportRep = buildExportReport(state.currentReport);
+      await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, exportRep, opts);
       if (token === state.renderToken) {
         els.previewStatus.textContent = "Pronto em 1080px";
       }
@@ -689,7 +1123,7 @@
     els.exportFeedback.textContent = "";
 
     try {
-      const report = state.currentReport;
+      const report = buildExportReport(state.currentReport);
       if (state.exportFormat === "carousel") {
         const slides = window.SpotifyExporter.CAROUSEL_SLIDES;
         const offscreen = document.createElement("canvas");
@@ -703,6 +1137,7 @@
             theme: state.exportTheme,
             dataSource: state.exportSource,
             handle: state.handle,
+            customQuote: state.customQuote,
             showMetrics: state.showMetrics,
             badgeRightText: slide.title
           });
@@ -714,7 +1149,7 @@
         }
         const zipBlob = await window.SpotifyExporter.buildZipBlob(entries);
         triggerDownload(zipBlob, `spotify-carrossel-${report.month}-${state.carouselRatio}.zip`);
-        els.exportFeedback.textContent = "Carrossel (.zip com 5 PNGs em 1080px) baixado com sucesso.";
+        els.exportFeedback.textContent = `Carrossel (.zip com ${slides.length} PNGs em 1080px) baixado com sucesso.`;
       } else {
         const opts = getExportOptions();
         await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, report, opts);
@@ -737,13 +1172,66 @@
     if (!state.currentReport) return;
     try {
       const opts = getExportOptions();
-      await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, state.currentReport, opts);
+      const report = buildExportReport(state.currentReport);
+      await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, report, opts);
       const blob = await window.SpotifyExporter.canvasToBlob(els.previewCanvas);
       const slide = window.SpotifyExporter.CAROUSEL_SLIDES[state.carouselSlideIdx];
-      triggerDownload(blob, `spotify-${state.currentReport.month}-${slide.label}-${opts.format}.png`);
+      triggerDownload(blob, `spotify-${report.month}-${slide.label}-${opts.format}.png`);
       els.exportFeedback.textContent = `Slide ${state.carouselSlideIdx + 1} baixado em PNG.`;
     } catch (err) {
       els.exportFeedback.textContent = `Erro ao baixar slide: ${err.message}`;
+    }
+  }
+
+  async function handleCopyImage() {
+    if (!state.currentReport) return;
+    try {
+      const opts = getExportOptions();
+      const report = buildExportReport(state.currentReport);
+      await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, report, opts);
+      const blob = await window.SpotifyExporter.canvasToBlob(els.previewCanvas);
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        els.exportFeedback.textContent = "Imagem PNG copiada! Cole diretamente nos Stories, WhatsApp ou Instagram.";
+      } else {
+        triggerDownload(blob, `spotify-${report.month}-${opts.mode}-${opts.format}.png`);
+        els.exportFeedback.textContent = "Seu navegador não permite copiar imagem direta — fizemos o download do PNG.";
+      }
+    } catch (err) {
+      els.exportFeedback.textContent = `Não foi possível copiar a imagem: ${err.message}`;
+    }
+  }
+
+  async function handleCopyCaption() {
+    if (!state.currentReport) return;
+    const rep = buildExportReport(state.currentReport);
+    const s = rep.summary || {};
+    const allTime = isAllTimeReport(rep);
+    const topArtists = (rep.top_artists || []).slice(0, 3).map((a, i) => `${i + 1}. ${a.name}`).join(" · ");
+    const topTracks = (rep.top_tracks || []).slice(0, 3).map((t, i) => `${i + 1}. ${t.name} (${t.artist_names})`).join("\n");
+    const al1 = (rep.top_albums || [])[0];
+    const header = allTime
+      ? `🏆 Minha Retrospectiva Spotify · TODOS OS TEMPOS`
+      : `🎧 Minha Máquina do Tempo Spotify · ${rep.label}`;
+    const caption = [
+      header,
+      `⏱️ ${fmtNum(s.total_minutes)} min (${s.total_hours}h) · ${fmtNum(s.total_plays)} reproduções · ${fmtNum(s.unique_artists)} artistas`,
+      ``,
+      `👑 Top 3 Artistas: ${topArtists || "—"}`,
+      `💿 Álbum #1: ${al1 ? `${al1.name} — ${al1.artist_name}` : "—"}`,
+      ``,
+      `🎵 Top 3 Músicas:`,
+      topTracks || "—",
+      ``,
+      state.customQuote ? `“${state.customQuote}”` : `✨ Perfil sonoro: ${s.personality_tag || "Spotify"}`,
+      `Feito na Máquina do Tempo · ${(state.handle || "@Antuness.matheus").trim()} #Spotify #MaquinaDoTempo #RetrospectivaSpotify`
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(caption);
+      els.exportFeedback.textContent = "Legenda pronta copiada! Só colar no post do Instagram.";
+    } catch (_) {
+      els.exportFeedback.textContent = "Não foi possível copiar automaticamente — verifique permissões da área de transferência.";
     }
   }
 
@@ -751,20 +1239,21 @@
     if (!state.currentReport) return;
     try {
       const opts = getExportOptions();
-      await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, state.currentReport, opts);
+      const report = buildExportReport(state.currentReport);
+      await window.SpotifyExporter.renderInstagramCanvas(els.previewCanvas, report, opts);
       const blob = await window.SpotifyExporter.canvasToBlob(els.previewCanvas);
-      const file = new File([blob], `spotify-${state.currentReport.month}-${opts.mode}.png`, {
+      const file = new File([blob], `spotify-${report.month}-${opts.mode}.png`, {
         type: "image/png"
       });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: `Minha Máquina do Tempo · ${state.currentReport.label}`,
-          text: `Retrospectiva Spotify de ${state.currentReport.label}`
+          title: `Minha Máquina do Tempo · ${report.label}`,
+          text: `Retrospectiva Spotify · ${report.label}`
         });
         els.exportFeedback.textContent = "Compartilhamento iniciado.";
       } else {
-        triggerDownload(blob, `spotify-${state.currentReport.month}-${opts.mode}-${opts.format}.png`);
+        triggerDownload(blob, `spotify-${report.month}-${opts.mode}-${opts.format}.png`);
         els.exportFeedback.textContent =
           "Seu navegador atual não suporta envio direto de arquivo via Share API — baixamos o PNG para você postar no Instagram.";
       }
@@ -779,6 +1268,7 @@
     if (!report || !els.labDominantPeriodBadge) return;
     const s = report.summary || {};
     const d = s.delta_vs_prev || {};
+    const allTime = isAllTimeReport(report);
 
     // 1. Radar de Vibe & Turnos
     const periodMap = {
@@ -822,41 +1312,63 @@
       els.labExplorationScore.textContent = "Exploratório";
     }
 
-    // 2. Comparativo vs Mês Anterior
-    els.labDeltaRef.textContent = d.prev_label ? `vs. ${d.prev_label}` : "vs. Mês Anterior";
-    if (d.minutes_diff !== null && d.minutes_diff !== undefined) {
-      const minSign = d.minutes_diff >= 0 ? "+" : "";
-      const minPctSign = d.minutes_pct >= 0 ? "+" : "";
-      const cls = d.minutes_diff >= 0 ? "delta-pos" : "delta-neg";
-      els.labDeltaMinVal.textContent = `${minSign}${fmtNum(d.minutes_diff)} min`;
-      els.labDeltaMinPct.className = `delta-pill ${cls}`;
-      els.labDeltaMinPct.textContent = `${minPctSign}${d.minutes_pct}%`;
-    } else {
-      els.labDeltaMinVal.textContent = "Sem histórico anterior";
-      els.labDeltaMinPct.className = "delta-pill";
-      els.labDeltaMinPct.textContent = "—";
-    }
+    // 2. Comparativo vs Mês Anterior (ou Recordes do Acervo em All-Time)
+    if (allTime) {
+      els.labDeltaTitle.textContent = "Recordes Históricos do Acervo";
+      els.labDeltaRef.textContent = `${s.months_count || 0} meses somados`;
+      els.labDeltaMinLabel.textContent = "Mês Recorde";
+      els.labDeltaMinVal.textContent = s.peak_month ? s.peak_month.short_label : "—";
+      els.labDeltaMinPct.className = "delta-pill delta-pos";
+      els.labDeltaMinPct.textContent = s.peak_month ? `${fmtNum(s.peak_month.minutes)} min` : "—";
 
-    if (d.plays_diff !== null && d.plays_diff !== undefined) {
-      const playSign = d.plays_diff >= 0 ? "+" : "";
-      const playPctSign = d.plays_pct >= 0 ? "+" : "";
-      const cls = d.plays_diff >= 0 ? "delta-pos" : "delta-neg";
-      els.labDeltaPlaysVal.textContent = `${playSign}${fmtNum(d.plays_diff)} plays`;
-      els.labDeltaPlaysPct.className = `delta-pill ${cls}`;
-      els.labDeltaPlaysPct.textContent = `${playPctSign}${d.plays_pct}%`;
-    } else {
-      els.labDeltaPlaysVal.textContent = "Sem histórico anterior";
-      els.labDeltaPlaysPct.className = "delta-pill";
-      els.labDeltaPlaysPct.textContent = "—";
-    }
+      els.labDeltaPlaysLabel.textContent = "Maior Sequência";
+      els.labDeltaPlaysVal.textContent = `${s.longest_streak_days || 0} dias seguidos`;
+      els.labDeltaPlaysPct.className = "delta-pill delta-pos";
+      els.labDeltaPlaysPct.textContent = `${s.active_days || 0} ativos`;
 
-    els.labNewArtistsText.textContent = d.new_artists_count
-      ? `${fmtNum(d.new_artists_count)} artistas ouvidos pela 1ª vez neste mês`
-      : "Catálogo consolidado";
+      els.labInsight1Title.textContent = "Catálogo Completo Explorado:";
+      els.labNewArtistsText.textContent = `${fmtNum(s.unique_artists)} artistas, ${fmtNum(s.unique_tracks)} faixas e ${fmtNum(s.unique_albums)} álbuns diferentes`;
+    } else {
+      els.labDeltaTitle.textContent = "Comparativo vs Mês Anterior";
+      els.labDeltaRef.textContent = d.prev_label ? `vs. ${d.prev_label}` : "vs. Mês Anterior";
+      els.labDeltaMinLabel.textContent = "Minutos Ouvidos";
+      els.labDeltaPlaysLabel.textContent = "Total de Reproduções";
+      els.labInsight1Title.textContent = "Artistas Inéditos Descobertos:";
+
+      if (d.minutes_diff !== null && d.minutes_diff !== undefined) {
+        const minSign = d.minutes_diff >= 0 ? "+" : "";
+        const minPctSign = d.minutes_pct >= 0 ? "+" : "";
+        const cls = d.minutes_diff >= 0 ? "delta-pos" : "delta-neg";
+        els.labDeltaMinVal.textContent = `${minSign}${fmtNum(d.minutes_diff)} min`;
+        els.labDeltaMinPct.className = `delta-pill ${cls}`;
+        els.labDeltaMinPct.textContent = `${minPctSign}${d.minutes_pct}%`;
+      } else {
+        els.labDeltaMinVal.textContent = "Mês inicial";
+        els.labDeltaMinPct.className = "delta-pill";
+        els.labDeltaMinPct.textContent = "—";
+      }
+
+      if (d.plays_diff !== null && d.plays_diff !== undefined) {
+        const playSign = d.plays_diff >= 0 ? "+" : "";
+        const playPctSign = d.plays_pct >= 0 ? "+" : "";
+        const cls = d.plays_diff >= 0 ? "delta-pos" : "delta-neg";
+        els.labDeltaPlaysVal.textContent = `${playSign}${fmtNum(d.plays_diff)} plays`;
+        els.labDeltaPlaysPct.className = `delta-pill ${cls}`;
+        els.labDeltaPlaysPct.textContent = `${playPctSign}${d.plays_pct}%`;
+      } else {
+        els.labDeltaPlaysVal.textContent = "Mês inicial";
+        els.labDeltaPlaysPct.className = "delta-pill";
+        els.labDeltaPlaysPct.textContent = "—";
+      }
+
+      els.labNewArtistsText.textContent = d.new_artists_count
+        ? `${fmtNum(d.new_artists_count)} artistas ouvidos pela 1ª vez neste mês`
+        : "Catálogo consolidado";
+    }
 
     const pd = s.peak_day || {};
     els.labPeakRecordText.textContent = pd.day
-      ? `${String(pd.day).padStart(2, "0")}/${String(report.month_number).padStart(2, "0")} com recorde de ${fmtNum(pd.minutes)} min (${fmtNum(pd.plays)} plays)`
+      ? `${String(pd.day).padStart(2, "0")}/${String(pd.month || report.month_number).padStart(2, "0")}${pd.year ? "/" + pd.year : ""} com recorde de ${fmtNum(pd.minutes)} min (${fmtNum(pd.plays)} plays)`
       : "—";
 
     const ph = s.peak_hour;
@@ -873,11 +1385,11 @@
       ? `Concentração máxima às ${peakHourStr}`
       : "Distribuição homogênea ao longo do dia";
 
-    // 3. Conquistas & Troféus Musicais do Mês
+    // 3. Conquistas & Troféus
     renderMatheusAchievements(report);
 
     // 4. Batalha / Comparador de 2 Meses
-    populateCompareSelectors(report.month);
+    populateCompareSelectors(allTime ? (state.index && state.index.default_month) : report.month);
 
     // 5. Mosaico de Capas 3×3
     refreshMatheusMosaic();
@@ -887,8 +1399,13 @@
     if (!report || !els.labAchievementsGrid) return;
     const s = report.summary || {};
     const d = s.delta_vs_prev || {};
+    const allTime = isAllTimeReport(report);
     const madPct = (s.periods && s.periods.madrugada && s.periods.madrugada.pct) || 0;
     const peakMin = (s.peak_day && s.peak_day.minutes) || 0;
+
+    els.labAchievementsTitle.textContent = allTime
+      ? "🏆 Conquistas & Troféus de Todos os Tempos"
+      : "🏆 Conquistas & Troféus do Mês";
 
     const badges = [
       {
@@ -899,17 +1416,19 @@
       },
       {
         icon: "⏱️",
-        title: "Maratonista 50h+",
-        desc: `${fmtNum(s.total_minutes)} min (${s.total_hours || 0}h) no mês`,
-        unlocked: (s.total_minutes || 0) >= 3000
+        title: allTime ? "Lenda 250h+" : "Maratonista 50h+",
+        desc: `${fmtNum(s.total_minutes)} min (${s.total_hours || 0}h)`,
+        unlocked: allTime ? (s.total_hours || 0) >= 250 : (s.total_minutes || 0) >= 3000
       },
       {
         icon: "🧭",
-        title: "Caçador de Sons",
-        desc: d.new_artists_count
+        title: allTime ? "Enciclopédia 1.000+" : "Caçador de Sons",
+        desc: (!allTime && d.new_artists_count)
           ? `${fmtNum(d.new_artists_count)} artistas inéditos`
           : `${fmtNum(s.unique_artists)} artistas distintos`,
-        unlocked: (d.new_artists_count || 0) >= 150 || (s.unique_artists || 0) >= 350
+        unlocked: allTime
+          ? (s.unique_artists || 0) >= 1000
+          : (d.new_artists_count || 0) >= 150 || (s.unique_artists || 0) >= 350
       },
       {
         icon: "🔁",
@@ -919,9 +1438,9 @@
       },
       {
         icon: "🔥",
-        title: "Sequência Imbatível",
+        title: allTime ? "Maratona 30+ Dias" : "Sequência Imbatível",
         desc: `${s.longest_streak_days || 0} dias seguidos ouvindo`,
-        unlocked: (s.longest_streak_days || 0) >= 14
+        unlocked: allTime ? (s.longest_streak_days || 0) >= 30 : (s.longest_streak_days || 0) >= 14
       },
       {
         icon: "⚡",
@@ -967,7 +1486,7 @@
     const prevA = els.compareMonthA.value;
     const prevB = els.compareMonthB.value;
     const curIdx = months.findIndex((m) => m.month === currentMonthKey);
-    const defaultA = currentMonthKey || months[0].month;
+    const defaultA = (curIdx >= 0 && currentMonthKey) || months[0].month;
     const defaultB = months[curIdx + 1] ? months[curIdx + 1].month : months[0].month === defaultA ? months[1].month : months[0].month;
 
     const valA = months.some((m) => m.month === prevA) ? prevA : defaultA;
@@ -999,30 +1518,10 @@
       const sB = repB.summary || {};
 
       const rows = [
-        {
-          label: "Minutos Ouvidos",
-          vA: sA.total_minutes || 0,
-          vB: sB.total_minutes || 0,
-          fmt: (v) => `${fmtNum(v)} min`
-        },
-        {
-          label: "Reproduções Reais",
-          vA: sA.total_plays || 0,
-          vB: sB.total_plays || 0,
-          fmt: (v) => `${fmtNum(v)} plays`
-        },
-        {
-          label: "Artistas Únicos",
-          vA: sA.unique_artists || 0,
-          vB: sB.unique_artists || 0,
-          fmt: (v) => `${fmtNum(v)} artistas`
-        },
-        {
-          label: "Taxa de Repeat",
-          vA: Number(sA.repeat_ratio || 1),
-          vB: Number(sB.repeat_ratio || 1),
-          fmt: (v) => `${v.toFixed(2)}x`
-        }
+        { label: "Minutos Ouvidos", vA: sA.total_minutes || 0, vB: sB.total_minutes || 0, fmt: (v) => `${fmtNum(v)} min` },
+        { label: "Reproduções Reais", vA: sA.total_plays || 0, vB: sB.total_plays || 0, fmt: (v) => `${fmtNum(v)} plays` },
+        { label: "Artistas Únicos", vA: sA.unique_artists || 0, vB: sB.unique_artists || 0, fmt: (v) => `${fmtNum(v)} artistas` },
+        { label: "Taxa de Repeat", vA: Number(sA.repeat_ratio || 1), vB: Number(sB.repeat_ratio || 1), fmt: (v) => `${v.toFixed(2)}x` }
       ];
 
       let winsA = 0;
@@ -1093,9 +1592,10 @@
     if (!state.currentReport || !els.matheusMosaicCanvas || !window.SpotifyExporter || !window.SpotifyExporter.renderMosaicCanvas) return;
     if (els.labMosaicStatus) els.labMosaicStatus.textContent = "Renderizando 3×3...";
     try {
-      await window.SpotifyExporter.renderMosaicCanvas(els.matheusMosaicCanvas, state.currentReport, {
+      await window.SpotifyExporter.renderMosaicCanvas(els.matheusMosaicCanvas, buildExportReport(state.currentReport), {
         theme: state.exportTheme,
-        handle: state.handle
+        handle: state.handle,
+        customQuote: state.customQuote
       });
       if (els.labMosaicStatus) els.labMosaicStatus.textContent = "1080×1080 HD Pronto";
     } catch (err) {
@@ -1124,12 +1624,25 @@
     triggerDownload(blob, `spotify-${report.month}-top-musicas.csv`);
   }
 
+  function applyThemeCategoryFilter(cat) {
+    state.exportThemeCat = cat;
+    els.ctrlThemeCat.querySelectorAll("[data-cat]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.cat === cat);
+    });
+    els.ctrlTheme.querySelectorAll("[data-theme]").forEach((btn) => {
+      const cats = (btn.dataset.cat || "").split(/\s+/);
+      const visible = cat === "all" || cats.includes(cat);
+      btn.classList.toggle("is-hidden-cat", !visible);
+    });
+  }
+
   async function selectMonth(monthKey) {
     if (!monthKey) return;
     state.currentMonthKey = monthKey;
     state.selectedDay = null;
-    state.tracksExpanded = false;
-    state.artistsExpanded = false;
+    state.tracksLimit = 5;
+    state.artistsLimit = 5;
+    state.albumsLimit = 5;
 
     const url = new URL(window.location.href);
     url.searchParams.set("mes", monthKey);
@@ -1154,29 +1667,34 @@
   }
 
   function bindEvents() {
+    // 5 estilos visuais da UI
+    if (els.uiThemeSwitcher) {
+      els.uiThemeSwitcher.querySelectorAll("[data-ui-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => applyUiTheme(btn.dataset.uiTheme, true));
+      });
+    }
+
+    // Navegação entre períodos (Todos os Tempos + Meses)
     els.btnPrevMonth.addEventListener("click", () => {
-      const months = (state.index && state.index.months) || [];
-      const idx = months.findIndex((m) => m.month === state.currentMonthKey);
-      if (idx >= 0 && idx < months.length - 1) {
-        selectMonth(months[idx + 1].month);
-      }
+      const keys = getPeriodKeys();
+      const idx = keys.findIndex((k) => k === state.currentMonthKey);
+      if (idx >= 0 && idx < keys.length - 1) selectMonth(keys[idx + 1]);
     });
 
     els.btnNextMonth.addEventListener("click", () => {
-      const months = (state.index && state.index.months) || [];
-      const idx = months.findIndex((m) => m.month === state.currentMonthKey);
-      if (idx > 0) {
-        selectMonth(months[idx - 1].month);
-      }
+      const keys = getPeriodKeys();
+      const idx = keys.findIndex((k) => k === state.currentMonthKey);
+      if (idx > 0) selectMonth(keys[idx - 1]);
     });
 
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "ArrowLeft") els.btnPrevMonth.click();
       if (e.key === "ArrowRight") els.btnNextMonth.click();
     });
 
+    // Alternar fonte dos dados
     els.btnSourceReal.addEventListener("click", () => {
       state.dataSource = "real";
       if (state.currentReport) {
@@ -1187,24 +1705,54 @@
 
     els.btnSourceShort.addEventListener("click", () => {
       if (els.btnSourceShort.disabled) return;
-      state.dataSource = "short_term";
+      state.dataSource = "spotify_api";
       if (state.currentReport) {
         renderHero(state.currentReport);
         renderRankings(state.currentReport);
       }
     });
 
-    els.btnToggleTracks.addEventListener("click", () => {
-      state.tracksExpanded = !state.tracksExpanded;
-      if (state.currentReport) renderRankings(state.currentReport);
-    });
+    // Busca & ordenação dos rankings
+    if (els.inputRankSearch) {
+      els.inputRankSearch.addEventListener("input", () => {
+        state.rankSearch = els.inputRankSearch.value;
+        if (state.currentReport) renderRankings(state.currentReport);
+      });
+    }
 
+    if (els.ctrlRankSort) {
+      els.ctrlRankSort.querySelectorAll("[data-sort]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.rankSort = btn.dataset.sort;
+          els.ctrlRankSort.querySelectorAll("[data-sort]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          if (state.currentReport) renderRankings(state.currentReport);
+        });
+      });
+    }
+
+    // Expandir Top 5 -> Top 20 -> Top 50
     els.btnToggleArtists.addEventListener("click", () => {
-      state.artistsExpanded = !state.artistsExpanded;
-      if (state.currentReport) renderRankings(state.currentReport);
+      if (!state.currentReport) return;
+      const view = getActiveRankings(state.currentReport);
+      state.artistsLimit = cycleLimit(state.artistsLimit, view.artists.length);
+      renderRankings(state.currentReport);
     });
 
-    // Studio controls
+    els.btnToggleTracks.addEventListener("click", () => {
+      if (!state.currentReport) return;
+      const view = getActiveRankings(state.currentReport);
+      state.tracksLimit = cycleLimit(state.tracksLimit, view.tracks.length);
+      renderRankings(state.currentReport);
+    });
+
+    els.btnToggleAlbums.addEventListener("click", () => {
+      if (!state.currentReport) return;
+      const view = getActiveRankings(state.currentReport);
+      state.albumsLimit = cycleLimit(state.albumsLimit, view.albums.length);
+      renderRankings(state.currentReport);
+    });
+
+    // Controles do Estúdio Instagram
     els.ctrlFormat.querySelectorAll("[data-format]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.exportFormat = btn.dataset.format;
@@ -1229,6 +1777,12 @@
       });
     });
 
+    if (els.ctrlThemeCat) {
+      els.ctrlThemeCat.querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => applyThemeCategoryFilter(btn.dataset.cat));
+      });
+    }
+
     els.ctrlTheme.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.exportTheme = btn.dataset.theme;
@@ -1238,12 +1792,22 @@
       });
     });
 
+    if (els.btnRandomTheme) {
+      els.btnRandomTheme.addEventListener("click", () => {
+        const allBtns = Array.from(els.ctrlTheme.querySelectorAll("[data-theme]:not(.is-hidden-cat)"));
+        const pool = allBtns.filter((b) => b.dataset.theme !== state.exportTheme);
+        const pick = (pool.length ? pool : allBtns)[Math.floor(Math.random() * (pool.length || allBtns.length))];
+        if (pick) pick.click();
+      });
+    }
+
     els.ctrlExportSource.querySelectorAll("[data-export-source]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
         state.exportSource = btn.dataset.exportSource;
         els.ctrlExportSource.querySelectorAll("[data-export-source]").forEach((b) => b.classList.toggle("is-active", b === btn));
         refreshPreview();
+        refreshMatheusMosaic();
       });
     });
 
@@ -1262,8 +1826,20 @@
         localStorage.setItem(HANDLE_STORAGE_KEY, state.handle);
       } catch (_) {}
       clearTimeout(handleTimer);
-      handleTimer = setTimeout(refreshPreview, 220);
+      handleTimer = setTimeout(() => {
+        refreshPreview();
+        refreshMatheusMosaic();
+      }, 220);
     });
+
+    let quoteTimer = null;
+    if (els.inputCustomQuote) {
+      els.inputCustomQuote.addEventListener("input", () => {
+        state.customQuote = els.inputCustomQuote.value;
+        clearTimeout(quoteTimer);
+        quoteTimer = setTimeout(refreshPreview, 220);
+      });
+    }
 
     els.chkShowMetrics.addEventListener("change", () => {
       state.showMetrics = els.chkShowMetrics.checked;
@@ -1272,7 +1848,26 @@
 
     els.btnDownloadMain.addEventListener("click", handleDownloadMain);
     els.btnDownloadSlide.addEventListener("click", handleDownloadCurrentSlide);
+    if (els.btnCopyImage) els.btnCopyImage.addEventListener("click", handleCopyImage);
+    if (els.btnCopyCaption) els.btnCopyCaption.addEventListener("click", handleCopyCaption);
     els.btnShareImage.addEventListener("click", handleShareImage);
+
+    // Mini-player 30s
+    if (els.btnAudioToggle) {
+      els.btnAudioToggle.addEventListener("click", () => {
+        if (!state.audio) return;
+        if (state.audio.paused) {
+          state.audio.play().catch(() => {});
+          els.btnAudioToggle.textContent = "Pausar";
+        } else {
+          state.audio.pause();
+          els.btnAudioToggle.textContent = "Tocar";
+        }
+      });
+    }
+    if (els.btnAudioClose) {
+      els.btnAudioClose.addEventListener("click", stopAudioPreview);
+    }
 
     // Ferramentas Pro Matheus
     if (els.btnMatheusDlJson) {
@@ -1302,15 +1897,9 @@
       });
     }
 
-    if (els.compareMonthA) {
-      els.compareMonthA.addEventListener("change", renderMonthComparison);
-    }
-    if (els.compareMonthB) {
-      els.compareMonthB.addEventListener("change", renderMonthComparison);
-    }
-    if (els.btnMatheusRefreshMosaic) {
-      els.btnMatheusRefreshMosaic.addEventListener("click", refreshMatheusMosaic);
-    }
+    if (els.compareMonthA) els.compareMonthA.addEventListener("change", renderMonthComparison);
+    if (els.compareMonthB) els.compareMonthB.addEventListener("change", renderMonthComparison);
+    if (els.btnMatheusRefreshMosaic) els.btnMatheusRefreshMosaic.addEventListener("click", refreshMatheusMosaic);
     if (els.btnMatheusDlMosaic) {
       els.btnMatheusDlMosaic.addEventListener("click", async () => {
         if (!state.currentReport || !els.matheusMosaicCanvas) return;
@@ -1322,6 +1911,7 @@
   }
 
   function cacheElements() {
+    els.uiThemeSwitcher = qs("ui-theme-switcher");
     els.archiveStats = qs("archive-stats");
     els.monthPills = qs("month-pills");
     els.btnPrevMonth = qs("btn-prev-month");
@@ -1336,30 +1926,44 @@
     els.btnSourceShort = qs("btn-source-short");
     els.spotlightArtist = qs("spotlight-artist");
     els.spotlightTrack = qs("spotlight-track");
+    els.spotlightAlbum = qs("spotlight-album");
     els.kpiMinutes = qs("kpi-minutes");
     els.kpiMinutesSub = qs("kpi-minutes-sub");
     els.kpiPlays = qs("kpi-plays");
     els.kpiPlaysSub = qs("kpi-plays-sub");
     els.kpiArtists = qs("kpi-artists");
     els.kpiArtistsSub = qs("kpi-artists-sub");
+    els.kpiPeakLabel = qs("kpi-peak-label");
     els.kpiPeakDay = qs("kpi-peak-day");
     els.kpiPeakDaySub = qs("kpi-peak-day-sub");
+    els.rankingsKicker = qs("rankings-kicker");
     els.rankingsNote = qs("rankings-note");
+    els.inputRankSearch = qs("input-rank-search");
+    els.ctrlRankSort = qs("ctrl-rank-sort");
     els.topTracksList = qs("top-tracks-list");
     els.topArtistsList = qs("top-artists-list");
+    els.topAlbumsList = qs("top-albums-list");
     els.btnToggleTracks = qs("btn-toggle-tracks");
     els.btnToggleArtists = qs("btn-toggle-artists");
+    els.btnToggleAlbums = qs("btn-toggle-albums");
+    els.curadoriaKicker = qs("curadoria-kicker");
     els.obsessionBadge = qs("obsession-badge");
     els.obsessionContent = qs("obsession-content");
     els.repeatBadge = qs("repeat-badge");
     els.genresBody = qs("genres-body");
     els.albumsCountBadge = qs("albums-count-badge");
     els.topAlbumsGrid = qs("top-albums-grid");
+    els.discoveriesTitle = qs("discoveries-title");
     els.discoveriesBadge = qs("discoveries-badge");
     els.discoveriesGrid = qs("discoveries-grid");
     els.peakHourBadge = qs("peak-hour-badge");
     els.hourlyChartWrap = qs("hourly-chart-wrap");
     els.periodsRow = qs("periods-row");
+    els.peakWeekdayBadge = qs("peak-weekday-badge");
+    els.weekdayChartWrap = qs("weekday-chart-wrap");
+    els.weekdayNote = qs("weekday-note");
+    els.calendarTitle = qs("calendar-title");
+    els.calendarWeekdays = qs("calendar-weekdays");
     els.streakBadge = qs("streak-badge");
     els.calendarGrid = qs("calendar-grid");
     els.calendarInspector = qs("calendar-inspector");
@@ -1369,19 +1973,32 @@
     els.ctrlCarouselRatio = qs("ctrl-carousel-ratio");
     els.groupCardMode = qs("group-card-mode");
     els.ctrlMode = qs("ctrl-mode");
+    els.ctrlThemeCat = qs("ctrl-theme-cat");
     els.ctrlTheme = qs("ctrl-theme");
+    els.btnRandomTheme = qs("btn-random-theme");
     els.ctrlExportSource = qs("ctrl-export-source");
     els.btnExportShort = qs("btn-export-short");
     els.inputHandle = qs("input-handle");
+    els.inputCustomQuote = qs("input-custom-quote");
     els.chkShowMetrics = qs("chk-show-metrics");
     els.btnDownloadMain = qs("btn-download-main");
     els.btnDownloadSlide = qs("btn-download-slide");
+    els.btnCopyImage = qs("btn-copy-image");
+    els.btnCopyCaption = qs("btn-copy-caption");
     els.btnShareImage = qs("btn-share-image");
     els.exportFeedback = qs("export-feedback");
     els.previewMeta = qs("preview-meta");
     els.previewStatus = qs("preview-status");
     els.carouselStrip = qs("carousel-strip");
     els.previewCanvas = qs("export-preview-canvas");
+
+    // Mini-player 30s
+    els.previewAudioBar = qs("preview-audio-bar");
+    els.previewAudioCover = qs("preview-audio-cover");
+    els.previewAudioTitle = qs("preview-audio-title");
+    els.previewAudioArtist = qs("preview-audio-artist");
+    els.btnAudioToggle = qs("btn-audio-toggle");
+    els.btnAudioClose = qs("btn-audio-close");
 
     // Elementos Exclusivos Laboratório Matheus Edition
     els.labDominantPeriodBadge = qs("lab-dominant-period-badge");
@@ -1390,17 +2007,22 @@
     els.labPeriodsProgress = qs("lab-periods-progress");
     els.labRepeatRatio = qs("lab-repeat-ratio");
     els.labExplorationScore = qs("lab-exploration-score");
+    els.labDeltaTitle = qs("lab-delta-title");
     els.labDeltaRef = qs("lab-delta-ref");
+    els.labDeltaMinLabel = qs("lab-delta-min-label");
     els.labDeltaMinVal = qs("lab-delta-min-val");
     els.labDeltaMinPct = qs("lab-delta-min-pct");
+    els.labDeltaPlaysLabel = qs("lab-delta-plays-label");
     els.labDeltaPlaysVal = qs("lab-delta-plays-val");
     els.labDeltaPlaysPct = qs("lab-delta-plays-pct");
+    els.labInsight1Title = qs("lab-insight-1-title");
     els.labNewArtistsText = qs("lab-new-artists-text");
     els.labPeakRecordText = qs("lab-peak-record-text");
     els.labPeakHourText = qs("lab-peak-hour-text");
     els.btnMatheusDlJson = qs("btn-matheus-dl-json");
     els.btnMatheusDlCsv = qs("btn-matheus-dl-csv");
     els.btnMatheusCoverPlaylist = qs("btn-matheus-cover-playlist");
+    els.labAchievementsTitle = qs("lab-achievements-title");
     els.labAchievementsBadge = qs("lab-achievements-badge");
     els.labAchievementsGrid = qs("lab-achievements-grid");
     els.labCompareBadge = qs("lab-compare-badge");
@@ -1416,12 +2038,20 @@
   async function init() {
     cacheElements();
     try {
+      const savedTheme = localStorage.getItem(UI_THEME_STORAGE_KEY);
+      if (savedTheme && UI_THEME_META[savedTheme]) {
+        applyUiTheme(savedTheme, false);
+      } else {
+        applyUiTheme("obsidian", false);
+      }
       const savedHandle = localStorage.getItem(HANDLE_STORAGE_KEY);
       if (savedHandle) {
         state.handle = savedHandle;
         els.inputHandle.value = savedHandle;
       }
-    } catch (_) {}
+    } catch (_) {
+      applyUiTheme("obsidian", false);
+    }
 
     bindEvents();
 
@@ -1430,10 +2060,12 @@
       state.index = index;
       const params = new URLSearchParams(window.location.search);
       const requested = params.get("mes");
-      const validSet = new Set((index.months || []).map((m) => m.month));
-      const initialMonth = requested && validSet.has(requested) ? requested : index.default_month;
+      const validSet = new Set(getPeriodKeys());
+      const initialMonth = requested && validSet.has(requested)
+        ? requested
+        : (index.has_all_time ? "all_time" : index.default_month);
       if (!initialMonth) {
-        setStatusBanner("Nenhum mês foi arquivado ainda em spotify/monthly/index.json.");
+        setStatusBanner("Nenhum período foi arquivado ainda em spotify/monthly/index.json.");
         return;
       }
       await selectMonth(initialMonth);

@@ -213,6 +213,91 @@ def enrich_artists_from_api(token, artist_cache):
     return enriched
 
 
+def derive_albums_from_tracks(tracks, limit=20):
+    albums = {}
+    total = len(tracks or [])
+    for idx, t in enumerate(tracks or []):
+        album = t.get("album") or {}
+        name = (album.get("name") or "").strip()
+        if not name:
+            continue
+        artists = t.get("artists") or []
+        primary_artist = artists[0].get("name") if artists else "Artista desconhecido"
+        key = (name.lower(), primary_artist.lower())
+        weight = max(1, total - idx)
+        if key not in albums:
+            albums[key] = {
+                "name": name,
+                "artist_name": primary_artist,
+                "image": album.get("image"),
+                "score": 0,
+                "unique_tracks": 0,
+                "top_track_name": t.get("name"),
+                "url": t.get("url"),
+            }
+        rec = albums[key]
+        rec["score"] += weight
+        rec["unique_tracks"] += 1
+        if not rec["image"] and album.get("image"):
+            rec["image"] = album.get("image")
+
+    ranked = sorted(
+        albums.values(),
+        key=lambda x: (-x["score"], -x["unique_tracks"], x["name"].lower()),
+    )[:limit]
+    return [
+        {
+            "rank": idx + 1,
+            "name": al["name"],
+            "artist_name": al["artist_name"],
+            "image": al["image"],
+            "unique_tracks": al["unique_tracks"],
+            "top_track_name": al["top_track_name"],
+            "url": al["url"],
+            "score": al["score"],
+        }
+        for idx, al in enumerate(ranked)
+    ]
+
+
+def build_spotify_top_payload(now_iso, artists_meta, tracks_list, limit=50):
+    if not artists_meta and not tracks_list:
+        return None
+    top_artists_out = [
+        {
+            "rank": idx + 1,
+            "id": a.get("id"),
+            "name": a.get("name"),
+            "url": a.get("url"),
+            "image": a.get("image"),
+            "genres": a.get("genres") or [],
+            "popularity": a.get("popularity"),
+        }
+        for idx, a in enumerate((artists_meta or [])[:limit])
+    ]
+    top_tracks_out = [
+        {
+            "rank": idx + 1,
+            "id": t.get("id"),
+            "name": t.get("name"),
+            "url": t.get("url"),
+            "artists": t.get("artists") or [],
+            "artist_names": ", ".join(
+                ar.get("name", "") for ar in (t.get("artists") or [])
+            ),
+            "album": t.get("album") or {},
+            "duration_ms": t.get("duration_ms") or 0,
+        }
+        for idx, t in enumerate((tracks_list or [])[:limit])
+    ]
+    return {
+        "captured_at": now_iso,
+        "top_artists": top_artists_out,
+        "top_tracks": top_tracks_out,
+        "top_albums": derive_albums_from_tracks(tracks_list or [], limit=20),
+    }
+
+
 def main():
     print("Obtendo access token...")
     access_token = get_access_token()
@@ -240,9 +325,10 @@ def main():
         for a in top_artists_medium_meta[:20]
     ]
 
-    print("Obtendo músicas favoritas (medium e short term)...")
+    print("Obtendo músicas favoritas (short, medium e long term)...")
     top_tracks = get_top_tracks(access_token, time_range="medium_term", limit=20)
     top_tracks_short = get_top_tracks(access_token, time_range="short_term", limit=50)
+    top_tracks_long = get_top_tracks(access_token, time_range="long_term", limit=50)
 
     print("Obtendo histórico recente...")
     recently_played = get_recently_played(access_token)
@@ -274,46 +360,22 @@ def main():
     updated_months = merge_plays_into_months(PLAYS_DIR, recently_played)
     print(f"Meses atualizados em plays/: {', '.join(updated_months) or 'nenhum'}")
 
-    short_term_payload = None
-    if top_artists_short_meta or top_tracks_short:
-        short_term_payload = {
-            "captured_at": now_iso,
-            "top_artists": [
-                {
-                    "rank": idx + 1,
-                    "id": a.get("id"),
-                    "name": a.get("name"),
-                    "url": a.get("url"),
-                    "image": a.get("image"),
-                    "genres": a.get("genres") or [],
-                }
-                for idx, a in enumerate(top_artists_short_meta[:20])
-            ],
-            "top_tracks": [
-                {
-                    "rank": idx + 1,
-                    "id": t.get("id"),
-                    "name": t.get("name"),
-                    "url": t.get("url"),
-                    "artists": t.get("artists") or [],
-                    "artist_names": ", ".join(
-                        ar.get("name", "") for ar in (t.get("artists") or [])
-                    ),
-                    "album": t.get("album") or {},
-                    "duration_ms": t.get("duration_ms") or 0,
-                }
-                for idx, t in enumerate(top_tracks_short[:20])
-            ],
-        }
+    short_term_payload = build_spotify_top_payload(
+        now_iso, top_artists_short_meta, top_tracks_short, limit=50
+    )
+    long_term_payload = build_spotify_top_payload(
+        now_iso, top_artists_long_meta, top_tracks_long, limit=50
+    )
 
     index_payload = build_all_monthly_reports(
         PLAYS_DIR,
         MONTHLY_DIR,
         artist_cache,
         current_short_term=short_term_payload,
+        current_long_term=long_term_payload,
     )
     print(
-        f"Relatórios mensais gerados: {len(index_payload.get('months', []))} meses "
+        f"Relatórios mensais e All-Time gerados: {len(index_payload.get('months', []))} meses "
         f"(padrão: {index_payload.get('default_month')})"
     )
 
