@@ -1138,6 +1138,9 @@
 
     // 4. Multi-month evolution
     renderEvolutionChart();
+
+    // 5. Trimestres do Ano (Q1–Q4) quando em Anual / All-Time
+    renderQuartersPanel(report, agg);
   }
 
   function updateCalendarInspector(dayObj, monthNum) {
@@ -1188,36 +1191,36 @@
     els.evolutionChartWrap.querySelectorAll(".evo-bar").forEach((g) => {
       g.addEventListener("click", () => selectMonth(g.dataset.month));
     });
+  }
 
-    // 5. Trimestres do Ano (Q1–Q4) quando em Anual / All-Time
-    if (els.quartersPanel && els.quartersGrid) {
-      const quarters = report.quarters || [];
-      if (agg && quarters.length) {
-        els.quartersPanel.hidden = false;
-        const maxQ = Math.max(1, ...quarters.map((q) => q.plays || 0));
-        const peakQ = quarters.reduce((b, c) => ((c.plays || 0) > (b.plays || 0) ? c : b), quarters[0]);
-        if (els.quartersBadge) {
-          els.quartersBadge.textContent = `Pico: ${peakQ.label} (${peakQ.hours}h)`;
-        }
-        els.quartersGrid.innerHTML = quarters
-          .map((q) => {
-            const isPeak = q.key === peakQ.key && q.plays > 0;
-            return `
-              <div class="quarter-card${isPeak ? " is-peak" : ""}">
-                <div class="quarter-head">
-                  <span>${escapeHtml(q.label)}</span>
-                  <span>${q.pct}%</span>
-                </div>
-                <strong class="quarter-hours">${q.hours} h</strong>
-                <span class="quarter-meta">${fmtNum(q.plays)} plays · ${fmtNum(q.minutes)} min</span>
-                <div class="rank-bar-track" style="margin-top:4px"><div class="rank-bar-fill" style="width:${Math.round(((q.plays || 0) / maxQ) * 100)}%"></div></div>
-              </div>
-            `;
-          })
-          .join("");
-      } else {
-        els.quartersPanel.hidden = true;
+  function renderQuartersPanel(report, agg) {
+    if (!els.quartersPanel || !els.quartersGrid) return;
+    const quarters = report.quarters || [];
+    if (agg && quarters.length) {
+      els.quartersPanel.hidden = false;
+      const maxQ = Math.max(1, ...quarters.map((q) => q.plays || 0));
+      const peakQ = quarters.reduce((b, c) => ((c.plays || 0) > (b.plays || 0) ? c : b), quarters[0]);
+      if (els.quartersBadge) {
+        els.quartersBadge.textContent = `Pico: ${peakQ.label} (${peakQ.hours}h)`;
       }
+      els.quartersGrid.innerHTML = quarters
+        .map((q) => {
+          const isPeak = q.key === peakQ.key && q.plays > 0;
+          return `
+            <div class="quarter-card${isPeak ? " is-peak" : ""}">
+              <div class="quarter-head">
+                <span>${escapeHtml(q.label)}</span>
+                <span>${q.pct}%</span>
+              </div>
+              <strong class="quarter-hours">${q.hours} h</strong>
+              <span class="quarter-meta">${fmtNum(q.plays)} plays · ${fmtNum(q.minutes)} min</span>
+              <div class="rank-bar-track" style="margin-top:4px"><div class="rank-bar-fill" style="width:${Math.round(((q.plays || 0) / maxQ) * 100)}%"></div></div>
+            </div>
+          `;
+        })
+        .join("");
+    } else {
+      els.quartersPanel.hidden = true;
     }
   }
 
