@@ -4,25 +4,25 @@
   "month_number": 12,
   "label": "Dezembro 2026",
   "short_label": "DEZ 2026",
-  "updated_at": "2026-12-31T20:37:47.760959+00:00",
+  "updated_at": "2026-12-31T23:04:34.023279+00:00",
   "is_current_month": true,
   "coverage": {
     "first_play_brt": "2026-12-01T08:31:25-03:00",
-    "last_play_brt": "2026-12-31T07:02:03.563000-03:00",
+    "last_play_brt": "2026-12-31T19:49:10.328000-03:00",
     "days_in_month": 31,
     "active_days": 30
   },
   "summary": {
-    "total_plays": 2029,
-    "total_ms": 394829766,
-    "total_minutes": 6580,
-    "total_hours": 109.7,
-    "unique_tracks": 1032,
-    "unique_artists": 614,
-    "unique_albums": 811,
+    "total_plays": 2079,
+    "total_ms": 405855619,
+    "total_minutes": 6764,
+    "total_hours": 112.7,
+    "unique_tracks": 1054,
+    "unique_artists": 641,
+    "unique_albums": 828,
     "active_days": 30,
     "longest_streak_days": 28,
-    "avg_minutes_per_active_day": 219.3,
+    "avg_minutes_per_active_day": 225.5,
     "peak_day": {
       "date": "2026-12-15",
       "day": 15,
@@ -35,42 +35,42 @@
       "hour": 16,
       "label": "16h",
       "period": "Tarde",
-      "plays": 223
+      "plays": 235
     },
     "periods": {
       "madrugada": {
         "label": "Madrugada",
         "plays": 366,
-        "pct": 18.0
+        "pct": 17.6
       },
       "manha": {
         "label": "Manhã",
         "plays": 205,
-        "pct": 10.1
+        "pct": 9.9
       },
       "tarde": {
         "label": "Tarde",
-        "plays": 693,
-        "pct": 34.2
+        "plays": 719,
+        "pct": 34.6
       },
       "noite": {
         "label": "Noite",
-        "plays": 765,
-        "pct": 37.7
+        "plays": 789,
+        "pct": 38.0
       }
     },
     "dominant_period": "noite",
     "repeat_ratio": 1.97,
     "personality_tag": "Coruja Noturna",
-    "personality_subtitle": "Suas sessões ganham força à noite (pico às 16h), equilibrando 614 artistas em 2029 execuções.",
+    "personality_subtitle": "Suas sessões ganham força à noite (pico às 16h), equilibrando 641 artistas em 2079 execuções.",
     "delta_vs_prev": {
       "prev_month": "2026-11",
       "prev_label": "Novembro 2026",
-      "plays_diff": -159,
-      "plays_pct": -7.3,
-      "minutes_diff": -557,
-      "minutes_pct": -7.8,
-      "new_artists_count": 98
+      "plays_diff": -109,
+      "plays_pct": -5.0,
+      "minutes_diff": -373,
+      "minutes_pct": -5.2,
+      "new_artists_count": 117
     }
   },
   "top_tracks": [
@@ -124,8 +124,8 @@
         "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73"
       },
       "duration_ms": 243692,
-      "plays": 44,
-      "minutes": 167,
+      "plays": 46,
+      "minutes": 175,
       "share_pct": 2.2
     },
     {
@@ -527,8 +527,32 @@
     },
     {
       "rank": 15,
+      "prev_rank": 31,
+      "rank_delta": "+16",
+      "id": "4ZdxWHytUTUfibuspU6UVh",
+      "name": "Me Adora, Mas",
+      "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
+      "artists": [
+        {
+          "id": "57pVvBwa3ZCR9LsVlkLXj7",
+          "name": "Vanessa Da Mata",
+          "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7"
+        }
+      ],
+      "artist_names": "Vanessa Da Mata",
+      "album": {
+        "name": "Todas Elas",
+        "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb"
+      },
+      "duration_ms": 203251,
+      "plays": 13,
+      "minutes": 42,
+      "share_pct": 0.6
+    },
+    {
+      "rank": 16,
       "prev_rank": 53,
-      "rank_delta": "+38",
+      "rank_delta": "+37",
       "id": "7wW8HwFnKatnDBIFmbOLc5",
       "name": "Resenha dos Amigos 2.0 ( Especial )",
       "url": "https://open.spotify.com/track/7wW8HwFnKatnDBIFmbOLc5",
@@ -585,9 +609,9 @@
       "share_pct": 0.6
     },
     {
-      "rank": 16,
+      "rank": 17,
       "prev_rank": 94,
-      "rank_delta": "+78",
+      "rank_delta": "+77",
       "id": "1lUUNThFBW8tz0AIRLy01w",
       "name": "Short Beira Cu",
       "url": "https://open.spotify.com/track/1lUUNThFBW8tz0AIRLy01w",
@@ -606,30 +630,6 @@
       "duration_ms": 136421,
       "plays": 13,
       "minutes": 29,
-      "share_pct": 0.6
-    },
-    {
-      "rank": 17,
-      "prev_rank": 31,
-      "rank_delta": "+14",
-      "id": "4ZdxWHytUTUfibuspU6UVh",
-      "name": "Me Adora, Mas",
-      "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
-      "artists": [
-        {
-          "id": "57pVvBwa3ZCR9LsVlkLXj7",
-          "name": "Vanessa Da Mata",
-          "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7"
-        }
-      ],
-      "artist_names": "Vanessa Da Mata",
-      "album": {
-        "name": "Todas Elas",
-        "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb"
-      },
-      "duration_ms": 203251,
-      "plays": 12,
-      "minutes": 38,
       "share_pct": 0.6
     },
     {
@@ -832,8 +832,32 @@
     },
     {
       "rank": 25,
+      "prev_rank": null,
+      "rank_delta": "new",
+      "id": "5Uc37Y6FijZcM538PqqkWd",
+      "name": "Legendary Lovers",
+      "url": "https://open.spotify.com/track/5Uc37Y6FijZcM538PqqkWd",
+      "artists": [
+        {
+          "id": "6jJ0s89eD6GaHleKKya26X",
+          "name": "Katy Perry",
+          "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
+        }
+      ],
+      "artist_names": "Katy Perry",
+      "album": {
+        "name": "PRISM (Deluxe)",
+        "image": "https://i.scdn.co/image/ab67616d0000b27347f930accd8ac01686401fa2"
+      },
+      "duration_ms": 224216,
+      "plays": 10,
+      "minutes": 37,
+      "share_pct": 0.5
+    },
+    {
+      "rank": 26,
       "prev_rank": 3,
-      "rank_delta": "-22",
+      "rank_delta": "-23",
       "id": "3ZmaXPth5DwzJTtbsf7via",
       "name": "Vênus Em Escorpião",
       "url": "https://open.spotify.com/track/3ZmaXPth5DwzJTtbsf7via",
@@ -865,9 +889,9 @@
       "share_pct": 0.5
     },
     {
-      "rank": 26,
+      "rank": 27,
       "prev_rank": 36,
-      "rank_delta": "+10",
+      "rank_delta": "+9",
       "id": "4S8m4idVm41zFI6n2YxgYm",
       "name": "VOU DANÇAR,VOU BEBER",
       "url": "https://open.spotify.com/track/4S8m4idVm41zFI6n2YxgYm",
@@ -899,9 +923,9 @@
       "share_pct": 0.5
     },
     {
-      "rank": 27,
+      "rank": 28,
       "prev_rank": 21,
-      "rank_delta": "-6",
+      "rank_delta": "-7",
       "id": "4YDUv0wEyKu1WSOoxXw1dU",
       "name": "Gin de 10 (Eletrofunk)",
       "url": "https://open.spotify.com/track/4YDUv0wEyKu1WSOoxXw1dU",
@@ -933,7 +957,7 @@
       "share_pct": 0.5
     },
     {
-      "rank": 28,
+      "rank": 29,
       "prev_rank": null,
       "rank_delta": "new",
       "id": "3zOYmiNOuyDL0ClxJcEJ0T",
@@ -957,9 +981,9 @@
       "share_pct": 0.4
     },
     {
-      "rank": 29,
+      "rank": 30,
       "prev_rank": 417,
-      "rank_delta": "+388",
+      "rank_delta": "+387",
       "id": "5HQEmiV2lKnSO6qa2fsR7x",
       "name": "I'm Not In Love",
       "url": "https://open.spotify.com/track/5HQEmiV2lKnSO6qa2fsR7x",
@@ -981,7 +1005,7 @@
       "share_pct": 0.4
     },
     {
-      "rank": 30,
+      "rank": 31,
       "prev_rank": null,
       "rank_delta": "new",
       "id": "02HyFYmpzt02VJ8k0CqxKj",
@@ -1005,9 +1029,9 @@
       "share_pct": 0.4
     },
     {
-      "rank": 31,
+      "rank": 32,
       "prev_rank": 470,
-      "rank_delta": "+439",
+      "rank_delta": "+438",
       "id": "3oEkrIfXfSh9zGnE7eBzSV",
       "name": "The Winner Takes It All",
       "url": "https://open.spotify.com/track/3oEkrIfXfSh9zGnE7eBzSV",
@@ -1029,7 +1053,7 @@
       "share_pct": 0.3
     },
     {
-      "rank": 32,
+      "rank": 33,
       "prev_rank": null,
       "rank_delta": "new",
       "id": "4uytiW8D73yWQHkg1PzYlB",
@@ -1053,7 +1077,7 @@
       "share_pct": 0.3
     },
     {
-      "rank": 33,
+      "rank": 34,
       "prev_rank": null,
       "rank_delta": "new",
       "id": "0WbMK4wrZ1wFSty9F7FCgu",
@@ -1077,9 +1101,9 @@
       "share_pct": 0.3
     },
     {
-      "rank": 34,
+      "rank": 35,
       "prev_rank": 26,
-      "rank_delta": "-8",
+      "rank_delta": "-9",
       "id": "0gbNLi9uvioDGatRBM8HHo",
       "name": "Vídeo Sensual",
       "url": "https://open.spotify.com/track/0gbNLi9uvioDGatRBM8HHo",
@@ -1116,9 +1140,9 @@
       "share_pct": 0.3
     },
     {
-      "rank": 35,
+      "rank": 36,
       "prev_rank": 6,
-      "rank_delta": "-29",
+      "rank_delta": "-30",
       "id": "39UIGfLXmKgetqGJRvYpGF",
       "name": "Cuntelectual",
       "url": "https://open.spotify.com/track/39UIGfLXmKgetqGJRvYpGF",
@@ -1140,9 +1164,9 @@
       "share_pct": 0.3
     },
     {
-      "rank": 36,
+      "rank": 37,
       "prev_rank": 384,
-      "rank_delta": "+348",
+      "rank_delta": "+347",
       "id": "71LFe32b7ne58NiL1jvwmp",
       "name": "Mentira ou Verdade",
       "url": "https://open.spotify.com/track/71LFe32b7ne58NiL1jvwmp",
@@ -1194,7 +1218,7 @@
       "share_pct": 0.3
     },
     {
-      "rank": 37,
+      "rank": 38,
       "prev_rank": null,
       "rank_delta": "new",
       "id": "5Ctzx0mMiUPAu9JqbAOY9n",
@@ -1218,9 +1242,9 @@
       "share_pct": 0.3
     },
     {
-      "rank": 38,
+      "rank": 39,
       "prev_rank": 15,
-      "rank_delta": "-23",
+      "rank_delta": "-24",
       "id": "34BZ1Vu4PJx3kMElvGhF1r",
       "name": "Mentira Estampada Na Cara - Ao Vivo",
       "url": "https://open.spotify.com/track/34BZ1Vu4PJx3kMElvGhF1r",
@@ -1242,9 +1266,97 @@
       "share_pct": 0.3
     },
     {
-      "rank": 39,
+      "rank": 40,
+      "prev_rank": 35,
+      "rank_delta": "-5",
+      "id": "5dxHYAiCZnqsolgrrbfVU6",
+      "name": "BEBIDA DROGA E SEXO",
+      "url": "https://open.spotify.com/track/5dxHYAiCZnqsolgrrbfVU6",
+      "artists": [
+        {
+          "id": "466CdZBDPcGn9fuvBhzRRk",
+          "name": "Mc Neguinho do Morro",
+          "url": "https://open.spotify.com/artist/466CdZBDPcGn9fuvBhzRRk"
+        },
+        {
+          "id": "7ufHJna3thtyJ5b2X7zY3W",
+          "name": "MC Donzela",
+          "url": "https://open.spotify.com/artist/7ufHJna3thtyJ5b2X7zY3W"
+        },
+        {
+          "id": "3kyCaYYNMNumGoI3Gn179C",
+          "name": "DJ NDM",
+          "url": "https://open.spotify.com/artist/3kyCaYYNMNumGoI3Gn179C"
+        },
+        {
+          "id": "5rDBnqOlE9v4vZRFC5QNKm",
+          "name": "MITOS ENTRETENIMENTO",
+          "url": "https://open.spotify.com/artist/5rDBnqOlE9v4vZRFC5QNKm"
+        }
+      ],
+      "artist_names": "Mc Neguinho do Morro, MC Donzela, DJ NDM, MITOS ENTRETENIMENTO",
+      "album": {
+        "name": "BEBIDA DROGA E SEXO",
+        "image": "https://i.scdn.co/image/ab67616d0000b2739707f207ca2c003d0578c2e8"
+      },
+      "duration_ms": 162461,
+      "plays": 6,
+      "minutes": 16,
+      "share_pct": 0.3
+    },
+    {
+      "rank": 41,
+      "prev_rank": 1042,
+      "rank_delta": "+1001",
+      "id": "1Qv3Zv8QQeY4pQpTGebWuR",
+      "name": "TAVA REVOLTADA",
+      "url": "https://open.spotify.com/track/1Qv3Zv8QQeY4pQpTGebWuR",
+      "artists": [
+        {
+          "id": "0NseDkNLAVBv2OZY5wquS7",
+          "name": "Mc India",
+          "url": "https://open.spotify.com/artist/0NseDkNLAVBv2OZY5wquS7"
+        },
+        {
+          "id": "6Y7e2jet1yvaymbzwOn4Fa",
+          "name": "dj andreoli",
+          "url": "https://open.spotify.com/artist/6Y7e2jet1yvaymbzwOn4Fa"
+        },
+        {
+          "id": "2bo0CtOoshKaYid6gZ9Xwt",
+          "name": "DJ MATHEUS PDS",
+          "url": "https://open.spotify.com/artist/2bo0CtOoshKaYid6gZ9Xwt"
+        },
+        {
+          "id": "5of4vDWRl3sfSXJ0lX28ew",
+          "name": "Dj Novvas",
+          "url": "https://open.spotify.com/artist/5of4vDWRl3sfSXJ0lX28ew"
+        },
+        {
+          "id": "4l2evsJUcNclqqf1PfCRdw",
+          "name": "dj fonseca 062",
+          "url": "https://open.spotify.com/artist/4l2evsJUcNclqqf1PfCRdw"
+        },
+        {
+          "id": "6qrqAYlS6lUj2BVXax7SZW",
+          "name": "Mc Jacaré",
+          "url": "https://open.spotify.com/artist/6qrqAYlS6lUj2BVXax7SZW"
+        }
+      ],
+      "artist_names": "Mc India, dj andreoli, DJ MATHEUS PDS, Dj Novvas, dj fonseca 062, Mc Jacaré",
+      "album": {
+        "name": "TAVA REVOLTADA",
+        "image": "https://i.scdn.co/image/ab67616d0000b2737e12b3de9b46a679408136f2"
+      },
+      "duration_ms": 136620,
+      "plays": 6,
+      "minutes": 14,
+      "share_pct": 0.3
+    },
+    {
+      "rank": 42,
       "prev_rank": 215,
-      "rank_delta": "+176",
+      "rank_delta": "+173",
       "id": "55pBIZO1cqoldeqpp5WR7H",
       "name": "the cure",
       "url": "https://open.spotify.com/track/55pBIZO1cqoldeqpp5WR7H",
@@ -1266,9 +1378,9 @@
       "share_pct": 0.2
     },
     {
-      "rank": 40,
+      "rank": 43,
       "prev_rank": 10,
-      "rank_delta": "-30",
+      "rank_delta": "-33",
       "id": "55d7fAJmM0R2TDfuHWPwnc",
       "name": "Blossom",
       "url": "https://open.spotify.com/track/55d7fAJmM0R2TDfuHWPwnc",
@@ -1290,9 +1402,9 @@
       "share_pct": 0.2
     },
     {
-      "rank": 41,
+      "rank": 44,
       "prev_rank": 81,
-      "rank_delta": "+40",
+      "rank_delta": "+37",
       "id": "2qnP80eqDwpQHdFnYA1dQN",
       "name": "q prazer",
       "url": "https://open.spotify.com/track/2qnP80eqDwpQHdFnYA1dQN",
@@ -1314,7 +1426,7 @@
       "share_pct": 0.2
     },
     {
-      "rank": 42,
+      "rank": 45,
       "prev_rank": null,
       "rank_delta": "new",
       "id": "5GK1GYXH16RdfmltogHhAk",
@@ -1338,9 +1450,9 @@
       "share_pct": 0.2
     },
     {
-      "rank": 43,
+      "rank": 46,
       "prev_rank": 29,
-      "rank_delta": "-14",
+      "rank_delta": "-17",
       "id": "1qamKCfDlcPV44niEiQsOa",
       "name": "Faço Chover (It Will Rain)",
       "url": "https://open.spotify.com/track/1qamKCfDlcPV44niEiQsOa",
@@ -1362,9 +1474,9 @@
       "share_pct": 0.2
     },
     {
-      "rank": 44,
+      "rank": 47,
       "prev_rank": 185,
-      "rank_delta": "+141",
+      "rank_delta": "+138",
       "id": "6lgY9ySDHAXfYVT3OiD5YX",
       "name": "CHEIO DE FOGO",
       "url": "https://open.spotify.com/track/6lgY9ySDHAXfYVT3OiD5YX",
@@ -1406,48 +1518,9 @@
       "share_pct": 0.2
     },
     {
-      "rank": 45,
-      "prev_rank": 35,
-      "rank_delta": "-10",
-      "id": "5dxHYAiCZnqsolgrrbfVU6",
-      "name": "BEBIDA DROGA E SEXO",
-      "url": "https://open.spotify.com/track/5dxHYAiCZnqsolgrrbfVU6",
-      "artists": [
-        {
-          "id": "466CdZBDPcGn9fuvBhzRRk",
-          "name": "Mc Neguinho do Morro",
-          "url": "https://open.spotify.com/artist/466CdZBDPcGn9fuvBhzRRk"
-        },
-        {
-          "id": "7ufHJna3thtyJ5b2X7zY3W",
-          "name": "MC Donzela",
-          "url": "https://open.spotify.com/artist/7ufHJna3thtyJ5b2X7zY3W"
-        },
-        {
-          "id": "3kyCaYYNMNumGoI3Gn179C",
-          "name": "DJ NDM",
-          "url": "https://open.spotify.com/artist/3kyCaYYNMNumGoI3Gn179C"
-        },
-        {
-          "id": "5rDBnqOlE9v4vZRFC5QNKm",
-          "name": "MITOS ENTRETENIMENTO",
-          "url": "https://open.spotify.com/artist/5rDBnqOlE9v4vZRFC5QNKm"
-        }
-      ],
-      "artist_names": "Mc Neguinho do Morro, MC Donzela, DJ NDM, MITOS ENTRETENIMENTO",
-      "album": {
-        "name": "BEBIDA DROGA E SEXO",
-        "image": "https://i.scdn.co/image/ab67616d0000b2739707f207ca2c003d0578c2e8"
-      },
-      "duration_ms": 162461,
-      "plays": 5,
-      "minutes": 14,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 46,
+      "rank": 48,
       "prev_rank": 23,
-      "rank_delta": "-23",
+      "rank_delta": "-25",
       "id": "1r5xSeHHrnnAPlZD8s03N1",
       "name": "Codinome Exagerado",
       "url": "https://open.spotify.com/track/1r5xSeHHrnnAPlZD8s03N1",
@@ -1474,9 +1547,9 @@
       "share_pct": 0.2
     },
     {
-      "rank": 47,
+      "rank": 49,
       "prev_rank": 187,
-      "rank_delta": "+140",
+      "rank_delta": "+138",
       "id": "73qEULdBFbdY4L5j9Ptl97",
       "name": "Mapa De Estrelas",
       "url": "https://open.spotify.com/track/73qEULdBFbdY4L5j9Ptl97",
@@ -1498,9 +1571,9 @@
       "share_pct": 0.2
     },
     {
-      "rank": 48,
+      "rank": 50,
       "prev_rank": 25,
-      "rank_delta": "-23",
+      "rank_delta": "-25",
       "id": "5xebls1ZOUqKDVVwQA5YDG",
       "name": "QUANDO EU TOMO GIN DE 10",
       "url": "https://open.spotify.com/track/5xebls1ZOUqKDVVwQA5YDG",
@@ -1530,64 +1603,6 @@
       "plays": 5,
       "minutes": 12,
       "share_pct": 0.2
-    },
-    {
-      "rank": 49,
-      "prev_rank": 355,
-      "rank_delta": "+306",
-      "id": "2qyHXtXDP4Gb0x6WjeMIeu",
-      "name": "BODY TYPE",
-      "url": "https://open.spotify.com/track/2qyHXtXDP4Gb0x6WjeMIeu",
-      "artists": [
-        {
-          "id": "6tzRZ39aZlNqlUzQlkuhDV",
-          "name": "Pabllo Vittar",
-          "url": "https://open.spotify.com/artist/6tzRZ39aZlNqlUzQlkuhDV"
-        },
-        {
-          "id": "6BXiBj4eAZsiynbcmSRHUs",
-          "name": "Urias",
-          "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs"
-        }
-      ],
-      "artist_names": "Pabllo Vittar, Urias",
-      "album": {
-        "name": "LOST IN LUST",
-        "image": "https://i.scdn.co/image/ab67616d0000b27344ebf0aeed35fd4a118aad99"
-      },
-      "duration_ms": 146500,
-      "plays": 5,
-      "minutes": 12,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 50,
-      "prev_rank": 351,
-      "rank_delta": "+301",
-      "id": "1nSF7mrf2Wt4VKsN3cemM2",
-      "name": "Voz Do Brasil",
-      "url": "https://open.spotify.com/track/1nSF7mrf2Wt4VKsN3cemM2",
-      "artists": [
-        {
-          "id": "6BXiBj4eAZsiynbcmSRHUs",
-          "name": "Urias",
-          "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs"
-        },
-        {
-          "id": "76hYPcWML9NGEh8LashwT5",
-          "name": "Major RD",
-          "url": "https://open.spotify.com/artist/76hYPcWML9NGEh8LashwT5"
-        }
-      ],
-      "artist_names": "Urias, Major RD",
-      "album": {
-        "name": "CARRANCA",
-        "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926"
-      },
-      "duration_ms": 193920,
-      "plays": 5,
-      "minutes": 12,
-      "share_pct": 0.2
     }
   ],
   "top_artists": [
@@ -1600,16 +1615,31 @@
       "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs",
       "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
       "genres": [],
-      "plays": 167,
-      "minutes": 443,
+      "plays": 169,
+      "minutes": 451,
       "unique_tracks": 35,
-      "share_pct": 8.2,
+      "share_pct": 8.1,
       "top_track_name": "Everybody"
     },
     {
       "rank": 2,
+      "prev_rank": 381,
+      "rank_delta": "+379",
+      "id": "2f8xoxornfSw6ePzgyM9NO",
+      "name": "MC Jvila",
+      "url": "https://open.spotify.com/artist/2f8xoxornfSw6ePzgyM9NO",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
+      "genres": [],
+      "plays": 63,
+      "minutes": 224,
+      "unique_tracks": 6,
+      "share_pct": 3.0,
+      "top_track_name": "Geme Baixo"
+    },
+    {
+      "rank": 3,
       "prev_rank": 31,
-      "rank_delta": "+29",
+      "rank_delta": "+28",
       "id": "2Zs8oC4IDwNcanf2QU8jkM",
       "name": "Dj Brenno Paixão",
       "url": "https://open.spotify.com/artist/2Zs8oC4IDwNcanf2QU8jkM",
@@ -1618,23 +1648,8 @@
       "plays": 60,
       "minutes": 130,
       "unique_tracks": 9,
-      "share_pct": 3.0,
-      "top_track_name": "Rua do Ouro"
-    },
-    {
-      "rank": 3,
-      "prev_rank": 381,
-      "rank_delta": "+378",
-      "id": "2f8xoxornfSw6ePzgyM9NO",
-      "name": "MC Jvila",
-      "url": "https://open.spotify.com/artist/2f8xoxornfSw6ePzgyM9NO",
-      "image": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
-      "genres": [],
-      "plays": 59,
-      "minutes": 204,
-      "unique_tracks": 5,
       "share_pct": 2.9,
-      "top_track_name": "Geme Baixo"
+      "top_track_name": "Rua do Ouro"
     },
     {
       "rank": 4,
@@ -1645,10 +1660,10 @@
       "url": "https://open.spotify.com/artist/7gIeuq2qBfYhO1budb6TSQ",
       "image": "https://i.scdn.co/image/ab6761610000e5ebb1b6298b4208d4b9efa31953",
       "genres": [],
-      "plays": 56,
-      "minutes": 246,
+      "plays": 57,
+      "minutes": 251,
       "unique_tracks": 8,
-      "share_pct": 2.8,
+      "share_pct": 2.7,
       "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
     },
     {
@@ -1658,18 +1673,33 @@
       "id": "2A3i7OnSUdZB3FXX5Qv3Wp",
       "name": "DJ Dael",
       "url": "https://open.spotify.com/artist/2A3i7OnSUdZB3FXX5Qv3Wp",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb737fea695e6b04bd3f2ed7bc",
       "genres": [],
-      "plays": 53,
-      "minutes": 186,
-      "unique_tracks": 3,
-      "share_pct": 2.6,
+      "plays": 56,
+      "minutes": 202,
+      "unique_tracks": 4,
+      "share_pct": 2.7,
       "top_track_name": "Geme Baixo"
     },
     {
       "rank": 6,
+      "prev_rank": null,
+      "rank_delta": "new",
+      "id": "0PNcEYeVDBqbywI00Y3ANT",
+      "name": "Honaiser",
+      "url": "https://open.spotify.com/artist/0PNcEYeVDBqbywI00Y3ANT",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebf33dce02fe47efb0dae6de29",
+      "genres": [],
+      "plays": 49,
+      "minutes": 190,
+      "unique_tracks": 2,
+      "share_pct": 2.4,
+      "top_track_name": "Geme Baixo"
+    },
+    {
+      "rank": 7,
       "prev_rank": 32,
-      "rank_delta": "+26",
+      "rank_delta": "+25",
       "id": "5O2vMwEiTxszw0kbhYKVAU",
       "name": "SAM SAM",
       "url": "https://open.spotify.com/artist/5O2vMwEiTxszw0kbhYKVAU",
@@ -1682,9 +1712,9 @@
       "top_track_name": "Rua do Ouro"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "prev_rank": 112,
-      "rank_delta": "+105",
+      "rank_delta": "+104",
       "id": "00FQb4jTyendYWaN8pK0wa",
       "name": "Lana Del Rey",
       "url": "https://open.spotify.com/artist/00FQb4jTyendYWaN8pK0wa",
@@ -1693,13 +1723,28 @@
       "plays": 48,
       "minutes": 196,
       "unique_tracks": 26,
-      "share_pct": 2.4,
+      "share_pct": 2.3,
       "top_track_name": "Video Games"
     },
     {
-      "rank": 8,
+      "rank": 9,
+      "prev_rank": null,
+      "rank_delta": "new",
+      "id": "4yFJeWVY6IZLc5KcYCvtBE",
+      "name": "G.A",
+      "url": "https://open.spotify.com/artist/4yFJeWVY6IZLc5KcYCvtBE",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebbb7d659cd708d7e56e48ad5a",
+      "genres": [],
+      "plays": 48,
+      "minutes": 182,
+      "unique_tracks": 2,
+      "share_pct": 2.3,
+      "top_track_name": "Geme Baixo"
+    },
+    {
+      "rank": 10,
       "prev_rank": 4,
-      "rank_delta": "-4",
+      "rank_delta": "-6",
       "id": "5kn7l4yaJxtNhj583LmL9L",
       "name": "Gaby Amarantos",
       "url": "https://open.spotify.com/artist/5kn7l4yaJxtNhj583LmL9L",
@@ -1708,38 +1753,8 @@
       "plays": 48,
       "minutes": 110,
       "unique_tracks": 9,
-      "share_pct": 2.4,
+      "share_pct": 2.3,
       "top_track_name": "Te Amo Fudido"
-    },
-    {
-      "rank": 9,
-      "prev_rank": null,
-      "rank_delta": "new",
-      "id": "0PNcEYeVDBqbywI00Y3ANT",
-      "name": "Honaiser",
-      "url": "https://open.spotify.com/artist/0PNcEYeVDBqbywI00Y3ANT",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
-      "genres": [],
-      "plays": 47,
-      "minutes": 182,
-      "unique_tracks": 2,
-      "share_pct": 2.3,
-      "top_track_name": "Geme Baixo"
-    },
-    {
-      "rank": 10,
-      "prev_rank": null,
-      "rank_delta": "new",
-      "id": "4yFJeWVY6IZLc5KcYCvtBE",
-      "name": "G.A",
-      "url": "https://open.spotify.com/artist/4yFJeWVY6IZLc5KcYCvtBE",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
-      "genres": [],
-      "plays": 46,
-      "minutes": 174,
-      "unique_tracks": 2,
-      "share_pct": 2.3,
-      "top_track_name": "Geme Baixo"
     },
     {
       "rank": 11,
@@ -1748,10 +1763,10 @@
       "id": "1tPQcKxMrvf09Ry8zk68gt",
       "name": "DJ JOÃO PEREIRA",
       "url": "https://open.spotify.com/artist/1tPQcKxMrvf09Ry8zk68gt",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb31aa0f9b66034bbb473f6595",
       "genres": [],
-      "plays": 44,
-      "minutes": 167,
+      "plays": 46,
+      "minutes": 175,
       "unique_tracks": 1,
       "share_pct": 2.2,
       "top_track_name": "Geme Baixo"
@@ -1763,10 +1778,10 @@
       "id": "0WvTL8PecsD3VxRGuHdSxj",
       "name": "Galdino",
       "url": "https://open.spotify.com/artist/0WvTL8PecsD3VxRGuHdSxj",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebd63e3ebd700502d154d49d3c",
       "genres": [],
-      "plays": 44,
-      "minutes": 167,
+      "plays": 46,
+      "minutes": 175,
       "unique_tracks": 1,
       "share_pct": 2.2,
       "top_track_name": "Geme Baixo"
@@ -1778,10 +1793,10 @@
       "id": "78Y1NpgD0yMKoBetaYlUzS",
       "name": "Menor MC",
       "url": "https://open.spotify.com/artist/78Y1NpgD0yMKoBetaYlUzS",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebc9b772ad11a7287f6903bc27",
       "genres": [],
-      "plays": 44,
-      "minutes": 167,
+      "plays": 46,
+      "minutes": 175,
       "unique_tracks": 1,
       "share_pct": 2.2,
       "top_track_name": "Geme Baixo"
@@ -1803,8 +1818,23 @@
     },
     {
       "rank": 15,
+      "prev_rank": 25,
+      "rank_delta": "+10",
+      "id": "29u3JaZVRn9ICRK7M82Ynr",
+      "name": "DLIMA7",
+      "url": "https://open.spotify.com/artist/29u3JaZVRn9ICRK7M82Ynr",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb50eb6fa6ea9f5e57f8509e01",
+      "genres": [],
+      "plays": 40,
+      "minutes": 136,
+      "unique_tracks": 5,
+      "share_pct": 1.9,
+      "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
+    },
+    {
+      "rank": 16,
       "prev_rank": 422,
-      "rank_delta": "+407",
+      "rank_delta": "+406",
       "id": "19ra5tSw0tWufvUp8GotLo",
       "name": "George Michael",
       "url": "https://open.spotify.com/artist/19ra5tSw0tWufvUp8GotLo",
@@ -1817,24 +1847,24 @@
       "top_track_name": "Cowboys and Angels - 2010 Remastered Version"
     },
     {
-      "rank": 16,
-      "prev_rank": 25,
-      "rank_delta": "+9",
-      "id": "29u3JaZVRn9ICRK7M82Ynr",
-      "name": "DLIMA7",
-      "url": "https://open.spotify.com/artist/29u3JaZVRn9ICRK7M82Ynr",
-      "image": "https://i.scdn.co/image/ab67616d0000b2734ddb7298457561d7cf38d5aa",
+      "rank": 17,
+      "prev_rank": 9,
+      "rank_delta": "-8",
+      "id": "466CdZBDPcGn9fuvBhzRRk",
+      "name": "Mc Neguinho do Morro",
+      "url": "https://open.spotify.com/artist/466CdZBDPcGn9fuvBhzRRk",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb6ff7531752a4173b337b539d",
       "genres": [],
-      "plays": 39,
-      "minutes": 131,
-      "unique_tracks": 5,
-      "share_pct": 1.9,
-      "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
+      "plays": 38,
+      "minutes": 84,
+      "unique_tracks": 6,
+      "share_pct": 1.8,
+      "top_track_name": "Gin de 10"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "prev_rank": 74,
-      "rank_delta": "+57",
+      "rank_delta": "+56",
       "id": "4HP9KltldfmkH2M2pQozzN",
       "name": "Ana Carolina",
       "url": "https://open.spotify.com/artist/4HP9KltldfmkH2M2pQozzN",
@@ -1843,53 +1873,38 @@
       "plays": 36,
       "minutes": 145,
       "unique_tracks": 5,
-      "share_pct": 1.8,
+      "share_pct": 1.7,
       "top_track_name": "Encostar na Tua"
     },
     {
-      "rank": 18,
+      "rank": 19,
       "prev_rank": 21,
-      "rank_delta": "+3",
+      "rank_delta": "+2",
       "id": "1kq4buzqp7pWWozhbc1vOg",
       "name": "Bernardo Gomes",
       "url": "https://open.spotify.com/artist/1kq4buzqp7pWWozhbc1vOg",
-      "image": "https://i.scdn.co/image/ab67616d0000b2734ddb7298457561d7cf38d5aa",
+      "image": "https://i.scdn.co/image/ab6761610000e5eba8f209db2282849c171f3fab",
       "genres": [],
-      "plays": 35,
-      "minutes": 126,
-      "unique_tracks": 4,
-      "share_pct": 1.7,
-      "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
-    },
-    {
-      "rank": 19,
-      "prev_rank": 24,
-      "rank_delta": "+5",
-      "id": "7ub8q6QONytBzB5nEuq2te",
-      "name": "Iguzin",
-      "url": "https://open.spotify.com/artist/7ub8q6QONytBzB5nEuq2te",
-      "image": "https://i.scdn.co/image/ab67616d0000b2734ddb7298457561d7cf38d5aa",
-      "genres": [],
-      "plays": 35,
-      "minutes": 123,
+      "plays": 36,
+      "minutes": 131,
       "unique_tracks": 4,
       "share_pct": 1.7,
       "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
     },
     {
       "rank": 20,
-      "prev_rank": 9,
-      "rank_delta": "-11",
-      "id": "466CdZBDPcGn9fuvBhzRRk",
-      "name": "Mc Neguinho do Morro",
-      "url": "https://open.spotify.com/artist/466CdZBDPcGn9fuvBhzRRk",
-      "image": "https://i.scdn.co/image/ab6761610000e5eb6ff7531752a4173b337b539d",
+      "prev_rank": 24,
+      "rank_delta": "+4",
+      "id": "7ub8q6QONytBzB5nEuq2te",
+      "name": "Iguzin",
+      "url": "https://open.spotify.com/artist/7ub8q6QONytBzB5nEuq2te",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebb02d9aa3b29ccd2588b7163d",
       "genres": [],
-      "plays": 35,
-      "minutes": 77,
-      "unique_tracks": 5,
+      "plays": 36,
+      "minutes": 128,
+      "unique_tracks": 4,
       "share_pct": 1.7,
-      "top_track_name": "Gin de 10"
+      "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
     },
     {
       "rank": 21,
@@ -1900,8 +1915,8 @@
       "url": "https://open.spotify.com/artist/1LkRepfjV4zoEgl8IopZtX",
       "image": "https://i.scdn.co/image/ab67616d0000b2734ddb7298457561d7cf38d5aa",
       "genres": [],
-      "plays": 34,
-      "minutes": 121,
+      "plays": 35,
+      "minutes": 126,
       "unique_tracks": 4,
       "share_pct": 1.7,
       "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
@@ -1915,8 +1930,8 @@
       "url": "https://open.spotify.com/artist/3IGD9W9i4JwkWkGSRH6tND",
       "image": "https://i.scdn.co/image/ab67616d0000b2734ddb7298457561d7cf38d5aa",
       "genres": [],
-      "plays": 34,
-      "minutes": 120,
+      "plays": 35,
+      "minutes": 125,
       "unique_tracks": 4,
       "share_pct": 1.7,
       "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
@@ -1930,16 +1945,31 @@
       "url": "https://open.spotify.com/artist/4o3iHfv6VQMClnSGkieKh5",
       "image": "https://i.scdn.co/image/ab67616d0000b2734ddb7298457561d7cf38d5aa",
       "genres": [],
-      "plays": 33,
-      "minutes": 118,
+      "plays": 34,
+      "minutes": 123,
       "unique_tracks": 3,
       "share_pct": 1.6,
       "top_track_name": "Resenha dos Amigos 1.0 ( Especial )"
     },
     {
       "rank": 24,
+      "prev_rank": 7,
+      "rank_delta": "-17",
+      "id": "57pVvBwa3ZCR9LsVlkLXj7",
+      "name": "Vanessa Da Mata",
+      "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb0726b3a2a4db36495765f020",
+      "genres": [],
+      "plays": 31,
+      "minutes": 102,
+      "unique_tracks": 8,
+      "share_pct": 1.5,
+      "top_track_name": "Me Adora, Mas"
+    },
+    {
+      "rank": 25,
       "prev_rank": 29,
-      "rank_delta": "+5",
+      "rank_delta": "+4",
       "id": "6zpNfYJcPavd1pqLXKiSvl",
       "name": "Edson & Hudson",
       "url": "https://open.spotify.com/artist/6zpNfYJcPavd1pqLXKiSvl",
@@ -1952,13 +1982,13 @@
       "top_track_name": "Azul"
     },
     {
-      "rank": 25,
+      "rank": 26,
       "prev_rank": 137,
-      "rank_delta": "+112",
+      "rank_delta": "+111",
       "id": "3EWwR3BxuCaiYKniPGDjE7",
       "name": "Majur",
       "url": "https://open.spotify.com/artist/3EWwR3BxuCaiYKniPGDjE7",
-      "image": "https://i.scdn.co/image/ab67616d0000b2732250529ebdecd74b0922d63a",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebd1976585ef68e5f93dd4f095",
       "genres": [],
       "plays": 29,
       "minutes": 98,
@@ -1967,9 +1997,24 @@
       "top_track_name": "Tudo Ou Nada"
     },
     {
-      "rank": 26,
+      "rank": 27,
+      "prev_rank": 18,
+      "rank_delta": "-9",
+      "id": "1VgGaAocQcDmFfazjofQQ6",
+      "name": "MC NINA",
+      "url": "https://open.spotify.com/artist/1VgGaAocQcDmFfazjofQQ6",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebddae93b352da0c84a343c73b",
+      "genres": [],
+      "plays": 29,
+      "minutes": 63,
+      "unique_tracks": 5,
+      "share_pct": 1.4,
+      "top_track_name": "Gin de 10"
+    },
+    {
+      "rank": 28,
       "prev_rank": 23,
-      "rank_delta": "-3",
+      "rank_delta": "-5",
       "id": "0xXEI1dXDaCOmkIPNYtPWF",
       "name": "Mac Júlia",
       "url": "https://open.spotify.com/artist/0xXEI1dXDaCOmkIPNYtPWF",
@@ -1982,24 +2027,9 @@
       "top_track_name": "Rua do Ouro"
     },
     {
-      "rank": 27,
-      "prev_rank": 18,
-      "rank_delta": "-9",
-      "id": "1VgGaAocQcDmFfazjofQQ6",
-      "name": "MC NINA",
-      "url": "https://open.spotify.com/artist/1VgGaAocQcDmFfazjofQQ6",
-      "image": "https://i.scdn.co/image/ab6761610000e5ebddae93b352da0c84a343c73b",
-      "genres": [],
-      "plays": 27,
-      "minutes": 58,
-      "unique_tracks": 3,
-      "share_pct": 1.3,
-      "top_track_name": "Gin de 10"
-    },
-    {
-      "rank": 28,
+      "rank": 29,
       "prev_rank": 2,
-      "rank_delta": "-26",
+      "rank_delta": "-27",
       "id": "6Kps94g1Npexh3LrinIOvC",
       "name": "Calcinha Preta",
       "url": "https://open.spotify.com/artist/6Kps94g1Npexh3LrinIOvC",
@@ -2012,9 +2042,9 @@
       "top_track_name": "Faço Chover (It Will Rain)"
     },
     {
-      "rank": 29,
+      "rank": 30,
       "prev_rank": 49,
-      "rank_delta": "+20",
+      "rank_delta": "+19",
       "id": "1rdXEdH8SRIqbuTbzQzd93",
       "name": "Jaloo",
       "url": "https://open.spotify.com/artist/1rdXEdH8SRIqbuTbzQzd93",
@@ -2027,9 +2057,9 @@
       "top_track_name": "A verdade é que a cidade vai me matar"
     },
     {
-      "rank": 30,
+      "rank": 31,
       "prev_rank": 573,
-      "rank_delta": "+543",
+      "rank_delta": "+542",
       "id": "37ZflmHTdxkSLQuT8w9NBs",
       "name": "Criolo",
       "url": "https://open.spotify.com/artist/37ZflmHTdxkSLQuT8w9NBs",
@@ -2042,9 +2072,9 @@
       "top_track_name": "Algoritmo Íntimo"
     },
     {
-      "rank": 31,
+      "rank": 32,
       "prev_rank": 6,
-      "rank_delta": "-25",
+      "rank_delta": "-26",
       "id": "6tzRZ39aZlNqlUzQlkuhDV",
       "name": "Pabllo Vittar",
       "url": "https://open.spotify.com/artist/6tzRZ39aZlNqlUzQlkuhDV",
@@ -2055,21 +2085,6 @@
       "unique_tracks": 2,
       "share_pct": 1.2,
       "top_track_name": "Everybody"
-    },
-    {
-      "rank": 32,
-      "prev_rank": 7,
-      "rank_delta": "-25",
-      "id": "57pVvBwa3ZCR9LsVlkLXj7",
-      "name": "Vanessa Da Mata",
-      "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7",
-      "image": "https://i.scdn.co/image/ab6761610000e5eb0726b3a2a4db36495765f020",
-      "genres": [],
-      "plays": 24,
-      "minutes": 76,
-      "unique_tracks": 6,
-      "share_pct": 1.2,
-      "top_track_name": "Me Adora, Mas"
     },
     {
       "rank": 33,
@@ -2118,8 +2133,23 @@
     },
     {
       "rank": 36,
+      "prev_rank": 86,
+      "rank_delta": "+50",
+      "id": "6Y7e2jet1yvaymbzwOn4Fa",
+      "name": "dj andreoli",
+      "url": "https://open.spotify.com/artist/6Y7e2jet1yvaymbzwOn4Fa",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebc457339e8b393be5465d6923",
+      "genres": [],
+      "plays": 20,
+      "minutes": 48,
+      "unique_tracks": 6,
+      "share_pct": 1.0,
+      "top_track_name": "TAVA REVOLTADA"
+    },
+    {
+      "rank": 37,
       "prev_rank": 271,
-      "rank_delta": "+235",
+      "rank_delta": "+234",
       "id": "1McMsnEElThX1knmY4oliG",
       "name": "Olivia Rodrigo",
       "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG",
@@ -2132,9 +2162,9 @@
       "top_track_name": "the cure"
     },
     {
-      "rank": 37,
+      "rank": 38,
       "prev_rank": 296,
-      "rank_delta": "+259",
+      "rank_delta": "+258",
       "id": "5YGY8feqx7naU7z4HrwZM6",
       "name": "Miley Cyrus",
       "url": "https://open.spotify.com/artist/5YGY8feqx7naU7z4HrwZM6",
@@ -2147,9 +2177,9 @@
       "top_track_name": "Nothing Breaks Like a Heart (feat. Miley Cyrus)"
     },
     {
-      "rank": 38,
+      "rank": 39,
       "prev_rank": 10,
-      "rank_delta": "-28",
+      "rank_delta": "-29",
       "id": "0XfQBWgzisaS9ltDV9bXAS",
       "name": "Honey Dijon",
       "url": "https://open.spotify.com/artist/0XfQBWgzisaS9ltDV9bXAS",
@@ -2162,21 +2192,6 @@
       "top_track_name": "Everybody"
     },
     {
-      "rank": 39,
-      "prev_rank": 86,
-      "rank_delta": "+47",
-      "id": "6Y7e2jet1yvaymbzwOn4Fa",
-      "name": "dj andreoli",
-      "url": "https://open.spotify.com/artist/6Y7e2jet1yvaymbzwOn4Fa",
-      "image": "https://i.scdn.co/image/ab6761610000e5ebc457339e8b393be5465d6923",
-      "genres": [],
-      "plays": 19,
-      "minutes": 46,
-      "unique_tracks": 6,
-      "share_pct": 0.9,
-      "top_track_name": "TAVA REVOLTADA"
-    },
-    {
       "rank": 40,
       "prev_rank": 8,
       "rank_delta": "-32",
@@ -2185,9 +2200,9 @@
       "url": "https://open.spotify.com/artist/2QLSJqqGIstNbO6nYRR16o",
       "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
       "genres": [],
-      "plays": 18,
-      "minutes": 57,
-      "unique_tracks": 10,
+      "plays": 19,
+      "minutes": 61,
+      "unique_tracks": 11,
       "share_pct": 0.9,
       "top_track_name": "q prazer"
     },
@@ -2200,8 +2215,8 @@
       "url": "https://open.spotify.com/artist/7ufHJna3thtyJ5b2X7zY3W",
       "image": "https://i.scdn.co/image/ab67616d0000b273f77c05205b82219682f5e8c9",
       "genres": [],
-      "plays": 18,
-      "minutes": 42,
+      "plays": 19,
+      "minutes": 45,
       "unique_tracks": 4,
       "share_pct": 0.9,
       "top_track_name": "VOU DANÇAR,VOU BEBER"
@@ -2255,6 +2270,21 @@
       "rank": 45,
       "prev_rank": null,
       "rank_delta": "new",
+      "id": "6jJ0s89eD6GaHleKKya26X",
+      "name": "Katy Perry",
+      "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebb2fc60388e7581b878a2a4a8",
+      "genres": [],
+      "plays": 16,
+      "minutes": 56,
+      "unique_tracks": 5,
+      "share_pct": 0.8,
+      "top_track_name": "Legendary Lovers"
+    },
+    {
+      "rank": 46,
+      "prev_rank": null,
+      "rank_delta": "new",
       "id": "7GlBOeep6PqTfFi59PTUUN",
       "name": "Chappell Roan",
       "url": "https://open.spotify.com/artist/7GlBOeep6PqTfFi59PTUUN",
@@ -2267,9 +2297,9 @@
       "top_track_name": "Good Luck, Babe!"
     },
     {
-      "rank": 46,
+      "rank": 47,
       "prev_rank": 295,
-      "rank_delta": "+249",
+      "rank_delta": "+248",
       "id": "3hv9jJF3adDNsBSIQDqcjp",
       "name": "Mark Ronson",
       "url": "https://open.spotify.com/artist/3hv9jJF3adDNsBSIQDqcjp",
@@ -2282,7 +2312,22 @@
       "top_track_name": "Nothing Breaks Like a Heart (feat. Miley Cyrus)"
     },
     {
-      "rank": 47,
+      "rank": 48,
+      "prev_rank": 154,
+      "rank_delta": "+106",
+      "id": "1n4E2Ua058VwEmX9oC4B7Y",
+      "name": "Camila Miranda",
+      "url": "https://open.spotify.com/artist/1n4E2Ua058VwEmX9oC4B7Y",
+      "image": "https://i.scdn.co/image/ab67616d0000b273d235f98659a23776266f90df",
+      "genres": [],
+      "plays": 15,
+      "minutes": 51,
+      "unique_tracks": 3,
+      "share_pct": 0.7,
+      "top_track_name": "Resenha dos Amigos 2.0 ( Especial )"
+    },
+    {
+      "rank": 49,
       "prev_rank": null,
       "rank_delta": "new",
       "id": "1U1el3k54VvEUzo3ybLPlM",
@@ -2297,9 +2342,9 @@
       "top_track_name": "See You Again (feat. Kali Uchis)"
     },
     {
-      "rank": 48,
+      "rank": 50,
       "prev_rank": 66,
-      "rank_delta": "+18",
+      "rank_delta": "+16",
       "id": "1nca3OA1kKCpP6aPJcBL92",
       "name": "Paula Fernandes",
       "url": "https://open.spotify.com/artist/1nca3OA1kKCpP6aPJcBL92",
@@ -2310,41 +2355,23 @@
       "unique_tracks": 1,
       "share_pct": 0.7,
       "top_track_name": "Traidor"
-    },
-    {
-      "rank": 49,
-      "prev_rank": 426,
-      "rank_delta": "+377",
-      "id": "0LcJLqbBmaGUft1e9Mm8HV",
-      "name": "ABBA",
-      "url": "https://open.spotify.com/artist/0LcJLqbBmaGUft1e9Mm8HV",
-      "image": "https://i.scdn.co/image/ab6761610000e5eb144d2bd5d672fcb0f38be00b",
-      "genres": [],
-      "plays": 14,
-      "minutes": 51,
-      "unique_tracks": 4,
-      "share_pct": 0.7,
-      "top_track_name": "The Winner Takes It All"
-    },
-    {
-      "rank": 50,
-      "prev_rank": 154,
-      "rank_delta": "+104",
-      "id": "1n4E2Ua058VwEmX9oC4B7Y",
-      "name": "Camila Miranda",
-      "url": "https://open.spotify.com/artist/1n4E2Ua058VwEmX9oC4B7Y",
-      "image": "https://i.scdn.co/image/ab67616d0000b273d235f98659a23776266f90df",
-      "genres": [],
-      "plays": 14,
-      "minutes": 46,
-      "unique_tracks": 2,
-      "share_pct": 0.7,
-      "top_track_name": "Resenha dos Amigos 2.0 ( Especial )"
     }
   ],
   "top_albums": [
     {
       "rank": 1,
+      "name": "CARRANCA",
+      "artist_name": "Urias",
+      "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926",
+      "url": "https://open.spotify.com/track/0GgqdsNk1WAb0UVbnACJlf",
+      "plays": 54,
+      "minutes": 146,
+      "unique_tracks": 11,
+      "top_track_name": "Herança",
+      "share_pct": 2.6
+    },
+    {
+      "rank": 2,
       "name": "HER MIND",
       "artist_name": "Urias",
       "image": "https://i.scdn.co/image/ab67616d0000b2731408c1b60f71e68d0b84b789",
@@ -2353,19 +2380,7 @@
       "minutes": 131,
       "unique_tracks": 10,
       "top_track_name": "Neo Thang",
-      "share_pct": 2.6
-    },
-    {
-      "rank": 2,
-      "name": "CARRANCA",
-      "artist_name": "Urias",
-      "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926",
-      "url": "https://open.spotify.com/track/0GgqdsNk1WAb0UVbnACJlf",
-      "plays": 52,
-      "minutes": 137,
-      "unique_tracks": 11,
-      "top_track_name": "Herança",
-      "share_pct": 2.6
+      "share_pct": 2.5
     },
     {
       "rank": 3,
@@ -2373,8 +2388,8 @@
       "artist_name": "MC Jvila",
       "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
       "url": "https://open.spotify.com/track/1YHEv0Afxh1TqrnuWtBENJ",
-      "plays": 44,
-      "minutes": 167,
+      "plays": 46,
+      "minutes": 175,
       "unique_tracks": 1,
       "top_track_name": "Geme Baixo",
       "share_pct": 2.2
@@ -2389,7 +2404,7 @@
       "minutes": 83,
       "unique_tracks": 8,
       "top_track_name": "Te Amo Fudido",
-      "share_pct": 1.9
+      "share_pct": 1.8
     },
     {
       "rank": 5,
@@ -2401,7 +2416,7 @@
       "minutes": 96,
       "unique_tracks": 4,
       "top_track_name": "Tudo Ou Nada",
-      "share_pct": 1.4
+      "share_pct": 1.3
     },
     {
       "rank": 6,
@@ -2573,14 +2588,14 @@
     },
     {
       "rank": 20,
-      "name": "Resenha dos Amigos 2.0 ( Especial )",
-      "artist_name": "DG e Batidão Stronda",
-      "image": "https://i.scdn.co/image/ab67616d0000b273d235f98659a23776266f90df",
-      "url": "https://open.spotify.com/track/7wW8HwFnKatnDBIFmbOLc5",
+      "name": "Todas Elas",
+      "artist_name": "Vanessa Da Mata",
+      "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb",
+      "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
       "plays": 13,
-      "minutes": 41,
+      "minutes": 42,
       "unique_tracks": 1,
-      "top_track_name": "Resenha dos Amigos 2.0 ( Especial )",
+      "top_track_name": "Me Adora, Mas",
       "share_pct": 0.6
     }
   ],
@@ -2591,8 +2606,8 @@
     "album_name": "Geme Baixo",
     "album_image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
     "url": "https://open.spotify.com/track/1YHEv0Afxh1TqrnuWtBENJ",
-    "plays": 44,
-    "minutes": 167,
+    "plays": 46,
+    "minutes": 175,
     "max_day_date": "2026-12-14",
     "max_day_plays": 12
   },
@@ -2600,25 +2615,25 @@
     {
       "id": "0PNcEYeVDBqbywI00Y3ANT",
       "name": "Honaiser",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
-      "plays": 47,
-      "minutes": 182,
+      "image": "https://i.scdn.co/image/ab6761610000e5ebf33dce02fe47efb0dae6de29",
+      "plays": 49,
+      "minutes": 190,
       "url": "https://open.spotify.com/artist/0PNcEYeVDBqbywI00Y3ANT"
     },
     {
       "id": "0WvTL8PecsD3VxRGuHdSxj",
       "name": "Galdino",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
-      "plays": 44,
-      "minutes": 167,
+      "image": "https://i.scdn.co/image/ab6761610000e5ebd63e3ebd700502d154d49d3c",
+      "plays": 46,
+      "minutes": 175,
       "url": "https://open.spotify.com/artist/0WvTL8PecsD3VxRGuHdSxj"
     },
     {
       "id": "78Y1NpgD0yMKoBetaYlUzS",
       "name": "Menor MC",
-      "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
-      "plays": 44,
-      "minutes": 167,
+      "image": "https://i.scdn.co/image/ab6761610000e5ebc9b772ad11a7287f6903bc27",
+      "plays": 46,
+      "minutes": 175,
       "url": "https://open.spotify.com/artist/78Y1NpgD0yMKoBetaYlUzS"
     },
     {
@@ -2680,10 +2695,10 @@
     42,
     21,
     167,
-    223,
-    177,
-    157,
-    138,
+    235,
+    191,
+    171,
+    148,
     159,
     86,
     99,
@@ -2711,8 +2726,8 @@
     {
       "key": "qui",
       "label": "Qui",
-      "plays": 194,
-      "minutes": 615
+      "plays": 244,
+      "minutes": 799
     },
     {
       "key": "sex",
@@ -3009,13 +3024,13 @@
       "day": 31,
       "weekday": 3,
       "weekday_label": "Qui",
-      "plays": 1,
-      "minutes": 3,
-      "top_track": "HOT TO GO!"
+      "plays": 51,
+      "minutes": 187,
+      "top_track": "Legendary Lovers"
     }
   ],
   "spotify_short_term": {
-    "captured_at": "2026-12-31T17:45:37.725059+00:00",
+    "captured_at": "2026-12-31T23:04:30.314323+00:00",
     "top_artists": [
       {
         "rank": 1,
@@ -3073,6 +3088,15 @@
       },
       {
         "rank": 7,
+        "id": "57pVvBwa3ZCR9LsVlkLXj7",
+        "name": "Vanessa Da Mata",
+        "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb0726b3a2a4db36495765f020",
+        "genres": [],
+        "popularity": null
+      },
+      {
+        "rank": 8,
         "id": "7GlBOeep6PqTfFi59PTUUN",
         "name": "Chappell Roan",
         "url": "https://open.spotify.com/artist/7GlBOeep6PqTfFi59PTUUN",
@@ -3081,7 +3105,7 @@
         "popularity": null
       },
       {
-        "rank": 8,
+        "rank": 9,
         "id": "3PP6ghmOlDl2jaKaH0avUN",
         "name": "Black Country, New Road",
         "url": "https://open.spotify.com/artist/3PP6ghmOlDl2jaKaH0avUN",
@@ -3090,7 +3114,7 @@
         "popularity": null
       },
       {
-        "rank": 9,
+        "rank": 10,
         "id": "47zz7sob9NUcODy0BTDvKx",
         "name": "Sade",
         "url": "https://open.spotify.com/artist/47zz7sob9NUcODy0BTDvKx",
@@ -3099,7 +3123,7 @@
         "popularity": null
       },
       {
-        "rank": 10,
+        "rank": 11,
         "id": "2QLSJqqGIstNbO6nYRR16o",
         "name": "DUDA BEAT",
         "url": "https://open.spotify.com/artist/2QLSJqqGIstNbO6nYRR16o",
@@ -3108,7 +3132,7 @@
         "popularity": null
       },
       {
-        "rank": 11,
+        "rank": 12,
         "id": "2Zs8oC4IDwNcanf2QU8jkM",
         "name": "Dj Brenno Paixão",
         "url": "https://open.spotify.com/artist/2Zs8oC4IDwNcanf2QU8jkM",
@@ -3117,7 +3141,7 @@
         "popularity": null
       },
       {
-        "rank": 12,
+        "rank": 13,
         "id": "5kn7l4yaJxtNhj583LmL9L",
         "name": "Gaby Amarantos",
         "url": "https://open.spotify.com/artist/5kn7l4yaJxtNhj583LmL9L",
@@ -3126,7 +3150,7 @@
         "popularity": null
       },
       {
-        "rank": 13,
+        "rank": 14,
         "id": "6Kps94g1Npexh3LrinIOvC",
         "name": "Calcinha Preta",
         "url": "https://open.spotify.com/artist/6Kps94g1Npexh3LrinIOvC",
@@ -3135,20 +3159,11 @@
         "popularity": null
       },
       {
-        "rank": 14,
+        "rank": 15,
         "id": "1rdXEdH8SRIqbuTbzQzd93",
         "name": "Jaloo",
         "url": "https://open.spotify.com/artist/1rdXEdH8SRIqbuTbzQzd93",
         "image": "https://i.scdn.co/image/ab6761610000e5eba3340a6e6c87ade606b5dae7",
-        "genres": [],
-        "popularity": null
-      },
-      {
-        "rank": 15,
-        "id": "57pVvBwa3ZCR9LsVlkLXj7",
-        "name": "Vanessa Da Mata",
-        "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb0726b3a2a4db36495765f020",
         "genres": [],
         "popularity": null
       },
@@ -3199,15 +3214,6 @@
       },
       {
         "rank": 21,
-        "id": "4dpARuHxo51G3z768sgnrY",
-        "name": "Adele",
-        "url": "https://open.spotify.com/artist/4dpARuHxo51G3z768sgnrY",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb68f6e5892075d7f22615bd17",
-        "genres": [],
-        "popularity": null
-      },
-      {
-        "rank": 22,
         "id": "6jJ0s89eD6GaHleKKya26X",
         "name": "Katy Perry",
         "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
@@ -3216,7 +3222,25 @@
         "popularity": null
       },
       {
+        "rank": 22,
+        "id": "317yGDHMNsNQMfjsNNPYUg",
+        "name": "Francisco, el Hombre",
+        "url": "https://open.spotify.com/artist/317yGDHMNsNQMfjsNNPYUg",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb5514147041300598e0e83fd0",
+        "genres": [],
+        "popularity": null
+      },
+      {
         "rank": 23,
+        "id": "4dpARuHxo51G3z768sgnrY",
+        "name": "Adele",
+        "url": "https://open.spotify.com/artist/4dpARuHxo51G3z768sgnrY",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb68f6e5892075d7f22615bd17",
+        "genres": [],
+        "popularity": null
+      },
+      {
+        "rank": 24,
         "id": "0nFdWpwl7h6fp3ADRyG14L",
         "name": "Marina Sena",
         "url": "https://open.spotify.com/artist/0nFdWpwl7h6fp3ADRyG14L",
@@ -3225,34 +3249,7 @@
         "popularity": null
       },
       {
-        "rank": 24,
-        "id": "6qqNVTkY8uBg9cP3Jd7DAH",
-        "name": "Billie Eilish",
-        "url": "https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb4a21b4760d2ecb7b0dcdc8da",
-        "genres": [],
-        "popularity": null
-      },
-      {
         "rank": 25,
-        "id": "0LcJLqbBmaGUft1e9Mm8HV",
-        "name": "ABBA",
-        "url": "https://open.spotify.com/artist/0LcJLqbBmaGUft1e9Mm8HV",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb144d2bd5d672fcb0f38be00b",
-        "genres": [],
-        "popularity": null
-      },
-      {
-        "rank": 26,
-        "id": "2f8xoxornfSw6ePzgyM9NO",
-        "name": "MC Jvila",
-        "url": "https://open.spotify.com/artist/2f8xoxornfSw6ePzgyM9NO",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
-        "genres": [],
-        "popularity": null
-      },
-      {
-        "rank": 27,
         "id": "5xA5rj8tUegPoax30Xs2uh",
         "name": "Getúlio Abelha",
         "url": "https://open.spotify.com/artist/5xA5rj8tUegPoax30Xs2uh",
@@ -3261,7 +3258,34 @@
         "popularity": null
       },
       {
+        "rank": 26,
+        "id": "6qqNVTkY8uBg9cP3Jd7DAH",
+        "name": "Billie Eilish",
+        "url": "https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb4a21b4760d2ecb7b0dcdc8da",
+        "genres": [],
+        "popularity": null
+      },
+      {
+        "rank": 27,
+        "id": "0LcJLqbBmaGUft1e9Mm8HV",
+        "name": "ABBA",
+        "url": "https://open.spotify.com/artist/0LcJLqbBmaGUft1e9Mm8HV",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb144d2bd5d672fcb0f38be00b",
+        "genres": [],
+        "popularity": null
+      },
+      {
         "rank": 28,
+        "id": "2f8xoxornfSw6ePzgyM9NO",
+        "name": "MC Jvila",
+        "url": "https://open.spotify.com/artist/2f8xoxornfSw6ePzgyM9NO",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb2c1b401247d1ac78fca53af1",
+        "genres": [],
+        "popularity": null
+      },
+      {
+        "rank": 29,
         "id": "6Y7e2jet1yvaymbzwOn4Fa",
         "name": "dj andreoli",
         "url": "https://open.spotify.com/artist/6Y7e2jet1yvaymbzwOn4Fa",
@@ -3270,7 +3294,7 @@
         "popularity": null
       },
       {
-        "rank": 29,
+        "rank": 30,
         "id": "0qHOVLCmMmMgk9l3GsgmUB",
         "name": "Leandro & Leonardo",
         "url": "https://open.spotify.com/artist/0qHOVLCmMmMgk9l3GsgmUB",
@@ -3279,7 +3303,7 @@
         "popularity": null
       },
       {
-        "rank": 30,
+        "rank": 31,
         "id": "2TGtBMeVz0MkIATkn2gHhe",
         "name": "Kaya Conky",
         "url": "https://open.spotify.com/artist/2TGtBMeVz0MkIATkn2gHhe",
@@ -3288,7 +3312,7 @@
         "popularity": null
       },
       {
-        "rank": 31,
+        "rank": 32,
         "id": "1U1el3k54VvEUzo3ybLPlM",
         "name": "Kali Uchis",
         "url": "https://open.spotify.com/artist/1U1el3k54VvEUzo3ybLPlM",
@@ -3297,20 +3321,11 @@
         "popularity": null
       },
       {
-        "rank": 32,
+        "rank": 33,
         "id": "2txHhyCwHjUEpJjWrEyqyX",
         "name": "Tom Odell",
         "url": "https://open.spotify.com/artist/2txHhyCwHjUEpJjWrEyqyX",
         "image": "https://i.scdn.co/image/ab6761610000e5eb89633578648b0b51f53d167f",
-        "genres": [],
-        "popularity": null
-      },
-      {
-        "rank": 33,
-        "id": "317yGDHMNsNQMfjsNNPYUg",
-        "name": "Francisco, el Hombre",
-        "url": "https://open.spotify.com/artist/317yGDHMNsNQMfjsNNPYUg",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb5514147041300598e0e83fd0",
         "genres": [],
         "popularity": null
       },
@@ -3370,6 +3385,15 @@
       },
       {
         "rank": 40,
+        "id": "3EWwR3BxuCaiYKniPGDjE7",
+        "name": "Majur",
+        "url": "https://open.spotify.com/artist/3EWwR3BxuCaiYKniPGDjE7",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebd1976585ef68e5f93dd4f095",
+        "genres": [],
+        "popularity": null
+      },
+      {
+        "rank": 41,
         "id": "3yY2gUcIsjMr8hjo51PoJ8",
         "name": "The Smiths",
         "url": "https://open.spotify.com/artist/3yY2gUcIsjMr8hjo51PoJ8",
@@ -3378,7 +3402,7 @@
         "popularity": null
       },
       {
-        "rank": 41,
+        "rank": 42,
         "id": "4bthk9UfsYUYdcFyqxmSUU",
         "name": "Tears For Fears",
         "url": "https://open.spotify.com/artist/4bthk9UfsYUYdcFyqxmSUU",
@@ -3387,7 +3411,16 @@
         "popularity": null
       },
       {
-        "rank": 42,
+        "rank": 43,
+        "id": "4laQz4PaKeh2Hu6QL6evVD",
+        "name": "Tribalistas",
+        "url": "https://open.spotify.com/artist/4laQz4PaKeh2Hu6QL6evVD",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebcaf37072c83daf4d76a7ee42",
+        "genres": [],
+        "popularity": null
+      },
+      {
+        "rank": 44,
         "id": "5INjqkS1o8h1imAzPqGZBb",
         "name": "Tame Impala",
         "url": "https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb",
@@ -3396,7 +3429,7 @@
         "popularity": null
       },
       {
-        "rank": 43,
+        "rank": 45,
         "id": "5he1UTofdFOcdbKqnLixko",
         "name": "Matogrosso & Mathias",
         "url": "https://open.spotify.com/artist/5he1UTofdFOcdbKqnLixko",
@@ -3405,7 +3438,7 @@
         "popularity": null
       },
       {
-        "rank": 44,
+        "rank": 46,
         "id": "5rrmaoBXZ7Jcs4Qb77j0YA",
         "name": "Djavan",
         "url": "https://open.spotify.com/artist/5rrmaoBXZ7Jcs4Qb77j0YA",
@@ -3414,7 +3447,7 @@
         "popularity": null
       },
       {
-        "rank": 45,
+        "rank": 47,
         "id": "6CwfuxIqcltXDGjfZsMd9A",
         "name": "MARINA",
         "url": "https://open.spotify.com/artist/6CwfuxIqcltXDGjfZsMd9A",
@@ -3423,7 +3456,7 @@
         "popularity": null
       },
       {
-        "rank": 46,
+        "rank": 48,
         "id": "72f733zGuCPEzCSLs9wOVi",
         "name": "Adriana Calcanhotto",
         "url": "https://open.spotify.com/artist/72f733zGuCPEzCSLs9wOVi",
@@ -3432,38 +3465,20 @@
         "popularity": null
       },
       {
-        "rank": 47,
-        "id": "08GQAI4eElDnROBrJRGE0X",
-        "name": "Fleetwood Mac",
-        "url": "https://open.spotify.com/artist/08GQAI4eElDnROBrJRGE0X",
-        "image": "https://i.scdn.co/image/ab6761610000e5ebc8752dd511cda8c31e9daee8",
-        "genres": [],
-        "popularity": null
-      },
-      {
-        "rank": 48,
-        "id": "0FEJqmeLRzsXj8hgcZaAyB",
-        "name": "Indila",
-        "url": "https://open.spotify.com/artist/0FEJqmeLRzsXj8hgcZaAyB",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb6cd07d169e7e2ec94193a1d2",
-        "genres": [],
-        "popularity": null
-      },
-      {
         "rank": 49,
-        "id": "0Y6dVaC9DZtPNH4591M42W",
-        "name": "TV Girl",
-        "url": "https://open.spotify.com/artist/0Y6dVaC9DZtPNH4591M42W",
-        "image": "https://i.scdn.co/image/ab6761610000e5ebd80695211689a9c8c3fee3b0",
+        "id": "7n1XMwvxPf10t4OX6h6Ufy",
+        "name": "Nando Reis",
+        "url": "https://open.spotify.com/artist/7n1XMwvxPf10t4OX6h6Ufy",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebd9b50d5906f21f2a703f448b",
         "genres": [],
         "popularity": null
       },
       {
         "rank": 50,
-        "id": "0ozdcqmICsOZDe7eJQVzrp",
-        "name": "Rick & Renner",
-        "url": "https://open.spotify.com/artist/0ozdcqmICsOZDe7eJQVzrp",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb679809b3dd4f94f744ad4721",
+        "id": "08GQAI4eElDnROBrJRGE0X",
+        "name": "Fleetwood Mac",
+        "url": "https://open.spotify.com/artist/08GQAI4eElDnROBrJRGE0X",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebc8752dd511cda8c31e9daee8",
         "genres": [],
         "popularity": null
       }
@@ -3611,25 +3626,6 @@
       },
       {
         "rank": 6,
-        "id": "1lUUNThFBW8tz0AIRLy01w",
-        "name": "Short Beira Cu",
-        "url": "https://open.spotify.com/track/1lUUNThFBW8tz0AIRLy01w",
-        "artists": [
-          {
-            "id": "5kn7l4yaJxtNhj583LmL9L",
-            "name": "Gaby Amarantos",
-            "url": "https://open.spotify.com/artist/5kn7l4yaJxtNhj583LmL9L"
-          }
-        ],
-        "artist_names": "Gaby Amarantos",
-        "album": {
-          "name": "Rock Doido",
-          "image": "https://i.scdn.co/image/ab67616d0000b27313aa6dc3af9f2b0da6621f88"
-        },
-        "duration_ms": 136421
-      },
-      {
-        "rank": 7,
         "id": "6U9VpmP3dEinuezxCJ2Zg9",
         "name": "Ain't In LA",
         "url": "https://open.spotify.com/track/6U9VpmP3dEinuezxCJ2Zg9",
@@ -3646,6 +3642,25 @@
           "image": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c"
         },
         "duration_ms": 184927
+      },
+      {
+        "rank": 7,
+        "id": "1lUUNThFBW8tz0AIRLy01w",
+        "name": "Short Beira Cu",
+        "url": "https://open.spotify.com/track/1lUUNThFBW8tz0AIRLy01w",
+        "artists": [
+          {
+            "id": "5kn7l4yaJxtNhj583LmL9L",
+            "name": "Gaby Amarantos",
+            "url": "https://open.spotify.com/artist/5kn7l4yaJxtNhj583LmL9L"
+          }
+        ],
+        "artist_names": "Gaby Amarantos",
+        "album": {
+          "name": "Rock Doido",
+          "image": "https://i.scdn.co/image/ab67616d0000b27313aa6dc3af9f2b0da6621f88"
+        },
+        "duration_ms": 136421
       },
       {
         "rank": 8,
@@ -4013,6 +4028,25 @@
       },
       {
         "rank": 19,
+        "id": "4ZdxWHytUTUfibuspU6UVh",
+        "name": "Me Adora, Mas",
+        "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
+        "artists": [
+          {
+            "id": "57pVvBwa3ZCR9LsVlkLXj7",
+            "name": "Vanessa Da Mata",
+            "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7"
+          }
+        ],
+        "artist_names": "Vanessa Da Mata",
+        "album": {
+          "name": "Todas Elas",
+          "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb"
+        },
+        "duration_ms": 204574
+      },
+      {
+        "rank": 20,
         "id": "59EohlfMvYOO1aVm8F91ZR",
         "name": "Louca por Ti - Ao Vivo",
         "url": "https://open.spotify.com/track/59EohlfMvYOO1aVm8F91ZR",
@@ -4031,7 +4065,7 @@
         "duration_ms": 205838
       },
       {
-        "rank": 20,
+        "rank": 21,
         "id": "02dRkCEc8Q5ch4TTcnLxOn",
         "name": "Nothing Breaks Like a Heart (feat. Miley Cyrus)",
         "url": "https://open.spotify.com/track/02dRkCEc8Q5ch4TTcnLxOn",
@@ -4055,7 +4089,7 @@
         "duration_ms": 217099
       },
       {
-        "rank": 21,
+        "rank": 22,
         "id": "08b1bCjsKjMzhjBm0qhkof",
         "name": "LONG SEASON",
         "url": "https://open.spotify.com/track/08b1bCjsKjMzhjBm0qhkof",
@@ -4074,26 +4108,26 @@
         "duration_ms": 2116040
       },
       {
-        "rank": 22,
-        "id": "4ZdxWHytUTUfibuspU6UVh",
-        "name": "Me Adora, Mas",
-        "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
+        "rank": 23,
+        "id": "0pOZYYEJawmTAPtkzYKSa2",
+        "name": "Legendary Lovers",
+        "url": "https://open.spotify.com/track/0pOZYYEJawmTAPtkzYKSa2",
         "artists": [
           {
-            "id": "57pVvBwa3ZCR9LsVlkLXj7",
-            "name": "Vanessa Da Mata",
-            "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7"
+            "id": "6jJ0s89eD6GaHleKKya26X",
+            "name": "Katy Perry",
+            "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
           }
         ],
-        "artist_names": "Vanessa Da Mata",
+        "artist_names": "Katy Perry",
         "album": {
-          "name": "Todas Elas",
-          "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb"
+          "name": "PRISM",
+          "image": "https://i.scdn.co/image/ab67616d0000b2731e9a057052d59004caf47e22"
         },
-        "duration_ms": 204574
+        "duration_ms": 224216
       },
       {
-        "rank": 23,
+        "rank": 24,
         "id": "2nGAbkL3T98o0fBFSQt4bg",
         "name": "Gin de 10",
         "url": "https://open.spotify.com/track/2nGAbkL3T98o0fBFSQt4bg",
@@ -4120,25 +4154,6 @@
           "image": "https://i.scdn.co/image/ab67616d0000b273ffe2c8432fdcd8b05ed40eb3"
         },
         "duration_ms": 175389
-      },
-      {
-        "rank": 24,
-        "id": "0pOZYYEJawmTAPtkzYKSa2",
-        "name": "Legendary Lovers",
-        "url": "https://open.spotify.com/track/0pOZYYEJawmTAPtkzYKSa2",
-        "artists": [
-          {
-            "id": "6jJ0s89eD6GaHleKKya26X",
-            "name": "Katy Perry",
-            "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
-          }
-        ],
-        "artist_names": "Katy Perry",
-        "album": {
-          "name": "PRISM",
-          "image": "https://i.scdn.co/image/ab67616d0000b2731e9a057052d59004caf47e22"
-        },
-        "duration_ms": 224216
       },
       {
         "rank": 25,
@@ -4472,6 +4487,25 @@
       },
       {
         "rank": 40,
+        "id": "70cHKK8bHAfJrOGVnfRG9J",
+        "name": "Nicole Kidman",
+        "url": "https://open.spotify.com/track/70cHKK8bHAfJrOGVnfRG9J",
+        "artists": [
+          {
+            "id": "2qanRMyA5bNuTvz1dK45OP",
+            "name": "ADÉLA",
+            "url": "https://open.spotify.com/artist/2qanRMyA5bNuTvz1dK45OP"
+          }
+        ],
+        "artist_names": "ADÉLA",
+        "album": {
+          "name": "PRIMA",
+          "image": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c"
+        },
+        "duration_ms": 181270
+      },
+      {
+        "rank": 41,
         "id": "0AwC9dvtLDRb3FyGPb38BD",
         "name": "Te Amo Fudido",
         "url": "https://open.spotify.com/track/0AwC9dvtLDRb3FyGPb38BD",
@@ -4495,7 +4529,7 @@
         "duration_ms": 163764
       },
       {
-        "rank": 41,
+        "rank": 42,
         "id": "4ShVovnLIlObG43vwaCRkJ",
         "name": "Basketball Shoes",
         "url": "https://open.spotify.com/track/4ShVovnLIlObG43vwaCRkJ",
@@ -4514,7 +4548,7 @@
         "duration_ms": 757440
       },
       {
-        "rank": 42,
+        "rank": 43,
         "id": "3VYSKGBdjbGC4owpHULCPe",
         "name": "My Moon My Man",
         "url": "https://open.spotify.com/track/3VYSKGBdjbGC4owpHULCPe",
@@ -4533,7 +4567,26 @@
         "duration_ms": 202217
       },
       {
-        "rank": 43,
+        "rank": 44,
+        "id": "50qnLA5HKWXs7hc4Qjw8m1",
+        "name": "Vá Com Deus",
+        "url": "https://open.spotify.com/track/50qnLA5HKWXs7hc4Qjw8m1",
+        "artists": [
+          {
+            "id": "57pVvBwa3ZCR9LsVlkLXj7",
+            "name": "Vanessa Da Mata",
+            "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7"
+          }
+        ],
+        "artist_names": "Vanessa Da Mata",
+        "album": {
+          "name": "Quando Deixamos Nossos Beijos na Esquina",
+          "image": "https://i.scdn.co/image/ab67616d0000b273544d92eb6e6f4c414a07937c"
+        },
+        "duration_ms": 207269
+      },
+      {
+        "rank": 45,
         "id": "1i84eCrJbu0EIP5aWToMMa",
         "name": "グライド",
         "url": "https://open.spotify.com/track/1i84eCrJbu0EIP5aWToMMa",
@@ -4552,7 +4605,7 @@
         "duration_ms": 220240
       },
       {
-        "rank": 44,
+        "rank": 46,
         "id": "2BVeeIDSD2dCnkNMhGDYK4",
         "name": "DAYDREAM",
         "url": "https://open.spotify.com/track/2BVeeIDSD2dCnkNMhGDYK4",
@@ -4571,7 +4624,7 @@
         "duration_ms": 519760
       },
       {
-        "rank": 45,
+        "rank": 47,
         "id": "3cbeBwTrDuLKKYaWSYztVq",
         "name": "Novo Namorado",
         "url": "https://open.spotify.com/track/3cbeBwTrDuLKKYaWSYztVq",
@@ -4590,7 +4643,7 @@
         "duration_ms": 149733
       },
       {
-        "rank": 46,
+        "rank": 48,
         "id": "5HQEmiV2lKnSO6qa2fsR7x",
         "name": "I'm Not In Love",
         "url": "https://open.spotify.com/track/5HQEmiV2lKnSO6qa2fsR7x",
@@ -4609,7 +4662,7 @@
         "duration_ms": 366640
       },
       {
-        "rank": 47,
+        "rank": 49,
         "id": "69lnNVsVKJs3yrfv06UZtI",
         "name": "Mon Amour",
         "url": "https://open.spotify.com/track/69lnNVsVKJs3yrfv06UZtI",
@@ -4633,7 +4686,7 @@
         "duration_ms": 269600
       },
       {
-        "rank": 48,
+        "rank": 50,
         "id": "1PW3LjmxJqVoQ9nmdbxF9f",
         "name": "Irmão da Lua, Amigo das Estrelas",
         "url": "https://open.spotify.com/track/1PW3LjmxJqVoQ9nmdbxF9f",
@@ -4650,44 +4703,6 @@
           "image": "https://i.scdn.co/image/aee03e87ed5bf3a157515acab7dc2df632a85118"
         },
         "duration_ms": 251840
-      },
-      {
-        "rank": 49,
-        "id": "1hz7SRTGUNAtIQ46qiNv2p",
-        "name": "GONE, GONE / THANK YOU",
-        "url": "https://open.spotify.com/track/1hz7SRTGUNAtIQ46qiNv2p",
-        "artists": [
-          {
-            "id": "4V8LLVI7PbaPR0K2TGSxFF",
-            "name": "Tyler, The Creator",
-            "url": "https://open.spotify.com/artist/4V8LLVI7PbaPR0K2TGSxFF"
-          }
-        ],
-        "artist_names": "Tyler, The Creator",
-        "album": {
-          "name": "IGOR",
-          "image": "https://i.scdn.co/image/ab67616d0000b27330a635de2bb0caa4e26f6abb"
-        },
-        "duration_ms": 375386
-      },
-      {
-        "rank": 50,
-        "id": "2CSRrnOEELmhpq8iaAi9cd",
-        "name": "Blind",
-        "url": "https://open.spotify.com/track/2CSRrnOEELmhpq8iaAi9cd",
-        "artists": [
-          {
-            "id": "7tYKF4w9nC0nq9CsPZTHyP",
-            "name": "SZA",
-            "url": "https://open.spotify.com/artist/7tYKF4w9nC0nq9CsPZTHyP"
-          }
-        ],
-        "artist_names": "SZA",
-        "album": {
-          "name": "SOS",
-          "image": "https://i.scdn.co/image/ab67616d0000b273bc18bdade69ec5ef0bb25b17"
-        },
-        "duration_ms": 150720
       }
     ],
     "top_albums": [
@@ -4703,16 +4718,26 @@
       },
       {
         "rank": 2,
+        "name": "PRIMA",
+        "artist_name": "ADÉLA",
+        "image": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c",
+        "unique_tracks": 2,
+        "top_track_name": "Ain't In LA",
+        "url": "https://open.spotify.com/track/6U9VpmP3dEinuezxCJ2Zg9",
+        "score": 56
+      },
+      {
+        "rank": 3,
         "name": "Rock Doido",
         "artist_name": "Gaby Amarantos",
         "image": "https://i.scdn.co/image/ab67616d0000b27313aa6dc3af9f2b0da6621f88",
         "unique_tracks": 2,
         "top_track_name": "Short Beira Cu",
         "url": "https://open.spotify.com/track/1lUUNThFBW8tz0AIRLy01w",
-        "score": 56
+        "score": 54
       },
       {
-        "rank": 3,
+        "rank": 4,
         "name": "Geme Baixo",
         "artist_name": "MC Jvila",
         "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
@@ -4722,7 +4747,7 @@
         "score": 50
       },
       {
-        "rank": 4,
+        "rank": 5,
         "name": "Listen Without Prejudice Vol. 1 (Remastered)",
         "artist_name": "George Michael",
         "image": "https://i.scdn.co/image/ab67616d0000b273fcfe16b59dd398fe8b79e0a8",
@@ -4732,7 +4757,7 @@
         "score": 49
       },
       {
-        "rank": 5,
+        "rank": 6,
         "name": "Estampado",
         "artist_name": "Ana Carolina",
         "image": "https://i.scdn.co/image/ab67616d0000b27346d463fd499066713e125745",
@@ -4742,7 +4767,7 @@
         "score": 48
       },
       {
-        "rank": 6,
+        "rank": 7,
         "name": "Algoritmo Íntimo",
         "artist_name": "Criolo",
         "image": "https://i.scdn.co/image/ab67616d0000b27311f1aaae161bf7fbb7ad1de9",
@@ -4750,16 +4775,6 @@
         "top_track_name": "Algoritmo Íntimo",
         "url": "https://open.spotify.com/track/7B0qG1572IH4Fpz9oZqrSQ",
         "score": 47
-      },
-      {
-        "rank": 7,
-        "name": "PRIMA",
-        "artist_name": "ADÉLA",
-        "image": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c",
-        "unique_tracks": 1,
-        "top_track_name": "Ain't In LA",
-        "url": "https://open.spotify.com/track/6U9VpmP3dEinuezxCJ2Zg9",
-        "score": 44
       },
       {
         "rank": 8,
@@ -4873,22 +4888,22 @@
       },
       {
         "rank": 19,
+        "name": "Todas Elas",
+        "artist_name": "Vanessa Da Mata",
+        "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb",
+        "unique_tracks": 1,
+        "top_track_name": "Me Adora, Mas",
+        "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
+        "score": 32
+      },
+      {
+        "rank": 20,
         "name": "Ao Vivo em Salvador, Vol. 1",
         "artist_name": "Calcinha Preta",
         "image": "https://i.scdn.co/image/ab67616d0000b2736c92382d2f037836bd2b934f",
         "unique_tracks": 1,
         "top_track_name": "Louca por Ti - Ao Vivo",
         "url": "https://open.spotify.com/track/59EohlfMvYOO1aVm8F91ZR",
-        "score": 32
-      },
-      {
-        "rank": 20,
-        "name": "Late Night Feelings",
-        "artist_name": "Mark Ronson",
-        "image": "https://i.scdn.co/image/ab67616d0000b273de087ae2924d2c1654f60d74",
-        "unique_tracks": 1,
-        "top_track_name": "Nothing Breaks Like a Heart (feat. Miley Cyrus)",
-        "url": "https://open.spotify.com/track/02dRkCEc8Q5ch4TTcnLxOn",
         "score": 31
       }
     ]

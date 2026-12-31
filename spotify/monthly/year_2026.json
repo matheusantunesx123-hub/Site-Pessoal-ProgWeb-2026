@@ -9,26 +9,26 @@
   "label": "Retrospectiva 2026",
   "short_label": "ANO 2026",
   "edition_tag": "ANUÁRIO 2026 · JAN 2026–DEZ 2026",
-  "updated_at": "2026-12-31T20:37:49.311005+00:00",
+  "updated_at": "2026-12-31T23:04:34.692026+00:00",
   "is_current_month": false,
   "coverage": {
     "first_play_brt": "2026-01-03T19:16:22-03:00",
-    "last_play_brt": "2026-12-31T07:02:03.563000-03:00",
+    "last_play_brt": "2026-12-31T19:49:10.328000-03:00",
     "days_in_month": 363,
     "active_days": 347,
     "months_count": 12
   },
   "summary": {
-    "total_plays": 20446,
-    "total_ms": 3909179589,
-    "total_minutes": 65153,
-    "total_hours": 1085.9,
-    "unique_tracks": 6271,
-    "unique_artists": 2642,
-    "unique_albums": 4328,
+    "total_plays": 20496,
+    "total_ms": 3920205442,
+    "total_minutes": 65337,
+    "total_hours": 1088.9,
+    "unique_tracks": 6279,
+    "unique_artists": 2661,
+    "unique_albums": 4335,
     "active_days": 347,
     "longest_streak_days": 113,
-    "avg_minutes_per_active_day": 187.8,
+    "avg_minutes_per_active_day": 188.3,
     "peak_day": {
       "date": "2026-10-29",
       "day": 29,
@@ -57,28 +57,28 @@
       "madrugada": {
         "label": "Madrugada",
         "plays": 7398,
-        "pct": 36.2
+        "pct": 36.1
       },
       "manha": {
         "label": "Manhã",
         "plays": 2039,
-        "pct": 10.0
+        "pct": 9.9
       },
       "tarde": {
         "label": "Tarde",
-        "plays": 5458,
-        "pct": 26.7
+        "plays": 5484,
+        "pct": 26.8
       },
       "noite": {
         "label": "Noite",
-        "plays": 5551,
-        "pct": 27.1
+        "plays": 5575,
+        "pct": 27.2
       }
     },
     "dominant_period": "madrugada",
     "repeat_ratio": 3.26,
     "personality_tag": "Viciado no Repeat",
-    "personality_subtitle": "Retrospectiva anual 2026 (JAN 2026 a DEZ 2026): 1085.9h ouvidas em 347 dias ativos, somando 2642 artistas, 6271 músicas e 4328 álbuns.",
+    "personality_subtitle": "Retrospectiva anual 2026 (JAN 2026 a DEZ 2026): 1088.9h ouvidas em 347 dias ativos, somando 2661 artistas, 6279 músicas e 4335 álbuns.",
     "delta_vs_prev": null,
     "months_count": 12
   },
@@ -103,8 +103,8 @@
         "image": "https://i.scdn.co/image/ab67616d0000b2735f46bc8a4692e3d7d356181e"
       },
       "duration_ms": 232387,
-      "plays": 124,
-      "minutes": 472,
+      "plays": 125,
+      "minutes": 476,
       "share_pct": 0.6
     },
     {
@@ -778,30 +778,6 @@
       "rank": 25,
       "prev_rank": null,
       "rank_delta": "same",
-      "id": "0BxE4FqsDD1Ot4YuBXwAPp",
-      "name": "505",
-      "url": "https://open.spotify.com/track/0BxE4FqsDD1Ot4YuBXwAPp",
-      "artists": [
-        {
-          "id": "7Ln80lUS6He07XvHI8qqHH",
-          "name": "Arctic Monkeys",
-          "url": "https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH"
-        }
-      ],
-      "artist_names": "Arctic Monkeys",
-      "album": {
-        "name": "Favourite Worst Nightmare",
-        "image": "https://i.scdn.co/image/ab67616d0000b273b1f8da74f225fa1225cdface"
-      },
-      "duration_ms": 253587,
-      "plays": 47,
-      "minutes": 190,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 26,
-      "prev_rank": null,
-      "rank_delta": "same",
       "id": "7w8IIeqtYJBodS0P9zB0El",
       "name": "Vontade De Voar",
       "url": "https://open.spotify.com/track/7w8IIeqtYJBodS0P9zB0El",
@@ -818,12 +794,12 @@
         "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926"
       },
       "duration_ms": 166413,
-      "plays": 47,
-      "minutes": 178,
+      "plays": 48,
+      "minutes": 182,
       "share_pct": 0.2
     },
     {
-      "rank": 27,
+      "rank": 26,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "5dxHYAiCZnqsolgrrbfVU6",
@@ -857,123 +833,36 @@
         "image": "https://i.scdn.co/image/ab67616d0000b2739707f207ca2c003d0578c2e8"
       },
       "duration_ms": 162461,
+      "plays": 48,
+      "minutes": 120,
+      "share_pct": 0.2
+    },
+    {
+      "rank": 27,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "0BxE4FqsDD1Ot4YuBXwAPp",
+      "name": "505",
+      "url": "https://open.spotify.com/track/0BxE4FqsDD1Ot4YuBXwAPp",
+      "artists": [
+        {
+          "id": "7Ln80lUS6He07XvHI8qqHH",
+          "name": "Arctic Monkeys",
+          "url": "https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH"
+        }
+      ],
+      "artist_names": "Arctic Monkeys",
+      "album": {
+        "name": "Favourite Worst Nightmare",
+        "image": "https://i.scdn.co/image/ab67616d0000b273b1f8da74f225fa1225cdface"
+      },
+      "duration_ms": 253587,
       "plays": 47,
-      "minutes": 118,
+      "minutes": 190,
       "share_pct": 0.2
     },
     {
       "rank": 28,
-      "prev_rank": null,
-      "rank_delta": "same",
-      "id": "1nSF7mrf2Wt4VKsN3cemM2",
-      "name": "Voz Do Brasil",
-      "url": "https://open.spotify.com/track/1nSF7mrf2Wt4VKsN3cemM2",
-      "artists": [
-        {
-          "id": "6BXiBj4eAZsiynbcmSRHUs",
-          "name": "Urias",
-          "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs"
-        },
-        {
-          "id": "76hYPcWML9NGEh8LashwT5",
-          "name": "Major RD",
-          "url": "https://open.spotify.com/artist/76hYPcWML9NGEh8LashwT5"
-        }
-      ],
-      "artist_names": "Urias, Major RD",
-      "album": {
-        "name": "CARRANCA",
-        "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926"
-      },
-      "duration_ms": 193920,
-      "plays": 46,
-      "minutes": 129,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 29,
-      "prev_rank": null,
-      "rank_delta": "same",
-      "id": "1uvyZBs4IZYRebHIB1747m",
-      "name": "Purple Rain",
-      "url": "https://open.spotify.com/track/1uvyZBs4IZYRebHIB1747m",
-      "artists": [
-        {
-          "id": "5a2EaR3hamoenG9rDuVn8j",
-          "name": "Prince",
-          "url": "https://open.spotify.com/artist/5a2EaR3hamoenG9rDuVn8j"
-        }
-      ],
-      "artist_names": "Prince",
-      "album": {
-        "name": "Purple Rain",
-        "image": "https://i.scdn.co/image/ab67616d0000b2738a2ce3f148f57584269c3782"
-      },
-      "duration_ms": 521867,
-      "plays": 45,
-      "minutes": 311,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 30,
-      "prev_rank": null,
-      "rank_delta": "same",
-      "id": "0lWfavNNZv6eYAvNlJjIfz",
-      "name": "Fire In My Heart",
-      "url": "https://open.spotify.com/track/0lWfavNNZv6eYAvNlJjIfz",
-      "artists": [
-        {
-          "id": null,
-          "name": "Escape from New York",
-          "url": null
-        }
-      ],
-      "artist_names": "Escape from New York",
-      "album": {
-        "name": "Fire in My Heart",
-        "image": null
-      },
-      "duration_ms": 239635,
-      "plays": 45,
-      "minutes": 208,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 31,
-      "prev_rank": null,
-      "rank_delta": "same",
-      "id": "0J04fTkB0VXZXWzsIK8gKn",
-      "name": "Somos Amigas",
-      "url": "https://open.spotify.com/track/0J04fTkB0VXZXWzsIK8gKn",
-      "artists": [
-        {
-          "id": "7Eli9jWjQ5F1d06clIH46R",
-          "name": "Danny Bond",
-          "url": "https://open.spotify.com/artist/7Eli9jWjQ5F1d06clIH46R"
-        },
-        {
-          "id": "1h27s7BnaBATagMAgDOcDF",
-          "name": "PZZS",
-          "url": "https://open.spotify.com/artist/1h27s7BnaBATagMAgDOcDF"
-        },
-        {
-          "id": "7BT8x82CjBZUjJy6xj1G3O",
-          "name": "MC Pipokinha",
-          "url": "https://open.spotify.com/artist/7BT8x82CjBZUjJy6xj1G3O"
-        }
-      ],
-      "artist_names": "Danny Bond, PZZS, MC Pipokinha",
-      "album": {
-        "name": "Epica 2 (Edição Completa)",
-        "image": "https://i.scdn.co/image/ab67616d0000b2734c1d9f9ab45e67f1e8c9802b"
-      },
-      "duration_ms": 152389,
-      "plays": 45,
-      "minutes": 108,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 32,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "1YHEv0Afxh1TqrnuWtBENJ",
@@ -1022,8 +911,119 @@
         "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73"
       },
       "duration_ms": 243692,
-      "plays": 44,
-      "minutes": 167,
+      "plays": 46,
+      "minutes": 175,
+      "share_pct": 0.2
+    },
+    {
+      "rank": 29,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "1nSF7mrf2Wt4VKsN3cemM2",
+      "name": "Voz Do Brasil",
+      "url": "https://open.spotify.com/track/1nSF7mrf2Wt4VKsN3cemM2",
+      "artists": [
+        {
+          "id": "6BXiBj4eAZsiynbcmSRHUs",
+          "name": "Urias",
+          "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs"
+        },
+        {
+          "id": "76hYPcWML9NGEh8LashwT5",
+          "name": "Major RD",
+          "url": "https://open.spotify.com/artist/76hYPcWML9NGEh8LashwT5"
+        }
+      ],
+      "artist_names": "Urias, Major RD",
+      "album": {
+        "name": "CARRANCA",
+        "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926"
+      },
+      "duration_ms": 193920,
+      "plays": 46,
+      "minutes": 129,
+      "share_pct": 0.2
+    },
+    {
+      "rank": 30,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "1uvyZBs4IZYRebHIB1747m",
+      "name": "Purple Rain",
+      "url": "https://open.spotify.com/track/1uvyZBs4IZYRebHIB1747m",
+      "artists": [
+        {
+          "id": "5a2EaR3hamoenG9rDuVn8j",
+          "name": "Prince",
+          "url": "https://open.spotify.com/artist/5a2EaR3hamoenG9rDuVn8j"
+        }
+      ],
+      "artist_names": "Prince",
+      "album": {
+        "name": "Purple Rain",
+        "image": "https://i.scdn.co/image/ab67616d0000b2738a2ce3f148f57584269c3782"
+      },
+      "duration_ms": 521867,
+      "plays": 45,
+      "minutes": 311,
+      "share_pct": 0.2
+    },
+    {
+      "rank": 31,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "0lWfavNNZv6eYAvNlJjIfz",
+      "name": "Fire In My Heart",
+      "url": "https://open.spotify.com/track/0lWfavNNZv6eYAvNlJjIfz",
+      "artists": [
+        {
+          "id": null,
+          "name": "Escape from New York",
+          "url": null
+        }
+      ],
+      "artist_names": "Escape from New York",
+      "album": {
+        "name": "Fire in My Heart",
+        "image": null
+      },
+      "duration_ms": 239635,
+      "plays": 45,
+      "minutes": 208,
+      "share_pct": 0.2
+    },
+    {
+      "rank": 32,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "0J04fTkB0VXZXWzsIK8gKn",
+      "name": "Somos Amigas",
+      "url": "https://open.spotify.com/track/0J04fTkB0VXZXWzsIK8gKn",
+      "artists": [
+        {
+          "id": "7Eli9jWjQ5F1d06clIH46R",
+          "name": "Danny Bond",
+          "url": "https://open.spotify.com/artist/7Eli9jWjQ5F1d06clIH46R"
+        },
+        {
+          "id": "1h27s7BnaBATagMAgDOcDF",
+          "name": "PZZS",
+          "url": "https://open.spotify.com/artist/1h27s7BnaBATagMAgDOcDF"
+        },
+        {
+          "id": "7BT8x82CjBZUjJy6xj1G3O",
+          "name": "MC Pipokinha",
+          "url": "https://open.spotify.com/artist/7BT8x82CjBZUjJy6xj1G3O"
+        }
+      ],
+      "artist_names": "Danny Bond, PZZS, MC Pipokinha",
+      "album": {
+        "name": "Epica 2 (Edição Completa)",
+        "image": "https://i.scdn.co/image/ab67616d0000b2734c1d9f9ab45e67f1e8c9802b"
+      },
+      "duration_ms": 152389,
+      "plays": 45,
+      "minutes": 108,
       "share_pct": 0.2
     },
     {
@@ -1343,54 +1343,6 @@
       "rank": 45,
       "prev_rank": null,
       "rank_delta": "same",
-      "id": "1ujxjsoNvh4XgS2fUNwkZ2",
-      "name": "Space Song",
-      "url": "https://open.spotify.com/track/1ujxjsoNvh4XgS2fUNwkZ2",
-      "artists": [
-        {
-          "id": "56ZTgzPBDge0OvCGgMO3OY",
-          "name": "Beach House",
-          "url": "https://open.spotify.com/artist/56ZTgzPBDge0OvCGgMO3OY"
-        }
-      ],
-      "artist_names": "Beach House",
-      "album": {
-        "name": "Depression Cherry",
-        "image": "https://i.scdn.co/image/ab67616d0000b27302859310b61e59756abb90ad"
-      },
-      "duration_ms": 38582,
-      "plays": 37,
-      "minutes": 181,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 46,
-      "prev_rank": null,
-      "rank_delta": "same",
-      "id": "5GbVzc6Ex5LYlLJqzRQhuy",
-      "name": "Mystery of Love",
-      "url": "https://open.spotify.com/track/5GbVzc6Ex5LYlLJqzRQhuy",
-      "artists": [
-        {
-          "id": "4MXUO7sVCaFgFjoTI5ox5c",
-          "name": "Sufjan Stevens",
-          "url": "https://open.spotify.com/artist/4MXUO7sVCaFgFjoTI5ox5c"
-        }
-      ],
-      "artist_names": "Sufjan Stevens",
-      "album": {
-        "name": "Mystery of Love",
-        "image": "https://i.scdn.co/image/ab67616d0000b2733fc1588803d1887f11d660cc"
-      },
-      "duration_ms": 159316,
-      "plays": 37,
-      "minutes": 134,
-      "share_pct": 0.2
-    },
-    {
-      "rank": 47,
-      "prev_rank": null,
-      "rank_delta": "same",
       "id": "0dUbrcYI7YE6Nmlp8x4GQj",
       "name": "Quente e Colorido",
       "url": "https://open.spotify.com/track/0dUbrcYI7YE6Nmlp8x4GQj",
@@ -1412,8 +1364,56 @@
         "image": "https://i.scdn.co/image/ab67616d0000b273715041be0b9e6745275aaa60"
       },
       "duration_ms": 227973,
+      "plays": 38,
+      "minutes": 135,
+      "share_pct": 0.2
+    },
+    {
+      "rank": 46,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "1ujxjsoNvh4XgS2fUNwkZ2",
+      "name": "Space Song",
+      "url": "https://open.spotify.com/track/1ujxjsoNvh4XgS2fUNwkZ2",
+      "artists": [
+        {
+          "id": "56ZTgzPBDge0OvCGgMO3OY",
+          "name": "Beach House",
+          "url": "https://open.spotify.com/artist/56ZTgzPBDge0OvCGgMO3OY"
+        }
+      ],
+      "artist_names": "Beach House",
+      "album": {
+        "name": "Depression Cherry",
+        "image": "https://i.scdn.co/image/ab67616d0000b27302859310b61e59756abb90ad"
+      },
+      "duration_ms": 38582,
       "plays": 37,
-      "minutes": 131,
+      "minutes": 181,
+      "share_pct": 0.2
+    },
+    {
+      "rank": 47,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "5GbVzc6Ex5LYlLJqzRQhuy",
+      "name": "Mystery of Love",
+      "url": "https://open.spotify.com/track/5GbVzc6Ex5LYlLJqzRQhuy",
+      "artists": [
+        {
+          "id": "4MXUO7sVCaFgFjoTI5ox5c",
+          "name": "Sufjan Stevens",
+          "url": "https://open.spotify.com/artist/4MXUO7sVCaFgFjoTI5ox5c"
+        }
+      ],
+      "artist_names": "Sufjan Stevens",
+      "album": {
+        "name": "Mystery of Love",
+        "image": "https://i.scdn.co/image/ab67616d0000b2733fc1588803d1887f11d660cc"
+      },
+      "duration_ms": 159316,
+      "plays": 37,
+      "minutes": 134,
       "share_pct": 0.2
     },
     {
@@ -1499,8 +1499,8 @@
       "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs",
       "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
       "genres": [],
-      "plays": 1408,
-      "minutes": 3790,
+      "plays": 1410,
+      "minutes": 3799,
       "unique_tracks": 66,
       "share_pct": 6.9,
       "top_track_name": "Magnata"
@@ -1514,8 +1514,8 @@
       "url": "https://open.spotify.com/artist/2QLSJqqGIstNbO6nYRR16o",
       "image": "https://i.scdn.co/image/ab6761610000e5eb304a33c05e7107da55dab783",
       "genres": [],
-      "plays": 697,
-      "minutes": 2207,
+      "plays": 698,
+      "minutes": 2211,
       "unique_tracks": 59,
       "share_pct": 3.4,
       "top_track_name": "BABY"
@@ -1544,8 +1544,8 @@
       "url": "https://open.spotify.com/artist/0nFdWpwl7h6fp3ADRyG14L",
       "image": "https://i.scdn.co/image/ab6761610000e5ebc2759963403163bf6dc8e0ff",
       "genres": [],
-      "plays": 323,
-      "minutes": 1010,
+      "plays": 324,
+      "minutes": 1014,
       "unique_tracks": 50,
       "share_pct": 1.6,
       "top_track_name": "Quente e Colorido"
@@ -1664,8 +1664,8 @@
       "url": "https://open.spotify.com/artist/1i2xi8v7H0aXgMNZcOaYzB",
       "image": "https://i.scdn.co/image/ab6761610000e5eb4f2e532116a020ed5eaad30e",
       "genres": [],
-      "plays": 173,
-      "minutes": 644,
+      "plays": 174,
+      "minutes": 647,
       "unique_tracks": 9,
       "share_pct": 0.8,
       "top_track_name": "Espelhos d'água"
@@ -1679,8 +1679,8 @@
       "url": "https://open.spotify.com/artist/3f5VCwd57gZsqMad28jyLV",
       "image": "https://i.scdn.co/image/ab6761610000e5eb6dd0de52c3b1a36a6400eb6d",
       "genres": [],
-      "plays": 171,
-      "minutes": 546,
+      "plays": 172,
+      "minutes": 549,
       "unique_tracks": 44,
       "share_pct": 0.8,
       "top_track_name": "As Canções Que Você Fez Pra Mim"
@@ -1694,9 +1694,9 @@
       "url": "https://open.spotify.com/artist/466CdZBDPcGn9fuvBhzRRk",
       "image": "https://i.scdn.co/image/ab6761610000e5eb6ff7531752a4173b337b539d",
       "genres": [],
-      "plays": 166,
-      "minutes": 385,
-      "unique_tracks": 7,
+      "plays": 169,
+      "minutes": 393,
+      "unique_tracks": 8,
       "share_pct": 0.8,
       "top_track_name": "QUANDO EU TOMO GIN DE 10"
     },
@@ -1809,6 +1809,21 @@
       "rank": 22,
       "prev_rank": null,
       "rank_delta": "same",
+      "id": "57pVvBwa3ZCR9LsVlkLXj7",
+      "name": "Vanessa Da Mata",
+      "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7",
+      "image": "https://i.scdn.co/image/ab6761610000e5eb0726b3a2a4db36495765f020",
+      "genres": [],
+      "plays": 143,
+      "minutes": 490,
+      "unique_tracks": 23,
+      "share_pct": 0.7,
+      "top_track_name": "Nossa Geração"
+    },
+    {
+      "rank": 23,
+      "prev_rank": null,
+      "rank_delta": "same",
       "id": "6424uJS5kZLTGL0pAW7e3J",
       "name": "WES",
       "url": "https://open.spotify.com/artist/6424uJS5kZLTGL0pAW7e3J",
@@ -1821,7 +1836,7 @@
       "top_track_name": "KAWASAKI"
     },
     {
-      "rank": 23,
+      "rank": 24,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "2BwGxEffKsSjsQyKNtBgcQ",
@@ -1836,21 +1851,6 @@
       "top_track_name": "Diga Sim pra Mim"
     },
     {
-      "rank": 24,
-      "prev_rank": null,
-      "rank_delta": "same",
-      "id": "57pVvBwa3ZCR9LsVlkLXj7",
-      "name": "Vanessa Da Mata",
-      "url": "https://open.spotify.com/artist/57pVvBwa3ZCR9LsVlkLXj7",
-      "image": "https://i.scdn.co/image/ab6761610000e5eb0726b3a2a4db36495765f020",
-      "genres": [],
-      "plays": 136,
-      "minutes": 464,
-      "unique_tracks": 22,
-      "share_pct": 0.7,
-      "top_track_name": "Nossa Geração"
-    },
-    {
       "rank": 25,
       "prev_rank": null,
       "rank_delta": "same",
@@ -1862,7 +1862,7 @@
       "plays": 133,
       "minutes": 386,
       "unique_tracks": 2,
-      "share_pct": 0.7,
+      "share_pct": 0.6,
       "top_track_name": "KAWASAKI"
     },
     {
@@ -1877,7 +1877,7 @@
       "plays": 133,
       "minutes": 386,
       "unique_tracks": 2,
-      "share_pct": 0.7,
+      "share_pct": 0.6,
       "top_track_name": "KAWASAKI"
     },
     {
@@ -2054,14 +2054,29 @@
       "url": "https://open.spotify.com/artist/1VgGaAocQcDmFfazjofQQ6",
       "image": "https://i.scdn.co/image/ab6761610000e5ebddae93b352da0c84a343c73b",
       "genres": [],
-      "plays": 108,
-      "minutes": 246,
-      "unique_tracks": 3,
+      "plays": 110,
+      "minutes": 251,
+      "unique_tracks": 5,
       "share_pct": 0.5,
       "top_track_name": "QUANDO EU TOMO GIN DE 10"
     },
     {
       "rank": 39,
+      "prev_rank": null,
+      "rank_delta": "same",
+      "id": "5rDBnqOlE9v4vZRFC5QNKm",
+      "name": "MITOS ENTRETENIMENTO",
+      "url": "https://open.spotify.com/artist/5rDBnqOlE9v4vZRFC5QNKm",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebfeceb32d2df380297fb518f2",
+      "genres": [],
+      "plays": 108,
+      "minutes": 278,
+      "unique_tracks": 4,
+      "share_pct": 0.5,
+      "top_track_name": "QUANDO EU TOMO GIN DE 10"
+    },
+    {
+      "rank": 40,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "0Y6dVaC9DZtPNH4591M42W",
@@ -2076,7 +2091,7 @@
       "top_track_name": "Blue Hair"
     },
     {
-      "rank": 40,
+      "rank": 41,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "7Ln80lUS6He07XvHI8qqHH",
@@ -2091,22 +2106,22 @@
       "top_track_name": "505"
     },
     {
-      "rank": 41,
+      "rank": 42,
       "prev_rank": null,
       "rank_delta": "same",
-      "id": "5rDBnqOlE9v4vZRFC5QNKm",
-      "name": "MITOS ENTRETENIMENTO",
-      "url": "https://open.spotify.com/artist/5rDBnqOlE9v4vZRFC5QNKm",
-      "image": "https://i.scdn.co/image/ab6761610000e5ebfeceb32d2df380297fb518f2",
+      "id": "1SccqhX1lbpNKrJ7bVRDLh",
+      "name": "Game Records",
+      "url": "https://open.spotify.com/artist/1SccqhX1lbpNKrJ7bVRDLh",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebced1014125cf93b3331ae3f6",
       "genres": [],
-      "plays": 106,
-      "minutes": 273,
+      "plays": 103,
+      "minutes": 246,
       "unique_tracks": 3,
       "share_pct": 0.5,
-      "top_track_name": "QUANDO EU TOMO GIN DE 10"
+      "top_track_name": "Vídeo Sensual"
     },
     {
-      "rank": 42,
+      "rank": 43,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "7rbQBgqL5HYC01Ox1C00oY",
@@ -2121,7 +2136,7 @@
       "top_track_name": "Vídeo Sensual"
     },
     {
-      "rank": 43,
+      "rank": 44,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "4boI7bJtmB1L3b1cuL75Zr",
@@ -2136,7 +2151,7 @@
       "top_track_name": "Mi Buen Amor"
     },
     {
-      "rank": 44,
+      "rank": 45,
       "prev_rank": null,
       "rank_delta": "same",
       "id": "5xKesKsXI1jv2TorLOnbbm",
@@ -2146,21 +2161,6 @@
       "genres": [],
       "plays": 102,
       "minutes": 247,
-      "unique_tracks": 2,
-      "share_pct": 0.5,
-      "top_track_name": "Vídeo Sensual"
-    },
-    {
-      "rank": 45,
-      "prev_rank": null,
-      "rank_delta": "same",
-      "id": "1SccqhX1lbpNKrJ7bVRDLh",
-      "name": "Game Records",
-      "url": "https://open.spotify.com/artist/1SccqhX1lbpNKrJ7bVRDLh",
-      "image": "https://i.scdn.co/image/ab6761610000e5ebced1014125cf93b3331ae3f6",
-      "genres": [],
-      "plays": 102,
-      "minutes": 244,
       "unique_tracks": 2,
       "share_pct": 0.5,
       "top_track_name": "Vídeo Sensual"
@@ -2260,8 +2260,8 @@
       "artist_name": "Urias",
       "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926",
       "url": "https://open.spotify.com/track/7w8IIeqtYJBodS0P9zB0El",
-      "plays": 319,
-      "minutes": 948,
+      "plays": 321,
+      "minutes": 957,
       "unique_tracks": 11,
       "top_track_name": "Vontade De Voar",
       "share_pct": 1.6
@@ -2296,8 +2296,8 @@
       "artist_name": "Preta Gil",
       "image": "https://i.scdn.co/image/ab67616d0000b2735f46bc8a4692e3d7d356181e",
       "url": "https://open.spotify.com/track/7D9BJEcWwRqvQVqPbj1dbF",
-      "plays": 170,
-      "minutes": 627,
+      "plays": 171,
+      "minutes": 631,
       "unique_tracks": 8,
       "top_track_name": "Espelhos d'água",
       "share_pct": 0.8
@@ -2490,8 +2490,8 @@
     "album_name": "Prét-A-Porter",
     "album_image": "https://i.scdn.co/image/ab67616d0000b2735f46bc8a4692e3d7d356181e",
     "url": "https://open.spotify.com/track/6bUrD4iFmsTFzoC95PLTk7",
-    "plays": 124,
-    "minutes": 472,
+    "plays": 125,
+    "minutes": 476,
     "max_day_date": "2026-08-09",
     "max_day_plays": 88
   },
@@ -2514,10 +2514,10 @@
     540,
     840,
     981,
-    1316,
-    1184,
-    1094,
-    1143,
+    1328,
+    1198,
+    1108,
+    1153,
     1063,
     742,
     597,
@@ -2545,8 +2545,8 @@
     {
       "key": "qui",
       "label": "Qui",
-      "plays": 3165,
-      "minutes": 10385
+      "plays": 3215,
+      "minutes": 10569
     },
     {
       "key": "sex",
@@ -2590,15 +2590,15 @@
       "plays": 6829,
       "minutes": 21528,
       "hours": 358.8,
-      "pct": 33.4
+      "pct": 33.3
     },
     {
       "key": "Q4",
       "label": "Out–Dez (Q4)",
-      "plays": 6745,
-      "minutes": 21600,
-      "hours": 360.0,
-      "pct": 33.0
+      "plays": 6795,
+      "minutes": 21784,
+      "hours": 363.1,
+      "pct": 33.2
     }
   ],
   "monthly_breakdown": [
@@ -2893,24 +2893,24 @@
       "label": "Dezembro 2026",
       "short_label": "DEZ 2026",
       "is_current_month": true,
-      "total_plays": 2029,
-      "total_minutes": 6580,
-      "total_hours": 109.7,
-      "unique_artists": 614,
-      "unique_tracks": 1032,
+      "total_plays": 2079,
+      "total_minutes": 6764,
+      "total_hours": 112.7,
+      "unique_artists": 641,
+      "unique_tracks": 1054,
       "active_days": 30,
       "dominant_period": "noite",
       "personality_tag": "Coruja Noturna",
       "top_artist": {
         "name": "Urias",
         "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
-        "plays": 167
+        "plays": 169
       },
       "top_track": {
         "name": "Geme Baixo",
         "artist_names": "MC Jvila, Menor MC, DJ Dael, G.A, DJ JOÃO PEREIRA, Galdino, Honaiser",
         "album_image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73",
-        "plays": 44
+        "plays": 46
       },
       "has_short_term": true
     }
@@ -2920,15 +2920,15 @@
     {
       "icon": "★",
       "title": "Ano 2026 Histórico",
-      "value": "1085.9h ouvidas",
-      "desc": "20.446 plays em 12 meses",
+      "value": "1088.9h ouvidas",
+      "desc": "20.496 plays em 12 meses",
       "tier": "gold"
     },
     {
       "icon": "♛",
       "title": "Reinado Absoluto",
       "value": "Urias",
-      "desc": "1408 plays · 3790 min",
+      "desc": "1410 plays · 3799 min",
       "tier": "gold"
     },
     {
@@ -2941,8 +2941,8 @@
     {
       "icon": "⌖",
       "title": "Explorador Total",
-      "value": "2.642 artistas",
-      "desc": "6.271 músicas · 4.328 álbuns",
+      "value": "2.661 artistas",
+      "desc": "6.279 músicas · 4.335 álbuns",
       "tier": "green"
     },
     {
@@ -2956,7 +2956,7 @@
       "icon": "☾",
       "title": "Turno Favorito",
       "value": "Madrugada",
-      "desc": "36.2% das execuções · pico 02h",
+      "desc": "36.1% das execuções · pico 02h",
       "tier": "green"
     }
   ],
