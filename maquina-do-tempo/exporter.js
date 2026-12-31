@@ -3984,7 +3984,7 @@
 
     ctx.fillStyle = theme.ink;
     const titleSize = isSquare ? 52 : (isStory ? 68 : 58);
-    ctx.font = getDisplayFont(titleSize, 700);
+    ctx.font = displayFont(titleSize, 700);
     ctx.fillText(`Meu Ano em Música · ${yrLabel}`, padX, y + titleSize * 0.55);
     y += titleSize + 18;
 
@@ -3995,8 +3995,8 @@
     const kpiH = isStory ? 104 : (isSquare ? 88 : 92);
     const kpis = [
       { label: "HORAS OUVIDAS", val: `${s.total_hours || 0}h` },
-      { label: "REPRODUÇÕES", val: fmtNum(s.total_plays || 0) },
-      { label: "ARTISTAS ÚNICOS", val: fmtNum(s.unique_artists || 0) },
+      { label: "REPRODUÇÕES", val: formatNumber(s.total_plays || 0) },
+      { label: "ARTISTAS ÚNICOS", val: formatNumber(s.unique_artists || 0) },
       { label: "SEQUÊNCIA MAX", val: `${s.longest_streak_days || 0} dias` }
     ];
 
@@ -4011,7 +4011,7 @@
       ctx.textAlign = "left";
       ctx.fillText(k.label, kx + 18, ky + 28);
       ctx.fillStyle = idx === 0 ? theme.accent : theme.ink;
-      ctx.font = getDisplayFont(isSquare ? 28 : 34, 700);
+      ctx.font = displayFont(isSquare ? 28 : 34, 700);
       ctx.fillText(k.val, kx + 18, ky + (isSquare ? 64 : 70));
     });
 
@@ -4023,7 +4023,7 @@
     const trinH = isStory ? 350 : (isSquare ? 260 : 290);
     const imgSize = trinW - 32;
     const trinity = [
-      { kicker: "👑 ARTISTA #1", name: a1 ? a1.name : "—", sub: a1 ? `${fmtNum(a1.plays || 0)} plays` : "", img: a1 && a1.image },
+      { kicker: "👑 ARTISTA #1", name: a1 ? a1.name : "—", sub: a1 ? `${formatNumber(a1.plays || 0)} plays` : "", img: a1 && a1.image },
       { kicker: "🎵 MÚSICA #1", name: t1 ? t1.name : "—", sub: t1 ? (t1.artist_names || "") : "", img: t1 && t1.album && t1.album.image },
       { kicker: "💿 ÁLBUM #1", name: al1 ? al1.name : "—", sub: al1 ? (al1.artist_name || "") : "", img: al1 && al1.image }
     ];
@@ -4038,7 +4038,7 @@
       ctx.textAlign = "left";
       ctx.fillText(item.kicker, tx + 16, y + imgSize + 38);
       ctx.fillStyle = theme.ink;
-      ctx.font = getDisplayFont(21, 700);
+      ctx.font = displayFont(21, 700);
       drawTruncatedText(ctx, item.name, tx + 16, y + imgSize + 66, trinW - 32, "left");
       ctx.fillStyle = theme.muted;
       ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
@@ -4092,7 +4092,7 @@
         top3.forEach((ar, i) => {
           ctx.fillStyle = theme.ink;
           ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-          drawTruncatedText(ctx, `#${i + 1} ${ar.name} · ${fmtNum(ar.plays || 0)} plays`, padX + 24, y + 72 + i * 34, W - padX * 2 - 48, "left");
+          drawTruncatedText(ctx, `#${i + 1} ${ar.name} · ${formatNumber(ar.plays || 0)} plays`, padX + 24, y + 72 + i * 34, W - padX * 2 - 48, "left");
         });
       }
     }
