@@ -3523,3 +3523,92 @@ html[data-ui-shape="tech"] .section-head h2 {
   font-size: 0.78rem;
   color: var(--ui-muted);
 }
+
+/* Biblioteca Visual de Direções Artísticas (27 temas) */
+.theme-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 4px 4px 4px 0;
+}
+
+.theme-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  text-align: left;
+  border-radius: 12px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.theme-card:hover {
+  transform: translateY(-1px);
+}
+
+.theme-card.is-hidden-cat {
+  display: none !important;
+}
+
+.theme-mini-preview {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 54px;
+  border-radius: 7px;
+  border: 2px solid;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px;
+}
+
+.theme-mini-preview .tmp-bar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 2px;
+}
+
+.theme-mini-preview .tmp-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.theme-mini-preview .tmp-code {
+  font-style: normal;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.theme-card-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.theme-card-meta strong {
+  font-size: 0.84rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-card-meta small {
+  font-size: 0.72rem;
+  opacity: 0.78;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

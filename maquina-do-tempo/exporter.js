@@ -616,6 +616,15 @@
       accentInk: "#09090B",
       border: "rgba(200, 255, 0, 0.34)"
     },
+    wrapped_kinetic: { id: "wrapped_kinetic", name: "Wrapped Maximalista", aesthetic: "wrapped_kinetic", bg: "#09090B", surface: "#141418", surface2: "#1F1638", ink: "#FFFFFF", muted: "#D4D4D8", accent: "#B8FF3C", accent2: "#FF5C00", accentInk: "#09090B", border: "#B8FF3C" },
+    glass_player: { id: "glass_player", name: "Glassmorphism Player", aesthetic: "glass_player", bg: "#0F172A", surface: "rgba(255,255,255,0.12)", surface2: "rgba(255,255,255,0.18)", ink: "#FFFFFF", muted: "#CBD5E1", accent: "#FFFFFF", accent2: "#38BDF8", accentInk: "#0F172A", border: "rgba(255,255,255,0.28)" },
+    blueprint: { id: "blueprint", name: "Blueprint Engenharia", aesthetic: "blueprint", bg: "#0A2558", surface: "#0E3170", surface2: "#123C8A", ink: "#FFFFFF", muted: "#BAE6FD", accent: "#7DD3FC", accent2: "#E0F2FE", accentInk: "#0A2558", border: "#E0F2FE" },
+    constellations: { id: "constellations", name: "Constelações / Atlas", aesthetic: "constellations", bg: "#050711", surface: "#0B1026", surface2: "#191E46", ink: "#FFFFFF", muted: "#93C5FD", accent: "#F5D061", accent2: "#93C5FD", accentInk: "#050711", border: "rgba(245,208,97,0.45)" },
+    artdeco: { id: "artdeco", name: "Art Déco / Golden Age", aesthetic: "artdeco", bg: "#0B0D0C", surface: "#141816", surface2: "#1B201E", ink: "#FAF5E8", muted: "#C9B98A", accent: "#D4AF37", accent2: "#FAF5E8", accentInk: "#0B0D0C", border: "#D4AF37" },
+    memphis: { id: "memphis", name: "Memphis Pop", aesthetic: "memphis", isLight: true, bg: "#FFF1D0", surface: "#FFFFFF", surface2: "#FDE047", ink: "#18181B", muted: "#3F3F46", accent: "#FF4D8D", accent2: "#06B6D4", accentInk: "#FFFFFF", border: "#18181B" },
+    botanical: { id: "botanical", name: "Botanical Field Journal", aesthetic: "botanical", isLight: true, bg: "#F5EFE2", surface: "#FAF6EC", surface2: "#EFE7D6", ink: "#2E3B2B", muted: "#6B4F35", accent: "#3F5E3A", accent2: "#6B4F35", accentInk: "#FFFFFF", border: "#3F5E3A" },
+    museum: { id: "museum", name: "Museum Archive", aesthetic: "museum", isLight: true, bg: "#F4F3EF", surface: "#FFFFFF", surface2: "#E7E5E4", ink: "#18181B", muted: "#52525B", accent: "#18181B", accent2: "#991B1B", accentInk: "#FFFFFF", border: "#D4D4D8" },
+    holographic: { id: "holographic", name: "Holographic Future", aesthetic: "holographic", bg: "#080714", surface: "rgba(15,14,30,0.72)", surface2: "rgba(30,27,75,0.72)", ink: "#FFFFFF", muted: "#E0F2FE", accent: "#67E8F9", accent2: "#F0ABFC", accentInk: "#080714", border: "#67E8F9" },
     aurarose: {
       id: "aurarose",
       name: "Aura Rose",
@@ -4166,6 +4175,13 @@
     const imgs = await preloadImages(urls);
 
     const ctx = canvas.getContext("2d");
+    const themeId = options.theme || "prensa";
+    if (global.SpotifyStudioThemes && global.SpotifyStudioThemes.has(themeId)) {
+      global.SpotifyStudioThemes.render(themeId, ctx, W, H, report, { ...options, mode }, theme, imgs);
+      drawPostFinishOverlay(ctx, W, H, theme, activeRenderStyle.finish);
+      return canvas;
+    }
+
     drawBackground(ctx, W, H, theme);
     const box = drawHeaderAndFooter(ctx, W, H, report, options, theme, options.badgeRightText);
 

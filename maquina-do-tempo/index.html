@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F0E'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%231ED760' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23E89B3C' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23F4F1EA'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Barlow+Condensed:wght@600;700&family=Cinzel:wght@600;700&family=Courier+Prime:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;700;800&family=Orbitron:wght@600;800&family=Oswald:wght@500;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=VT323&display=swap" rel="stylesheet" />
 <!-- SNAKE_GLOBAL_THEME_V2 -->
 <meta name="theme-color" content="#0A0C0B" />
 <link rel="stylesheet" href="https://matheusantunesx123-hub.github.io/painel/design-system/light-organic.css?v=2" />
@@ -647,255 +647,324 @@
 
             <div class="control-group">
               <div class="control-label-row">
-                <span class="control-label">3. Estética &amp; Tema visual (47 estilos)</span>
+                <span class="control-label">3. Biblioteca de Direções Artísticas (27 estilos)</span>
                 <button type="button" class="btn btn-small btn-ghost" id="btn-random-theme" title="Sortear um tema visual aleatório">
                   ❖ Sortear
                 </button>
               </div>
 
               <div class="theme-filter-tabs" id="ctrl-theme-cat" role="tablist" aria-label="Filtrar temas visuais">
-                <button type="button" class="theme-cat-btn is-active" data-cat="all">Todos (47)</button>
-                <button type="button" class="theme-cat-btn" data-cat="chic">✦ Pinterest Chic</button>
-                <button type="button" class="theme-cat-btn" data-cat="tech">⌖ Tech &amp; Futurista</button>
-                <button type="button" class="theme-cat-btn" data-cat="aesthetic">✿ Orgânico</button>
-                <button type="button" class="theme-cat-btn" data-cat="novo">✦ Novos</button>
-                <button type="button" class="theme-cat-btn" data-cat="retro">▣ Retrô</button>
-                <button type="button" class="theme-cat-btn" data-cat="pop">◈ Pop &amp; Neon</button>
-                <button type="button" class="theme-cat-btn" data-cat="editorial">▤ Editorial</button>
+                <button type="button" class="theme-cat-btn is-active" data-cat="all">Todos (27)</button>
+                <button type="button" class="theme-cat-btn" data-cat="editorial">Editorial</button>
+                <button type="button" class="theme-cat-btn" data-cat="retro">Retrô</button>
+                <button type="button" class="theme-cat-btn" data-cat="analogico">Analógico</button>
+                <button type="button" class="theme-cat-btn" data-cat="experimental">Experimental</button>
+                <button type="button" class="theme-cat-btn" data-cat="futurista">Futurista</button>
+                <button type="button" class="theme-cat-btn" data-cat="artistico">Artístico</button>
+                <button type="button" class="theme-cat-btn" data-cat="minimalista">Minimalista</button>
+                <button type="button" class="theme-cat-btn" data-cat="underground">Underground</button>
               </div>
 
-              <div class="theme-group" id="ctrl-theme" role="group" aria-label="Tema visual">
-                <!-- 12 Novos Temas: Pinterest Chic, Tech & Orgânicos -->
-                <button type="button" class="theme-btn is-new-theme" data-theme="quietluxury" data-cat="chic novo editorial">
-                  <span class="swatch-pair"><i style="background:#F7F4EE"></i><i style="background:#8C6A36"></i></span>
-                  <span>✦ Quiet Luxury</span>
+              <div class="theme-group theme-gallery-grid" id="ctrl-theme" role="group" aria-label="Tema visual">
+                <button type="button" class="theme-btn theme-card is-active" data-theme="prensa" data-cat="editorial">
+                  <span class="theme-mini-preview" style="background:#0D0F0E;border-color:#1ED760">
+                    <i class="tmp-bar" style="background:#1ED760"></i>
+                    <i class="tmp-dot" style="background:#F4F1EA"></i>
+                    <em class="tmp-code" style="color:#1ED760">ORIG</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Prensa Noturna</strong>
+                    <small>Original · Editorial escuro</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="espressochic" data-cat="chic novo aesthetic">
-                  <span class="swatch-pair"><i style="background:#F5EFE9"></i><i style="background:#6F452E"></i></span>
-                  <span>◉ Mocha Mousse</span>
+                <button type="button" class="theme-btn theme-card" data-theme="vinil" data-cat="retro">
+                  <span class="theme-mini-preview" style="background:#18100C;border-color:#E76F51">
+                    <i class="tmp-bar" style="background:#E76F51"></i>
+                    <i class="tmp-dot" style="background:#FDF6EE"></i>
+                    <em class="tmp-code" style="color:#E76F51">ORIG</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Vinil Quente</strong>
+                    <small>Original · Analógico quente</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="coquette" data-cat="chic novo aesthetic">
-                  <span class="swatch-pair"><i style="background:#FDF5F7"></i><i style="background:#9F1239"></i></span>
-                  <span>✧ Silk &amp; Pearl</span>
+                <button type="button" class="theme-btn theme-card" data-theme="cartaz" data-cat="editorial">
+                  <span class="theme-mini-preview" style="background:#F6F2E8;border-color:#15803D">
+                    <i class="tmp-bar" style="background:#15803D"></i>
+                    <i class="tmp-dot" style="background:#181715"></i>
+                    <em class="tmp-code" style="color:#15803D">ORIG</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Cartaz Editorial</strong>
+                    <small>Original · Papel creme</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="kinfolk" data-cat="chic novo editorial">
-                  <span class="swatch-pair"><i style="background:#EFECE6"></i><i style="background:#2C2A27"></i></span>
-                  <span>✧ Kinfolk Minimal</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="wrapped_kinetic" data-cat="experimental">
+                  <span class="theme-mini-preview" style="background:#09090B;border-color:#B8FF3C">
+                    <i class="tmp-bar" style="background:#B8FF3C"></i>
+                    <i class="tmp-dot" style="background:#6D28D9"></i>
+                    <em class="tmp-code" style="color:#B8FF3C">01</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Wrapped Maximalista</strong>
+                    <small>Tipografia cinética ácida</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="nothingos" data-cat="tech novo">
-                  <span class="swatch-pair"><i style="background:#0B0B0D"></i><i style="background:#FF2E2E"></i></span>
-                  <span>⌘ Nothing Dot</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="festival" data-cat="editorial">
+                  <span class="theme-mini-preview" style="background:#1E2952;border-color:#F6B966">
+                    <i class="tmp-bar" style="background:#F6B966"></i>
+                    <i class="tmp-dot" style="background:#E86A58"></i>
+                    <em class="tmp-code" style="color:#F6B966">02</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Festival Poster</strong>
+                    <small>Line-up e pôr do sol</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="cyberhud" data-cat="tech novo pop">
-                  <span class="swatch-pair"><i style="background:#040812"></i><i style="background:#B8FF3C"></i></span>
-                  <span>⌖ Cyber HUD</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="zine" data-cat="underground">
+                  <span class="theme-mini-preview" style="background:#ECE8DF;border-color:#E11D2E">
+                    <i class="tmp-bar" style="background:#E11D2E"></i>
+                    <i class="tmp-dot" style="background:#111111"></i>
+                    <em class="tmp-code" style="color:#E11D2E">03</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Brutalismo / Zine</strong>
+                    <small>Xerox P&B e fita amarela</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="spatialui" data-cat="tech novo aesthetic">
-                  <span class="swatch-pair"><i style="background:#0C1324"></i><i style="background:#60A5FA"></i></span>
-                  <span>◈ Spatial Vision</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="y2k" data-cat="retro">
+                  <span class="theme-mini-preview" style="background:#008080;border-color:#000080">
+                    <i class="tmp-bar" style="background:#000080"></i>
+                    <i class="tmp-dot" style="background:#C0C0C0"></i>
+                    <em class="tmp-code" style="color:#000080">04</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Nostalgia Y2K / Win98</strong>
+                    <small>Janelas 98 e Winamp</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="synthwire" data-cat="tech novo pop">
-                  <span class="swatch-pair"><i style="background:#090414"></i><i style="background:#00F5D4"></i></span>
-                  <span>⌖ Synth Wire</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="glass_player" data-cat="minimalista">
+                  <span class="theme-mini-preview" style="background:#0F172A;border-color:#38BDF8">
+                    <i class="tmp-bar" style="background:#38BDF8"></i>
+                    <i class="tmp-dot" style="background:#FFFFFF"></i>
+                    <em class="tmp-code" style="color:#38BDF8">05</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Glassmorphism Player</strong>
+                    <small>Vidro translúcido e blur</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="matisse" data-cat="aesthetic chic novo">
-                  <span class="swatch-pair"><i style="background:#FAF5EC"></i><i style="background:#1D4ED8"></i></span>
-                  <span>◈ Recortes Matisse</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="receipt" data-cat="analogico">
+                  <span class="theme-mini-preview" style="background:#F7F4EB;border-color:#18181B">
+                    <i class="tmp-bar" style="background:#18181B"></i>
+                    <i class="tmp-dot" style="background:#DC2626"></i>
+                    <em class="tmp-code" style="color:#18181B">06</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Receiptify / Recibo</strong>
+                    <small>Cupom térmico serrilhado</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="jadefluid" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#071814"></i><i style="background:#34D399"></i></span>
-                  <span>◎ Jade Líquido</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="mixtape" data-cat="analogico">
+                  <span class="theme-mini-preview" style="background:#201A17;border-color:#EA580C">
+                    <i class="tmp-bar" style="background:#EA580C"></i>
+                    <i class="tmp-dot" style="background:#F5EED8"></i>
+                    <em class="tmp-code" style="color:#EA580C">07</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Mixtape / Fita K7</strong>
+                    <small>Cassete e encarte pautado</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="rosegold" data-cat="chic novo">
-                  <span class="swatch-pair"><i style="background:#1E1418"></i><i style="background:#F2B5B5"></i></span>
-                  <span>✦ Rosé Champagne</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="cyberhud" data-cat="futurista">
+                  <span class="theme-mini-preview" style="background:#040812;border-color:#00F0FF">
+                    <i class="tmp-bar" style="background:#00F0FF"></i>
+                    <i class="tmp-dot" style="background:#B8FF3C"></i>
+                    <em class="tmp-code" style="color:#00F0FF">08</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Cyber HUD / Radar</strong>
+                    <small>Telemetria ciano e radar</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="vogueissue" data-cat="chic novo editorial">
-                  <span class="swatch-pair"><i style="background:#FFFFFF"></i><i style="background:#B91C1C"></i></span>
-                  <span>◆ Capa Vogue</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="vogueissue" data-cat="editorial">
+                  <span class="theme-mini-preview" style="background:#18181B;border-color:#E11D48">
+                    <i class="tmp-bar" style="background:#E11D48"></i>
+                    <i class="tmp-dot" style="background:#F6F2EA"></i>
+                    <em class="tmp-code" style="color:#E11D48">09</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Music Magazine</strong>
+                    <small>Capa de revista editorial</small>
+                  </span>
                 </button>
-                <!-- 10 Novos Temas Aesthetic & Orgânicos -->
-                <button type="button" class="theme-btn is-new-theme" data-theme="aurarose" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#FFF5F7"></i><i style="background:#F472B6"></i></span>
-                  <span>✿ Aura Rose</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="boarding" data-cat="editorial">
+                  <span class="theme-mini-preview" style="background:#F4EFE2;border-color:#16324F">
+                    <i class="tmp-bar" style="background:#16324F"></i>
+                    <i class="tmp-dot" style="background:#E05A3F"></i>
+                    <em class="tmp-code" style="color:#16324F">10</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Boarding Pass</strong>
+                    <small>Passagem aérea c/ picote</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="matcha" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#F4F6EE"></i><i style="background:#65A30D"></i></span>
-                  <span>❖ Matcha Botânico</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="bauhaus" data-cat="minimalista">
+                  <span class="theme-mini-preview" style="background:#F4F0E6;border-color:#D9381E">
+                    <i class="tmp-bar" style="background:#D9381E"></i>
+                    <i class="tmp-dot" style="background:#1D4ED8"></i>
+                    <em class="tmp-code" style="color:#D9381E">11</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Bauhaus / Swiss Grid</strong>
+                    <small>Grade modernista primária</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="sunsetglow" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#FFF4EC"></i><i style="background:#F97316"></i></span>
-                  <span>◐ Golden Hour</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="blueprint" data-cat="futurista">
+                  <span class="theme-mini-preview" style="background:#0A2558;border-color:#7DD3FC">
+                    <i class="tmp-bar" style="background:#7DD3FC"></i>
+                    <i class="tmp-dot" style="background:#FFFFFF"></i>
+                    <em class="tmp-code" style="color:#7DD3FC">12</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Blueprint Engenharia</strong>
+                    <small>Planta técnica azul Prússia</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="dreamylilac" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#F5F2FF"></i><i style="background:#8B5CF6"></i></span>
-                  <span>◎ Lavanda Glass</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="gazette" data-cat="editorial">
+                  <span class="theme-mini-preview" style="background:#EFE7D6;border-color:#1A1815">
+                    <i class="tmp-bar" style="background:#1A1815"></i>
+                    <i class="tmp-dot" style="background:#8B1E1E"></i>
+                    <em class="tmp-code" style="color:#1A1815">13</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Jornal Antigo</strong>
+                    <small>Primeira página em colunas</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="terracotta" data-cat="aesthetic novo editorial">
-                  <span class="swatch-pair"><i style="background:#F7EFE6"></i><i style="background:#C2410C"></i></span>
-                  <span>◇ Cerâmica Orgânica</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="constellations" data-cat="artistico">
+                  <span class="theme-mini-preview" style="background:#050711;border-color:#F5D061">
+                    <i class="tmp-bar" style="background:#F5D061"></i>
+                    <i class="tmp-dot" style="background:#93C5FD"></i>
+                    <em class="tmp-code" style="color:#F5D061">14</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Constelações / Atlas</strong>
+                    <small>Mapa celeste e estrelas</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="coastal" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#F3F8FD"></i><i style="background:#1D4ED8"></i></span>
-                  <span>∿ Maré Azul</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="vhs" data-cat="retro">
+                  <span class="theme-mini-preview" style="background:#0C0D14;border-color:#EF4444">
+                    <i class="tmp-bar" style="background:#EF4444"></i>
+                    <i class="tmp-dot" style="background:#22D3EE"></i>
+                    <em class="tmp-code" style="color:#EF4444">15</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>VHS / Broadcast</strong>
+                    <small>Fita CRT com REC e RGB</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="velvet" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#190B14"></i><i style="background:#FB7185"></i></span>
-                  <span>◆ Veludo Noturno</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="polaroid" data-cat="analogico">
+                  <span class="theme-mini-preview" style="background:#EAE2D3;border-color:#FAF8F4">
+                    <i class="tmp-bar" style="background:#FAF8F4"></i>
+                    <i class="tmp-dot" style="background:#DC2626"></i>
+                    <em class="tmp-code" style="color:#FAF8F4">16</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Polaroid / Scrapbook</strong>
+                    <small>Fotos com fita e notas</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="cloudcore" data-cat="aesthetic novo">
-                  <span class="swatch-pair"><i style="background:#DBEAFE"></i><i style="background:#F472B6"></i></span>
-                  <span>◌ Céu Algodão</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="artdeco" data-cat="artistico">
+                  <span class="theme-mini-preview" style="background:#0B0D0C;border-color:#D4AF37">
+                    <i class="tmp-bar" style="background:#D4AF37"></i>
+                    <i class="tmp-dot" style="background:#FAF5E8"></i>
+                    <em class="tmp-code" style="color:#D4AF37">17</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Art Déco / Golden</strong>
+                    <small>Luxo simétrico dourado</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="cyberglass" data-cat="aesthetic novo pop">
-                  <span class="swatch-pair"><i style="background:#090717"></i><i style="background:#22D3EE"></i></span>
-                  <span>◈ Prisma Líquido</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="memphis" data-cat="experimental">
+                  <span class="theme-mini-preview" style="background:#FFF1D0;border-color:#FF4D8D">
+                    <i class="tmp-bar" style="background:#FF4D8D"></i>
+                    <i class="tmp-dot" style="background:#06B6D4"></i>
+                    <em class="tmp-code" style="color:#FF4D8D">18</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Memphis Pop</strong>
+                    <small>Blocos pop e zigue-zague</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="sagepaper" data-cat="aesthetic novo editorial">
-                  <span class="swatch-pair"><i style="background:#F2F4EE"></i><i style="background:#15803D"></i></span>
-                  <span>❖ Jardim Editorial</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="cinema" data-cat="artistico">
+                  <span class="theme-mini-preview" style="background:#07080B;border-color:#E11D48">
+                    <i class="tmp-bar" style="background:#E11D48"></i>
+                    <i class="tmp-dot" style="background:#F8FAFC"></i>
+                    <em class="tmp-code" style="color:#E11D48">19</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Neo-Noir / Cinema</strong>
+                    <small>Cartaz P&B dramático</small>
+                  </span>
                 </button>
-
-                <!-- 15 Clássicos -->
-                <button type="button" class="theme-btn is-active" data-theme="prensa" data-cat="editorial">
-                  <span class="swatch-pair"><i style="background:#0D0F0E"></i><i style="background:#1ED760"></i></span>
-                  <span>Prensa Noturna</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="botanical" data-cat="analogico">
+                  <span class="theme-mini-preview" style="background:#F5EFE2;border-color:#3F5E3A">
+                    <i class="tmp-bar" style="background:#3F5E3A"></i>
+                    <i class="tmp-dot" style="background:#6B4F35"></i>
+                    <em class="tmp-code" style="color:#3F5E3A">20</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Botanical Journal</strong>
+                    <small>Diário botânico em papel</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="mixtape" data-cat="retro">
-                  <span class="swatch-pair"><i style="background:#121316"></i><i style="background:#F59E0B"></i></span>
-                  <span>▣ Mixtape K-7</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="museum" data-cat="minimalista">
+                  <span class="theme-mini-preview" style="background:#F4F3EF;border-color:#18181B">
+                    <i class="tmp-bar" style="background:#18181B"></i>
+                    <i class="tmp-dot" style="background:#991B1B"></i>
+                    <em class="tmp-code" style="color:#18181B">21</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Museum Archive</strong>
+                    <small>Galeria e plaquetas INV.</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="receipt" data-cat="editorial">
-                  <span class="swatch-pair"><i style="background:#F2EFE9"></i><i style="background:#18181B"></i></span>
-                  <span>▤ Cupom Fiscal</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="gameboy" data-cat="retro">
+                  <span class="theme-mini-preview" style="background:#121024;border-color:#4ADE80">
+                    <i class="tmp-bar" style="background:#4ADE80"></i>
+                    <i class="tmp-dot" style="background:#FACC15"></i>
+                    <em class="tmp-code" style="color:#4ADE80">22</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Pixel Art / 8-Bit</strong>
+                    <small>Arcade retrô e barras HP</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="festival" data-cat="pop">
-                  <span class="swatch-pair"><i style="background:#0B0716"></i><i style="background:#E879F9"></i></span>
-                  <span>◈ Festival VIP</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="holographic" data-cat="futurista">
+                  <span class="theme-mini-preview" style="background:#080714;border-color:#67E8F9">
+                    <i class="tmp-bar" style="background:#67E8F9"></i>
+                    <i class="tmp-dot" style="background:#F0ABFC"></i>
+                    <em class="tmp-code" style="color:#67E8F9">23</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Holographic Future</strong>
+                    <small>Reflexos prismáticos 3D</small>
+                  </span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="cyber" data-cat="pop">
-                  <span class="swatch-pair"><i style="background:#040906"></i><i style="background:#00FF88"></i></span>
-                  <span>⌘ Cyber Terminal</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="gazette" data-cat="editorial">
-                  <span class="swatch-pair"><i style="background:#F6F1E7"></i><i style="background:#1C1917"></i></span>
-                  <span>▤ Gazeta Clássica</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="vinil" data-cat="retro">
-                  <span class="swatch-pair"><i style="background:#1B120E"></i><i style="background:#E76F51"></i></span>
-                  <span>Vinil Quente</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="cartaz" data-cat="editorial">
-                  <span class="swatch-pair"><i style="background:#F4EFE4"></i><i style="background:#15803D"></i></span>
-                  <span>Cartaz Editorial</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="solaris" data-cat="editorial">
-                  <span class="swatch-pair"><i style="background:#120E0A"></i><i style="background:#F59E0B"></i></span>
-                  <span>Solaris Gold</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="monochrome" data-cat="editorial">
-                  <span class="swatch-pair"><i style="background:#09090B"></i><i style="background:#FAFAFA"></i></span>
-                  <span>Monocromo Luxo</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="midnight" data-cat="pop">
-                  <span class="swatch-pair"><i style="background:#090D16"></i><i style="background:#38BDF8"></i></span>
-                  <span>Midnight Blue</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="polaroid" data-cat="retro">
-                  <span class="swatch-pair"><i style="background:#F5F2EB"></i><i style="background:#C2410C"></i></span>
-                  <span>▣ Polaroid Instax</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="golddisc" data-cat="editorial">
-                  <span class="swatch-pair"><i style="background:#0C0A06"></i><i style="background:#FACC15"></i></span>
-                  <span>◎ Disco de Ouro</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="gameboy" data-cat="retro">
-                  <span class="swatch-pair"><i style="background:#9BBC0F"></i><i style="background:#0F380F"></i></span>
-                  <span>◈ Gameboy Retrô</span>
-                </button>
-                <button type="button" class="theme-btn" data-theme="cinema" data-cat="retro">
-                  <span class="swatch-pair"><i style="background:#180A0E"></i><i style="background:#F59E0B"></i></span>
-                  <span>▣ Ingresso Cinema</span>
-                </button>
-
-                <!-- 10 Temas Pop/Editorial/Retrô -->
-                <button type="button" class="theme-btn is-new-theme" data-theme="acidpop" data-cat="novo pop">
-                  <span class="swatch-pair"><i style="background:#0B0814"></i><i style="background:#C6FF00"></i></span>
-                  <span>◈ Acid Pop</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="y2k" data-cat="novo pop">
-                  <span class="swatch-pair"><i style="background:#131722"></i><i style="background:#F472B6"></i></span>
-                  <span>◎ Y2K Chrome</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="boarding" data-cat="novo editorial">
-                  <span class="swatch-pair"><i style="background:#F5F3EC"></i><i style="background:#2563EB"></i></span>
-                  <span>▸ Cartão Embarque</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="vhs" data-cat="novo retro">
-                  <span class="swatch-pair"><i style="background:#0E0B1A"></i><i style="background:#FF2E63"></i></span>
-                  <span>▣ VHS 1994</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="tropical" data-cat="novo pop">
-                  <span class="swatch-pair"><i style="background:#08241C"></i><i style="background:#FACC15"></i></span>
-                  <span>❖ Tropicália BR</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="tokyo" data-cat="novo pop">
-                  <span class="swatch-pair"><i style="background:#070512"></i><i style="background:#00F0FF"></i></span>
-                  <span>◈ Tokyo Neon</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="disco" data-cat="novo retro">
-                  <span class="swatch-pair"><i style="background:#12071F"></i><i style="background:#E5E7EB"></i></span>
-                  <span>◈ Disco Ball 79</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="zine" data-cat="novo editorial">
-                  <span class="swatch-pair"><i style="background:#F2ECE1"></i><i style="background:#E11D48"></i></span>
-                  <span>✕ Punk Zine</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="bauhaus" data-cat="novo editorial">
-                  <span class="swatch-pair"><i style="background:#F5F0E1"></i><i style="background:#D9381E"></i></span>
-                  <span>△ Bauhaus 1923</span>
-                </button>
-                <button type="button" class="theme-btn is-new-theme" data-theme="boreal" data-cat="novo pop">
-                  <span class="swatch-pair"><i style="background:#04111B"></i><i style="background:#34D399"></i></span>
-                  <span>✦ Aurora Boreal</span>
+                <button type="button" class="theme-btn theme-card is-new-theme" data-theme="tokyo" data-cat="experimental">
+                  <span class="theme-mini-preview" style="background:#F7F4EC;border-color:#E11D2E">
+                    <i class="tmp-bar" style="background:#E11D2E"></i>
+                    <i class="tmp-dot" style="background:#111111"></i>
+                    <em class="tmp-code" style="color:#E11D2E">24</em>
+                  </span>
+                  <span class="theme-card-meta">
+                    <strong>Japanese Editorial</strong>
+                    <small>Assimetria e faixa Tóquio</small>
+                  </span>
                 </button>
               </div>
             </div>
-
-            <!-- 4. Opções Aesthetic & Formas Orgânicas -->
-            <div class="aesthetic-options-box">
-              <div class="control-group">
-                <span class="control-label">4. Forma dos cards &amp; molduras</span>
-                <div class="pill-group wrap-pills" id="ctrl-card-shape" role="group" aria-label="Forma dos cards">
-                  <button type="button" class="ctrl-btn is-active" data-card-shape="default">Editorial</button>
-                  <button type="button" class="ctrl-btn" data-card-shape="organic">◎ Orgânico</button>
-                  <button type="button" class="ctrl-btn" data-card-shape="glass">▤ Vidro Glass</button>
-                  <button type="button" class="ctrl-btn" data-card-shape="arch">▣ Arco Galeria</button>
-                  <button type="button" class="ctrl-btn" data-card-shape="tech">◈ Tech HUD</button>
-                  <button type="button" class="ctrl-btn" data-card-shape="polaroid">▣ Polaroid Chic</button>
-                </div>
-              </div>
-
-              <div class="control-row-split">
-                <div class="control-group">
-                  <span class="control-label">5. Tipografia</span>
-                  <div class="pill-group wrap-pills" id="ctrl-font-style" role="group" aria-label="Tipografia do card">
-                    <button type="button" class="ctrl-btn is-active" data-font-style="editorial">Serif</button>
-                    <button type="button" class="ctrl-btn" data-font-style="italic">✦ Itálico</button>
-                    <button type="button" class="ctrl-btn" data-font-style="clean">Clean</button>
-                    <button type="button" class="ctrl-btn" data-font-style="mono">Mono</button>
-                  </div>
-                </div>
-
-                <div class="control-group">
-                  <span class="control-label">6. Acabamento</span>
-                  <div class="pill-group wrap-pills" id="ctrl-finish" role="group" aria-label="Acabamento visual">
-                    <button type="button" class="ctrl-btn is-active" data-finish="clean">Limpo</button>
-                    <button type="button" class="ctrl-btn" data-finish="sparkle">✦ Aura &amp; Brilhos</button>
-                    <button type="button" class="ctrl-btn" data-finish="grain">▣ Grão Filme</button>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div class="control-group" id="group-export-source">
@@ -1012,7 +1081,11 @@
     </div>
   </footer>
 
-  <script src="./exporter.js?v=20261231i"></script>
-  <script src="./app.js?v=20261231i"></script>
+  <script src="./studio-utils.js?v=20270101a"></script>
+  <script src="./studio-themes-a.js?v=20270101a"></script>
+  <script src="./studio-themes-b.js?v=20270101a"></script>
+  <script src="./studio-themes.js?v=20270101a"></script>
+  <script src="./exporter.js?v=20270101a"></script>
+  <script src="./app.js?v=20270101a"></script>
 </body>
 </html>
