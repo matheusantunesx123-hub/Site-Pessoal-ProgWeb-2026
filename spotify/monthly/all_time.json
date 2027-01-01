@@ -4,29 +4,29 @@
   "isAllTime": true,
   "is_yearly": false,
   "isYearly": false,
-  "year": 2026,
+  "year": 2027,
   "month_number": 0,
-  "label": "Acervo Completo",
-  "short_label": "2024–2026",
-  "edition_tag": "AGO 2024–DEZ 2026",
-  "updated_at": "2027-01-01T14:24:23.992587+00:00",
+  "label": "Todos os Tempos",
+  "short_label": "ALL-TIME",
+  "edition_tag": "TODOS OS TEMPOS · AGO 2024–JAN 2027",
+  "updated_at": "2027-01-01T23:11:14.557777+00:00",
   "is_current_month": false,
   "coverage": {
     "first_play_brt": "2024-08-29T15:38:06-03:00",
-    "last_play_brt": "2026-12-31T19:51:49.345000-03:00",
-    "days_in_month": 855,
-    "active_days": 812,
-    "months_count": 29
+    "last_play_brt": "2027-01-01T20:06:41.154000-03:00",
+    "days_in_month": 856,
+    "active_days": 813,
+    "months_count": 30
   },
   "summary": {
-    "total_plays": 41620,
-    "total_ms": 7247079736,
-    "total_minutes": 120785,
-    "total_hours": 2013.1,
+    "total_plays": 41648,
+    "total_ms": 7253857635,
+    "total_minutes": 120898,
+    "total_hours": 2015.0,
     "unique_tracks": 9698,
-    "unique_artists": 3582,
+    "unique_artists": 3587,
     "unique_albums": 6779,
-    "active_days": 812,
+    "active_days": 813,
     "longest_streak_days": 166,
     "avg_minutes_per_active_day": 148.7,
     "peak_day": {
@@ -51,7 +51,7 @@
       "hour": 16,
       "label": "16h",
       "period": "Tarde",
-      "plays": 4382
+      "plays": 4388
     },
     "periods": {
       "madrugada": {
@@ -66,21 +66,21 @@
       },
       "tarde": {
         "label": "Tarde",
-        "plays": 16752,
-        "pct": 40.2
+        "plays": 16771,
+        "pct": 40.3
       },
       "noite": {
         "label": "Noite",
-        "plays": 12202,
+        "plays": 12211,
         "pct": 29.3
       }
     },
     "dominant_period": "tarde",
     "repeat_ratio": 4.29,
     "personality_tag": "Viciado no Repeat",
-    "personality_subtitle": "Seu acervo completo acumulado (AGO 2024 a DEZ 2026): 2013.1h ouvidas em 812 dias ativos, somando 3582 artistas, 9698 músicas e 6779 álbuns.",
+    "personality_subtitle": "Seu acervo completo acumulado (AGO 2024 a JAN 2027): 2015.0h ouvidas em 813 dias ativos, somando 3587 artistas, 9698 músicas e 6779 álbuns.",
     "delta_vs_prev": null,
-    "months_count": 29
+    "months_count": 30
   },
   "top_tracks": [
     {
@@ -601,8 +601,8 @@
         "image": "https://i.scdn.co/image/ab67616d0000b27383c9c9bef3b376b176c575ba"
       },
       "duration_ms": 136615,
-      "plays": 74,
-      "minutes": 159,
+      "plays": 75,
+      "minutes": 161,
       "share_pct": 0.2
     },
     {
@@ -1424,8 +1424,8 @@
       "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs",
       "image": "https://i.scdn.co/image/ab6761610000e5ebe69d17fb09b541a02e70f9d6",
       "genres": [],
-      "plays": 1688,
-      "minutes": 4531,
+      "plays": 1692,
+      "minutes": 4542,
       "unique_tracks": 67,
       "share_pct": 4.1,
       "top_track_name": "Foi Mal"
@@ -1829,8 +1829,8 @@
       "url": "https://open.spotify.com/artist/1rdXEdH8SRIqbuTbzQzd93",
       "image": "https://i.scdn.co/image/ab6761610000e5eba3340a6e6c87ade606b5dae7",
       "genres": [],
-      "plays": 202,
-      "minutes": 593,
+      "plays": 203,
+      "minutes": 596,
       "unique_tracks": 17,
       "share_pct": 0.5,
       "top_track_name": "Profano"
@@ -1874,8 +1874,8 @@
       "url": "https://open.spotify.com/artist/1HY2Jd0NmPuamShAr6KMms",
       "image": "https://i.scdn.co/image/ab6761610000e5ebaadc18cac8d48124357c38e6",
       "genres": [],
-      "plays": 188,
-      "minutes": 620,
+      "plays": 189,
+      "minutes": 624,
       "unique_tracks": 33,
       "share_pct": 0.5,
       "top_track_name": "Abracadabra"
@@ -1934,8 +1934,8 @@
       "url": "https://open.spotify.com/artist/5kn7l4yaJxtNhj583LmL9L",
       "image": "https://i.scdn.co/image/ab6761610000e5eba757019bb21ae2efb3407562",
       "genres": [],
-      "plays": 176,
-      "minutes": 403,
+      "plays": 177,
+      "minutes": 405,
       "unique_tracks": 17,
       "share_pct": 0.4,
       "top_track_name": "Vênus Em Escorpião"
@@ -1964,8 +1964,8 @@
       "url": "https://open.spotify.com/artist/466CdZBDPcGn9fuvBhzRRk",
       "image": "https://i.scdn.co/image/ab6761610000e5eb6ff7531752a4173b337b539d",
       "genres": [],
-      "plays": 171,
-      "minutes": 397,
+      "plays": 172,
+      "minutes": 400,
       "unique_tracks": 8,
       "share_pct": 0.4,
       "top_track_name": "QUANDO EU TOMO GIN DE 10"
@@ -2185,8 +2185,8 @@
       "artist_name": "Urias",
       "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926",
       "url": "https://open.spotify.com/track/4X2g1jxXbaudwnhJMv6sjt",
-      "plays": 432,
-      "minutes": 1280,
+      "plays": 433,
+      "minutes": 1284,
       "unique_tracks": 11,
       "top_track_name": "Voz Do Brasil",
       "share_pct": 1.0
@@ -2209,11 +2209,11 @@
       "artist_name": "Urias",
       "image": "https://i.scdn.co/image/ab67616d0000b2738bc08a43d5027b70585d2f11",
       "url": "https://open.spotify.com/track/04zj7YtTSjAd2Y8tt8KX2K",
-      "plays": 393,
-      "minutes": 893,
+      "plays": 396,
+      "minutes": 901,
       "unique_tracks": 22,
       "top_track_name": "Magnata",
-      "share_pct": 0.9
+      "share_pct": 1.0
     },
     {
       "rank": 5,
@@ -2285,7 +2285,7 @@
       "minutes": 737,
       "unique_tracks": 20,
       "top_track_name": "Bolo de Rolo",
-      "share_pct": 0.6
+      "share_pct": 0.5
     },
     {
       "rank": 11,
@@ -2377,8 +2377,8 @@
       "artist_name": "Jaloo",
       "image": "https://i.scdn.co/image/ab67616d0000b27325a7cf8241479b7e27182e56",
       "url": "https://open.spotify.com/track/6EAOzP1WZ4YU1ZWcqyPxR7",
-      "plays": 146,
-      "minutes": 403,
+      "plays": 147,
+      "minutes": 406,
       "unique_tracks": 7,
       "top_track_name": "Profano",
       "share_pct": 0.4
@@ -2438,12 +2438,12 @@
     1498,
     1681,
     2012,
-    2832,
-    4382,
+    2845,
+    4388,
     4347,
     3674,
-    3163,
-    2023,
+    3171,
+    2024,
     1245,
     953,
     1144
@@ -2476,8 +2476,8 @@
     {
       "key": "sex",
       "label": "Sex",
-      "plays": 5932,
-      "minutes": 17056
+      "plays": 5960,
+      "minutes": 17169
     },
     {
       "key": "sab",
@@ -2496,9 +2496,9 @@
     {
       "key": "Q1",
       "label": "Jan–Mar (Q1)",
-      "plays": 6572,
-      "minutes": 18723,
-      "hours": 312.1,
+      "plays": 6600,
+      "minutes": 18836,
+      "hours": 313.9,
       "pct": 15.8
     },
     {
@@ -2507,7 +2507,7 @@
       "plays": 7392,
       "minutes": 22265,
       "hours": 371.1,
-      "pct": 17.8
+      "pct": 17.7
     },
     {
       "key": "Q3",
@@ -2515,7 +2515,7 @@
       "plays": 11511,
       "minutes": 34063,
       "hours": 567.7,
-      "pct": 27.7
+      "pct": 27.6
     },
     {
       "key": "Q4",
@@ -3259,7 +3259,7 @@
       "month": "2026-12",
       "label": "Dezembro 2026",
       "short_label": "DEZ 2026",
-      "is_current_month": true,
+      "is_current_month": false,
       "total_plays": 2080,
       "total_minutes": 6768,
       "total_hours": 112.8,
@@ -3280,6 +3280,32 @@
         "plays": 46
       },
       "has_short_term": true
+    },
+    {
+      "month": "2027-01",
+      "label": "Janeiro 2027",
+      "short_label": "JAN 2027",
+      "is_current_month": true,
+      "total_plays": 28,
+      "total_minutes": 113,
+      "total_hours": 1.9,
+      "unique_artists": 52,
+      "unique_tracks": 24,
+      "active_days": 1,
+      "dominant_period": "tarde",
+      "personality_tag": "Explorador Sonoro",
+      "top_artist": {
+        "name": "Davi Motta",
+        "image": "https://i.scdn.co/image/ab67616d0000b273c92c4e9886cd10bc559149e9",
+        "plays": 4
+      },
+      "top_track": {
+        "name": "Resenha 011",
+        "artist_names": "DG e Batidão Stronda, Mc Livinho, MC Jvila, Mc Don Juan, DLIMA7, Davi Motta, Iguzin, Mc Davi, MC Dricka, MC Mari, Mc Lele JP, Gaab",
+        "album_image": "https://i.scdn.co/image/ab67616d0000b273c92c4e9886cd10bc559149e9",
+        "plays": 2
+      },
+      "has_short_term": true
     }
   ],
   "daily_calendar": [],
@@ -3287,28 +3313,28 @@
     {
       "icon": "★",
       "title": "Acervo Lendário",
-      "value": "2013.1h ouvidas",
-      "desc": "41.620 plays em 29 meses",
+      "value": "2015.0h ouvidas",
+      "desc": "41.648 plays em 30 meses",
       "tier": "gold"
     },
     {
       "icon": "♛",
       "title": "Reinado Absoluto",
       "value": "Urias",
-      "desc": "1688 plays · 4531 min",
+      "desc": "1692 plays · 4542 min",
       "tier": "gold"
     },
     {
       "icon": "▲",
       "title": "Sequência Máxima",
       "value": "166 dias seguidos",
-      "desc": "812 dias ativos no total",
+      "desc": "813 dias ativos no total",
       "tier": "gold"
     },
     {
       "icon": "⌖",
       "title": "Explorador Total",
-      "value": "3.582 artistas",
+      "value": "3.587 artistas",
       "desc": "9.698 músicas · 6.779 álbuns",
       "tier": "green"
     },
@@ -3323,13 +3349,13 @@
       "icon": "☾",
       "title": "Turno Favorito",
       "value": "Tarde",
-      "desc": "40.2% das execuções · pico 16h",
+      "desc": "40.3% das execuções · pico 16h",
       "tier": "green"
     }
   ],
   "spotify_short_term": null,
   "spotify_long_term": {
-    "captured_at": "2027-01-01T14:24:20.119777+00:00",
+    "captured_at": "2027-01-01T23:11:09.873846+00:00",
     "top_artists": [
       {
         "rank": 1,
@@ -4360,63 +4386,6 @@
       },
       {
         "rank": 26,
-        "id": "2ydA5cufbcY73z7kr6JGXg",
-        "name": "Ciúmes",
-        "url": "https://open.spotify.com/track/2ydA5cufbcY73z7kr6JGXg",
-        "artists": [
-          {
-            "id": "2yE1mUMfa7pAKNJq6UyaUp",
-            "name": "Venere Vai Venus",
-            "url": "https://open.spotify.com/artist/2yE1mUMfa7pAKNJq6UyaUp"
-          }
-        ],
-        "artist_names": "Venere Vai Venus",
-        "album": {
-          "name": "Divino",
-          "image": "https://i.scdn.co/image/ab67616d0000b2731ddb107e5d16065d0ae93c46"
-        },
-        "duration_ms": 203661
-      },
-      {
-        "rank": 27,
-        "id": "39UIGfLXmKgetqGJRvYpGF",
-        "name": "Cuntelectual",
-        "url": "https://open.spotify.com/track/39UIGfLXmKgetqGJRvYpGF",
-        "artists": [
-          {
-            "id": "6BXiBj4eAZsiynbcmSRHUs",
-            "name": "Urias",
-            "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs"
-          }
-        ],
-        "artist_names": "Urias",
-        "album": {
-          "name": "HER MIND",
-          "image": "https://i.scdn.co/image/ab67616d0000b2731408c1b60f71e68d0b84b789"
-        },
-        "duration_ms": 131050
-      },
-      {
-        "rank": 28,
-        "id": "0lWfavNNZv6eYAvNlJjIfz",
-        "name": "Fire In My Heart",
-        "url": "https://open.spotify.com/track/0lWfavNNZv6eYAvNlJjIfz",
-        "artists": [
-          {
-            "id": "1xSJPHGAj5EOrbeUCbbUD9",
-            "name": "Escape from New York",
-            "url": "https://open.spotify.com/artist/1xSJPHGAj5EOrbeUCbbUD9"
-          }
-        ],
-        "artist_names": "Escape from New York",
-        "album": {
-          "name": "Fire in My Heart",
-          "image": "https://i.scdn.co/image/ab67616d0000b27375fd9ec7678af2ee912b4b66"
-        },
-        "duration_ms": 313638
-      },
-      {
-        "rank": 29,
         "id": "1YHEv0Afxh1TqrnuWtBENJ",
         "name": "Geme Baixo",
         "url": "https://open.spotify.com/track/1YHEv0Afxh1TqrnuWtBENJ",
@@ -4463,6 +4432,63 @@
           "image": "https://i.scdn.co/image/ab67616d0000b2739c942f2d212484ee53db9b73"
         },
         "duration_ms": 243692
+      },
+      {
+        "rank": 27,
+        "id": "2ydA5cufbcY73z7kr6JGXg",
+        "name": "Ciúmes",
+        "url": "https://open.spotify.com/track/2ydA5cufbcY73z7kr6JGXg",
+        "artists": [
+          {
+            "id": "2yE1mUMfa7pAKNJq6UyaUp",
+            "name": "Venere Vai Venus",
+            "url": "https://open.spotify.com/artist/2yE1mUMfa7pAKNJq6UyaUp"
+          }
+        ],
+        "artist_names": "Venere Vai Venus",
+        "album": {
+          "name": "Divino",
+          "image": "https://i.scdn.co/image/ab67616d0000b2731ddb107e5d16065d0ae93c46"
+        },
+        "duration_ms": 203661
+      },
+      {
+        "rank": 28,
+        "id": "39UIGfLXmKgetqGJRvYpGF",
+        "name": "Cuntelectual",
+        "url": "https://open.spotify.com/track/39UIGfLXmKgetqGJRvYpGF",
+        "artists": [
+          {
+            "id": "6BXiBj4eAZsiynbcmSRHUs",
+            "name": "Urias",
+            "url": "https://open.spotify.com/artist/6BXiBj4eAZsiynbcmSRHUs"
+          }
+        ],
+        "artist_names": "Urias",
+        "album": {
+          "name": "HER MIND",
+          "image": "https://i.scdn.co/image/ab67616d0000b2731408c1b60f71e68d0b84b789"
+        },
+        "duration_ms": 131050
+      },
+      {
+        "rank": 29,
+        "id": "0lWfavNNZv6eYAvNlJjIfz",
+        "name": "Fire In My Heart",
+        "url": "https://open.spotify.com/track/0lWfavNNZv6eYAvNlJjIfz",
+        "artists": [
+          {
+            "id": "1xSJPHGAj5EOrbeUCbbUD9",
+            "name": "Escape from New York",
+            "url": "https://open.spotify.com/artist/1xSJPHGAj5EOrbeUCbbUD9"
+          }
+        ],
+        "artist_names": "Escape from New York",
+        "album": {
+          "name": "Fire in My Heart",
+          "image": "https://i.scdn.co/image/ab67616d0000b27375fd9ec7678af2ee912b4b66"
+        },
+        "duration_ms": 313638
       },
       {
         "rank": 30,
@@ -4948,7 +4974,7 @@
         "unique_tracks": 2,
         "top_track_name": "Magnata",
         "url": "https://open.spotify.com/track/1JkLTSDz8bKt9IRub0T8Ty",
-        "score": 63
+        "score": 62
       },
       {
         "rank": 3,
@@ -4958,7 +4984,7 @@
         "unique_tracks": 2,
         "top_track_name": "Alucinação Infinita",
         "url": "https://open.spotify.com/track/07a7AFqia9aZQ1rRKVUGbs",
-        "score": 62
+        "score": 61
       },
       {
         "rank": 4,
