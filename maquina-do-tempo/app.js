@@ -227,7 +227,7 @@
 
       const lbl = document.createElement("span");
       lbl.className = "month-pill-label";
-      lbl.textContent = "★ Todos os Tempos";
+      lbl.textContent = "★ Acervo Completo";
 
       const meta = document.createElement("span");
       meta.className = "month-pill-meta";
@@ -338,7 +338,7 @@
     const agg = allTime || yearly;
 
     els.editionBadge.textContent = allTime
-      ? (report.edition_tag || "TODOS OS TEMPOS · ACERVO COMPLETO")
+      ? (report.edition_tag || "ACERVO COMPLETO")
       : (yearly
         ? (report.edition_tag || `ANUÁRIO ${report.year}`)
         : `EDIÇÃO ${String(report.month_number).padStart(2, "0")}/${report.year}`);
@@ -347,7 +347,7 @@
       ? `${cov.active_days || s.active_days} dias ativos em ${cov.months_count || s.months_count || 0} meses`
       : `${cov.active_days || s.active_days} de ${cov.days_in_month || 30} dias ativos`;
     els.monthTitle.textContent = allTime
-      ? "★ Todos os Tempos"
+      ? "★ Acervo Completo"
       : (yearly ? `◷ Retrospectiva ${report.year}` : report.label);
     els.personalitySubtitle.textContent = s.personality_subtitle || "";
 
@@ -355,12 +355,12 @@
     const apiBlock = getSpotifyApiBlock(report);
     const hasApi = Boolean(apiBlock);
     els.btnSourceReal.textContent = allTime ? "Acervo Real Completo" : (yearly ? `Acervo ${report.year}` : "Histórico Real");
-    els.btnSourceShort.textContent = allTime ? "Top Oficial Spotify (All-Time)" : "Top 4 Semanas (Spotify)";
-    els.btnExportShort.textContent = allTime ? "Top Oficial All-Time" : "Top 4 Semanas";
+    els.btnSourceShort.textContent = allTime ? "Top Oficial Spotify (Geral)" : "Top 4 Semanas (Spotify)";
+    els.btnExportShort.textContent = allTime ? "Top Oficial Geral" : "Top 4 Semanas";
     els.btnSourceShort.title = hasApi
       ? ""
       : (agg
-        ? "O Top Oficial All-Time da Spotify API está disponível na aba Todos os Tempos."
+        ? "O Top Oficial Geral da Spotify API está disponível na aba Acervo Completo."
         : "Snapshot de 4 semanas disponível para meses sincronizados via Spotify API.");
     els.btnSourceShort.disabled = !hasApi;
     els.btnExportShort.disabled = !hasApi;
@@ -377,12 +377,12 @@
     const a1 = view.artists[0];
     const t1 = view.tracks[0];
     const al1 = view.albums[0];
-    const scopeSuffix = allTime ? "DE TODOS OS TEMPOS" : (yearly ? `DE ${report.year}` : "DO MÊS");
+    const scopeSuffix = allTime ? "DO ACERVO" : (yearly ? `DE ${report.year}` : "DO MÊS");
 
     renderSpotlightCard(
       els.spotlightArtist,
       view.isSpotifyApi
-        ? (view.isLongTerm ? "ARTISTA Nº 1 · SPOTIFY ALL-TIME" : "ARTISTA Nº 1 · TOP 4 SEMANAS")
+        ? (view.isLongTerm ? "ARTISTA Nº 1 · SPOTIFY GERAL" : "ARTISTA Nº 1 · TOP 4 SEMANAS")
         : `ARTISTA Nº 1 ${scopeSuffix}`,
       a1 ? a1.name : "—",
       a1
@@ -397,7 +397,7 @@
     renderSpotlightCard(
       els.spotlightTrack,
       view.isSpotifyApi
-        ? (view.isLongTerm ? "MÚSICA Nº 1 · SPOTIFY ALL-TIME" : "MÚSICA Nº 1 · TOP 4 SEMANAS")
+        ? (view.isLongTerm ? "MÚSICA Nº 1 · SPOTIFY GERAL" : "MÚSICA Nº 1 · TOP 4 SEMANAS")
         : `MÚSICA Nº 1 ${scopeSuffix}`,
       t1 ? t1.name : "—",
       t1
@@ -412,7 +412,7 @@
     renderSpotlightCard(
       els.spotlightAlbum,
       view.isSpotifyApi
-        ? (view.isLongTerm ? "ÁLBUM Nº 1 · SPOTIFY ALL-TIME" : "ÁLBUM Nº 1 · TOP 4 SEMANAS")
+        ? (view.isLongTerm ? "ÁLBUM Nº 1 · SPOTIFY GERAL" : "ÁLBUM Nº 1 · TOP 4 SEMANAS")
         : `ÁLBUM Nº 1 ${scopeSuffix}`,
       al1 ? al1.name : "—",
       al1
@@ -597,10 +597,10 @@
   function renderRankings(report) {
     const view = getActiveRankings(report);
     const allTime = isAllTimeReport(report);
-    els.rankingsKicker.textContent = allTime ? "HALL DA FAMA · TODOS OS TEMPOS" : "PARADA MENSAL";
+    els.rankingsKicker.textContent = allTime ? "HALL DA FAMA · ACERVO" : "PARADA MENSAL";
     els.rankingsNote.textContent = view.isSpotifyApi
       ? (view.isLongTerm
-        ? "Ranking oficial de Todos os Tempos retornado diretamente pela API do Spotify."
+        ? "Ranking oficial geral retornado diretamente pela API do Spotify."
         : "Ranking oficial Top 4 Semanas retornado pela API do Spotify.")
       : (state.rankSort === "minutes"
         ? "Ordenado por minutos ouvidos. Clique em ▶ nas músicas para ouvir prévia de 30s."
@@ -1396,7 +1396,7 @@
     const al1 = (rep.top_albums || [])[0];
     const yearly = isYearlyReport(rep);
     const header = allTime
-      ? `★ Minha Retrospectiva Spotify · TODOS OS TEMPOS`
+      ? `★ Minha Retrospectiva Spotify · ${rep.short_label || "Acervo Completo"}`
       : (yearly
         ? `◷ Minha Retrospectiva Anual Spotify · ${rep.year}`
         : `♫ Minha Máquina do Tempo Spotify · ${rep.label}`);
@@ -1591,7 +1591,7 @@
     const peakMin = (s.peak_day && s.peak_day.minutes) || 0;
 
     els.labAchievementsTitle.textContent = allTime
-      ? "★ Conquistas & Troféus de Todos os Tempos"
+      ? "★ Conquistas & Troféus do Acervo"
       : "★ Conquistas & Troféus do Mês";
 
     const badges = [

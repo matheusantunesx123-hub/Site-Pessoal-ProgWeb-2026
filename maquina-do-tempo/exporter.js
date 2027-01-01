@@ -2374,12 +2374,9 @@
     ctx.font = '600 19px "JetBrains Mono", monospace';
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    const isAllTime = Boolean(report.isAllTime || report.is_all_time);
     const isYearly = Boolean(report.isYearly || report.is_yearly);
     ctx.fillText(
-      isAllTime
-        ? "★ MÁQUINA DO TEMPO · ALL-TIME"
-        : (isYearly ? `◷ RETROSPECTIVA ANUAL · ${report.year}` : "MÁQUINA DO TEMPO · SPOTIFY"),
+      isYearly ? `◷ RETROSPECTIVA ANUAL · ${report.year}` : "MÁQUINA DO TEMPO · SPOTIFY",
       padX,
       topY + 18
     );
@@ -3607,7 +3604,7 @@
     ctx.textAlign = "left";
     ctx.fillStyle = theme.accent;
     ctx.font = '600 18px "JetBrains Mono", monospace';
-    ctx.fillText(report.isAllTime ? "★ HALL DA FAMA · TODOS OS TEMPOS" : `DNA MUSICAL · ${report.short_label}`, padX, y + 14);
+    ctx.fillText(report.isAllTime ? `★ HALL DA FAMA · ${report.short_label || "ACERVO"}` : `DNA MUSICAL · ${report.short_label}`, padX, y + 14);
     y += 28;
 
     ctx.fillStyle = theme.ink;
@@ -3785,7 +3782,7 @@
     ctx.fillStyle = theme.accent;
     ctx.font = '600 17px "JetBrains Mono", monospace';
     ctx.fillText(
-      isAllTime ? "✦ AURA SONORA · TODOS OS TEMPOS ✦" : `✦ AURA SONORA · ${report.short_label} ✦`,
+      `✦ AURA SONORA · ${report.short_label || "ACERVO"} ✦`,
       W / 2,
       y + 14
     );
@@ -3973,7 +3970,7 @@
     const tracks = (report.top_tracks || []).slice(0, 5);
     const albums = (report.top_albums || []).slice(0, 5);
     const yrLabel = report.isAllTime || report.is_all_time
-      ? "ALL-TIME"
+      ? (report.short_label || String(report.year || new Date().getFullYear()))
       : String(report.year || new Date().getFullYear());
 
     let y = contentTop + (isStory ? 4 : 0);
