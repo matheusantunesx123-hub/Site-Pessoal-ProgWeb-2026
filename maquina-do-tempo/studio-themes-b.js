@@ -399,7 +399,25 @@
       ctx.fillText(`${u.fmtNum(d.s.total_minutes)} min ouvidos · ${u.fmtNum(d.s.total_plays)} plays`, W / 2, isStory ? 1290 : 940);
       ctx.textAlign = "left";
     } else if (mode === "ritmo") {
-      drawPolaroidCard(imgs.get(d.a1.image), W - 260, isStory ? 350 : 280, 220, 0.06, "Noite & Som");
+      if (imgs.get(d.a1.image)) {
+        drawPolaroidCard(imgs.get(d.a1.image), W - 260, isStory ? 350 : 280, 220, 0.06, u.safeStr(d.a1.name));
+      } else {
+        ctx.save();
+        ctx.translate(W - 230, isStory ? 320 : 250);
+        ctx.rotate(0.06);
+        ctx.fillStyle = "#FAF8F4";
+        ctx.fillRect(-130, -90, 260, 180);
+        ctx.fillStyle = "rgba(217, 179, 130, 0.78)";
+        ctx.fillRect(-60, -104, 120, 28);
+        ctx.fillStyle = "#DC2626";
+        ctx.font = '700 24px "Permanent Marker", cursive';
+        ctx.textAlign = "center";
+        ctx.fillText("TURNO PICO", 0, -16);
+        ctx.fillStyle = "#1F2937";
+        ctx.font = '700 44px "Courier Prime", monospace';
+        ctx.fillText(u.safeStr(d.peakHour.label), 0, 42);
+        ctx.restore();
+      }
       ctx.fillStyle = "#1F2937";
       ctx.font = '700 30px "Courier Prime", monospace';
       ctx.fillText("ANOTAÇÕES DE HORÁRIO (24H)", pad, isStory ? 240 : 190);

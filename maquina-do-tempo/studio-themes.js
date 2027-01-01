@@ -47,7 +47,18 @@
   function render(id, ctx, W, H, report, options, theme, imgs) {
     const fn = getRenderer(id);
     if (!fn) return false;
-    fn(ctx, W, H, report, options, theme, imgs);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.globalAlpha = 1;
+    ctx.filter = "none";
+    ctx.setLineDash([]);
+    try {
+      fn(ctx, W, H, report, options, theme, imgs);
+    } finally {
+      ctx.restore();
+    }
     return true;
   }
 

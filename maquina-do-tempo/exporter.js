@@ -4175,6 +4175,12 @@
     const imgs = await preloadImages(urls);
 
     const ctx = canvas.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.globalAlpha = 1;
+    ctx.filter = "none";
+    ctx.setLineDash([]);
     const themeId = options.theme || "prensa";
     if (global.SpotifyStudioThemes && global.SpotifyStudioThemes.has(themeId)) {
       global.SpotifyStudioThemes.render(themeId, ctx, W, H, report, { ...options, mode }, theme, imgs);

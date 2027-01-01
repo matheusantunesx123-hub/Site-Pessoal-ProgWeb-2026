@@ -142,12 +142,15 @@
 
         u.drawCoverImage(ctx, imgs.get(imgUrl), pad + 14, y + 8, imgSz, imgSz, { label: it.name });
 
-        // Número gigante
+        // Número gigante sem sobrepor o título
         ctx.fillStyle = isFirst ? "#09090B" : "#FF5C00";
-        ctx.font = `900 ${Math.round(rowH * 0.44)}px "Anton", sans-serif`;
-        ctx.fillText(`0${idx + 1}`, pad + imgSz + 28, y + rowH * 0.56);
+        const numSize = Math.round(rowH * 0.34);
+        ctx.font = `900 ${numSize}px "Anton", sans-serif`;
+        const numStr = `0${idx + 1}`;
+        const numW = ctx.measureText("05").width;
+        ctx.fillText(numStr, pad + imgSz + 22, y + rowH * 0.56);
 
-        const textX = pad + imgSz + 118;
+        const textX = pad + imgSz + 22 + numW + 22;
         const maxTW = W - pad - textX - 20;
         ctx.fillStyle = ink;
         ctx.font = `800 ${isStory ? 34 : 27}px "Syne", sans-serif`;
