@@ -4,25 +4,25 @@
   "month_number": 12,
   "label": "Dezembro 2026",
   "short_label": "DEZ 2026",
-  "updated_at": "2026-12-31T23:04:34.023279+00:00",
+  "updated_at": "2027-01-01T05:04:25.453613+00:00",
   "is_current_month": true,
   "coverage": {
     "first_play_brt": "2026-12-01T08:31:25-03:00",
-    "last_play_brt": "2026-12-31T19:49:10.328000-03:00",
+    "last_play_brt": "2026-12-31T19:51:49.345000-03:00",
     "days_in_month": 31,
     "active_days": 30
   },
   "summary": {
-    "total_plays": 2079,
-    "total_ms": 405855619,
-    "total_minutes": 6764,
-    "total_hours": 112.7,
+    "total_plays": 2080,
+    "total_ms": 406079835,
+    "total_minutes": 6768,
+    "total_hours": 112.8,
     "unique_tracks": 1054,
     "unique_artists": 641,
     "unique_albums": 828,
     "active_days": 30,
     "longest_streak_days": 28,
-    "avg_minutes_per_active_day": 225.5,
+    "avg_minutes_per_active_day": 225.6,
     "peak_day": {
       "date": "2026-12-15",
       "day": 15,
@@ -55,20 +55,20 @@
       },
       "noite": {
         "label": "Noite",
-        "plays": 789,
+        "plays": 790,
         "pct": 38.0
       }
     },
     "dominant_period": "noite",
     "repeat_ratio": 1.97,
     "personality_tag": "Coruja Noturna",
-    "personality_subtitle": "Suas sessões ganham força à noite (pico às 16h), equilibrando 641 artistas em 2079 execuções.",
+    "personality_subtitle": "Suas sessões ganham força à noite (pico às 16h), equilibrando 641 artistas em 2080 execuções.",
     "delta_vs_prev": {
       "prev_month": "2026-11",
       "prev_label": "Novembro 2026",
-      "plays_diff": -109,
-      "plays_pct": -5.0,
-      "minutes_diff": -373,
+      "plays_diff": -108,
+      "plays_pct": -4.9,
+      "minutes_diff": -369,
       "minutes_pct": -5.2,
       "new_artists_count": 117
     }
@@ -736,8 +736,32 @@
     },
     {
       "rank": 21,
+      "prev_rank": null,
+      "rank_delta": "new",
+      "id": "5Uc37Y6FijZcM538PqqkWd",
+      "name": "Legendary Lovers",
+      "url": "https://open.spotify.com/track/5Uc37Y6FijZcM538PqqkWd",
+      "artists": [
+        {
+          "id": "6jJ0s89eD6GaHleKKya26X",
+          "name": "Katy Perry",
+          "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
+        }
+      ],
+      "artist_names": "Katy Perry",
+      "album": {
+        "name": "PRISM (Deluxe)",
+        "image": "https://i.scdn.co/image/ab67616d0000b27347f930accd8ac01686401fa2"
+      },
+      "duration_ms": 224216,
+      "plays": 11,
+      "minutes": 41,
+      "share_pct": 0.5
+    },
+    {
+      "rank": 22,
       "prev_rank": 16,
-      "rank_delta": "-5",
+      "rank_delta": "-6",
       "id": "5A1xlxgPzHoq4G03uc7kCS",
       "name": "So Dumb",
       "url": "https://open.spotify.com/track/5A1xlxgPzHoq4G03uc7kCS",
@@ -759,9 +783,9 @@
       "share_pct": 0.5
     },
     {
-      "rank": 22,
+      "rank": 23,
       "prev_rank": 1022,
-      "rank_delta": "+1000",
+      "rank_delta": "+999",
       "id": "0eXVtgVU61LmIjWUYrLwpV",
       "name": "A verdade é que a cidade vai me matar",
       "url": "https://open.spotify.com/track/0eXVtgVU61LmIjWUYrLwpV",
@@ -783,9 +807,9 @@
       "share_pct": 0.5
     },
     {
-      "rank": 23,
+      "rank": 24,
       "prev_rank": 2,
-      "rank_delta": "-21",
+      "rank_delta": "-22",
       "id": "5b1OMdOMZKPabNweOF6oug",
       "name": "Neo Thang",
       "url": "https://open.spotify.com/track/5b1OMdOMZKPabNweOF6oug",
@@ -807,9 +831,9 @@
       "share_pct": 0.5
     },
     {
-      "rank": 24,
+      "rank": 25,
       "prev_rank": 39,
-      "rank_delta": "+15",
+      "rank_delta": "+14",
       "id": "2yQMmtem48vOjB1OXAvbKD",
       "name": "Quem de nós Dois (La Mia Storia Tra Le Dita)",
       "url": "https://open.spotify.com/track/2yQMmtem48vOjB1OXAvbKD",
@@ -828,30 +852,6 @@
       "duration_ms": 305666,
       "plays": 10,
       "minutes": 47,
-      "share_pct": 0.5
-    },
-    {
-      "rank": 25,
-      "prev_rank": null,
-      "rank_delta": "new",
-      "id": "5Uc37Y6FijZcM538PqqkWd",
-      "name": "Legendary Lovers",
-      "url": "https://open.spotify.com/track/5Uc37Y6FijZcM538PqqkWd",
-      "artists": [
-        {
-          "id": "6jJ0s89eD6GaHleKKya26X",
-          "name": "Katy Perry",
-          "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
-        }
-      ],
-      "artist_names": "Katy Perry",
-      "album": {
-        "name": "PRISM (Deluxe)",
-        "image": "https://i.scdn.co/image/ab67616d0000b27347f930accd8ac01686401fa2"
-      },
-      "duration_ms": 224216,
-      "plays": 10,
-      "minutes": 37,
       "share_pct": 0.5
     },
     {
@@ -2038,7 +2038,7 @@
       "plays": 26,
       "minutes": 78,
       "unique_tracks": 14,
-      "share_pct": 1.3,
+      "share_pct": 1.2,
       "top_track_name": "Faço Chover (It Will Rain)"
     },
     {
@@ -2053,7 +2053,7 @@
       "plays": 26,
       "minutes": 77,
       "unique_tracks": 7,
-      "share_pct": 1.3,
+      "share_pct": 1.2,
       "top_track_name": "A verdade é que a cidade vai me matar"
     },
     {
@@ -2223,8 +2223,23 @@
     },
     {
       "rank": 42,
+      "prev_rank": null,
+      "rank_delta": "new",
+      "id": "6jJ0s89eD6GaHleKKya26X",
+      "name": "Katy Perry",
+      "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
+      "image": "https://i.scdn.co/image/ab6761610000e5ebb2fc60388e7581b878a2a4a8",
+      "genres": [],
+      "plays": 17,
+      "minutes": 60,
+      "unique_tracks": 5,
+      "share_pct": 0.8,
+      "top_track_name": "Legendary Lovers"
+    },
+    {
+      "rank": 43,
       "prev_rank": 37,
-      "rank_delta": "-5",
+      "rank_delta": "-6",
       "id": "5K8Rmjmf4RZFffz94EmBRt",
       "name": "Zé Vaqueiro",
       "url": "https://open.spotify.com/artist/5K8Rmjmf4RZFffz94EmBRt",
@@ -2237,9 +2252,9 @@
       "top_track_name": "Traidor"
     },
     {
-      "rank": 43,
+      "rank": 44,
       "prev_rank": 314,
-      "rank_delta": "+271",
+      "rank_delta": "+270",
       "id": "2SBQT5mUZ07UXABDj12pH1",
       "name": "Giovani Cidreira",
       "url": "https://open.spotify.com/artist/2SBQT5mUZ07UXABDj12pH1",
@@ -2252,9 +2267,9 @@
       "top_track_name": "Herança"
     },
     {
-      "rank": 44,
+      "rank": 45,
       "prev_rank": 45,
-      "rank_delta": "+1",
+      "rank_delta": "same",
       "id": "1p2aDZsmPNSKQynqjXN7Hj",
       "name": "Viviane Batidão",
       "url": "https://open.spotify.com/artist/1p2aDZsmPNSKQynqjXN7Hj",
@@ -2265,21 +2280,6 @@
       "unique_tracks": 2,
       "share_pct": 0.8,
       "top_track_name": "Te Amo Fudido"
-    },
-    {
-      "rank": 45,
-      "prev_rank": null,
-      "rank_delta": "new",
-      "id": "6jJ0s89eD6GaHleKKya26X",
-      "name": "Katy Perry",
-      "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
-      "image": "https://i.scdn.co/image/ab6761610000e5ebb2fc60388e7581b878a2a4a8",
-      "genres": [],
-      "plays": 16,
-      "minutes": 56,
-      "unique_tracks": 5,
-      "share_pct": 0.8,
-      "top_track_name": "Legendary Lovers"
     },
     {
       "rank": 46,
@@ -2698,7 +2698,7 @@
     235,
     191,
     171,
-    148,
+    149,
     159,
     86,
     99,
@@ -2726,8 +2726,8 @@
     {
       "key": "qui",
       "label": "Qui",
-      "plays": 244,
-      "minutes": 799
+      "plays": 245,
+      "minutes": 803
     },
     {
       "key": "sex",
@@ -3024,13 +3024,13 @@
       "day": 31,
       "weekday": 3,
       "weekday_label": "Qui",
-      "plays": 51,
-      "minutes": 187,
+      "plays": 52,
+      "minutes": 191,
       "top_track": "Legendary Lovers"
     }
   ],
   "spotify_short_term": {
-    "captured_at": "2026-12-31T23:04:30.314323+00:00",
+    "captured_at": "2027-01-01T05:04:21.349065+00:00",
     "top_artists": [
       {
         "rank": 1,
@@ -3178,6 +3178,15 @@
       },
       {
         "rank": 17,
+        "id": "6jJ0s89eD6GaHleKKya26X",
+        "name": "Katy Perry",
+        "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebb2fc60388e7581b878a2a4a8",
+        "genres": [],
+        "popularity": null
+      },
+      {
+        "rank": 18,
         "id": "6zpNfYJcPavd1pqLXKiSvl",
         "name": "Edson & Hudson",
         "url": "https://open.spotify.com/artist/6zpNfYJcPavd1pqLXKiSvl",
@@ -3186,7 +3195,7 @@
         "popularity": null
       },
       {
-        "rank": 18,
+        "rank": 19,
         "id": "4rF7c8zpCKzuSXohs2HIpA",
         "name": "Steven Universe",
         "url": "https://open.spotify.com/artist/4rF7c8zpCKzuSXohs2HIpA",
@@ -3195,7 +3204,7 @@
         "popularity": null
       },
       {
-        "rank": 19,
+        "rank": 20,
         "id": "1WgXqy2Dd70QQOU7Ay074N",
         "name": "AURORA",
         "url": "https://open.spotify.com/artist/1WgXqy2Dd70QQOU7Ay074N",
@@ -3204,20 +3213,11 @@
         "popularity": null
       },
       {
-        "rank": 20,
+        "rank": 21,
         "id": "4Z8W4fKeB5YxbusRsdQVPb",
         "name": "Radiohead",
         "url": "https://open.spotify.com/artist/4Z8W4fKeB5YxbusRsdQVPb",
         "image": "https://i.scdn.co/image/ab6761610000e5eb959527d2fabc9c64287e57b9",
-        "genres": [],
-        "popularity": null
-      },
-      {
-        "rank": 21,
-        "id": "6jJ0s89eD6GaHleKKya26X",
-        "name": "Katy Perry",
-        "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X",
-        "image": "https://i.scdn.co/image/ab6761610000e5ebb2fc60388e7581b878a2a4a8",
         "genres": [],
         "popularity": null
       },
@@ -3645,6 +3645,25 @@
       },
       {
         "rank": 7,
+        "id": "0pOZYYEJawmTAPtkzYKSa2",
+        "name": "Legendary Lovers",
+        "url": "https://open.spotify.com/track/0pOZYYEJawmTAPtkzYKSa2",
+        "artists": [
+          {
+            "id": "6jJ0s89eD6GaHleKKya26X",
+            "name": "Katy Perry",
+            "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
+          }
+        ],
+        "artist_names": "Katy Perry",
+        "album": {
+          "name": "PRISM",
+          "image": "https://i.scdn.co/image/ab67616d0000b2731e9a057052d59004caf47e22"
+        },
+        "duration_ms": 224216
+      },
+      {
+        "rank": 8,
         "id": "1lUUNThFBW8tz0AIRLy01w",
         "name": "Short Beira Cu",
         "url": "https://open.spotify.com/track/1lUUNThFBW8tz0AIRLy01w",
@@ -3663,7 +3682,7 @@
         "duration_ms": 136421
       },
       {
-        "rank": 8,
+        "rank": 9,
         "id": "7MOO89Qv9AV7VZkt5mcqA8",
         "name": "Stop The Wedding!",
         "url": "https://open.spotify.com/track/7MOO89Qv9AV7VZkt5mcqA8",
@@ -3682,7 +3701,7 @@
         "duration_ms": 199460
       },
       {
-        "rank": 9,
+        "rank": 10,
         "id": "0eXVtgVU61LmIjWUYrLwpV",
         "name": "A verdade é que a cidade vai me matar",
         "url": "https://open.spotify.com/track/0eXVtgVU61LmIjWUYrLwpV",
@@ -3701,7 +3720,7 @@
         "duration_ms": 163278
       },
       {
-        "rank": 10,
+        "rank": 11,
         "id": "1upHIF1KjI1kAuV3bCnYBO",
         "name": "Herança",
         "url": "https://open.spotify.com/track/1upHIF1KjI1kAuV3bCnYBO",
@@ -3725,7 +3744,7 @@
         "duration_ms": 206016
       },
       {
-        "rank": 11,
+        "rank": 12,
         "id": "2afu4LmXG1OTPCoptFYzRX",
         "name": "Everybody",
         "url": "https://open.spotify.com/track/2afu4LmXG1OTPCoptFYzRX",
@@ -3754,7 +3773,7 @@
         "duration_ms": 220347
       },
       {
-        "rank": 12,
+        "rank": 13,
         "id": "06S8tm0ZRi72mV4R6QnPkG",
         "name": "Maria Piru Vip Eletrofunk",
         "url": "https://open.spotify.com/track/06S8tm0ZRi72mV4R6QnPkG",
@@ -3783,7 +3802,7 @@
         "duration_ms": 155076
       },
       {
-        "rank": 13,
+        "rank": 14,
         "id": "7wW8HwFnKatnDBIFmbOLc5",
         "name": "Resenha dos Amigos 2.0 ( Especial )",
         "url": "https://open.spotify.com/track/7wW8HwFnKatnDBIFmbOLc5",
@@ -3837,7 +3856,7 @@
         "duration_ms": 255758
       },
       {
-        "rank": 14,
+        "rank": 15,
         "id": "7xLy44zC4Ox0nCn4Orlwgu",
         "name": "Resenha dos Amigos 4.0",
         "url": "https://open.spotify.com/track/7xLy44zC4Ox0nCn4Orlwgu",
@@ -3916,7 +3935,7 @@
         "duration_ms": 445525
       },
       {
-        "rank": 15,
+        "rank": 16,
         "id": "5tYGcyOLzgmwKomShRjjDb",
         "name": "Resenha dos Amigos 1.0 ( Especial )",
         "url": "https://open.spotify.com/track/5tYGcyOLzgmwKomShRjjDb",
@@ -3970,7 +3989,7 @@
         "duration_ms": 269988
       },
       {
-        "rank": 16,
+        "rank": 17,
         "id": "5GK1GYXH16RdfmltogHhAk",
         "name": "Heart Of Glass (Live from the iHeart Festival)",
         "url": "https://open.spotify.com/track/5GK1GYXH16RdfmltogHhAk",
@@ -3989,7 +4008,7 @@
         "duration_ms": 213671
       },
       {
-        "rank": 17,
+        "rank": 18,
         "id": "3oEkrIfXfSh9zGnE7eBzSV",
         "name": "The Winner Takes It All",
         "url": "https://open.spotify.com/track/3oEkrIfXfSh9zGnE7eBzSV",
@@ -4008,7 +4027,7 @@
         "duration_ms": 294720
       },
       {
-        "rank": 18,
+        "rank": 19,
         "id": "2yQMmtem48vOjB1OXAvbKD",
         "name": "Quem de nós Dois (La Mia Storia Tra Le Dita)",
         "url": "https://open.spotify.com/track/2yQMmtem48vOjB1OXAvbKD",
@@ -4027,7 +4046,7 @@
         "duration_ms": 305666
       },
       {
-        "rank": 19,
+        "rank": 20,
         "id": "4ZdxWHytUTUfibuspU6UVh",
         "name": "Me Adora, Mas",
         "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
@@ -4046,7 +4065,7 @@
         "duration_ms": 204574
       },
       {
-        "rank": 20,
+        "rank": 21,
         "id": "59EohlfMvYOO1aVm8F91ZR",
         "name": "Louca por Ti - Ao Vivo",
         "url": "https://open.spotify.com/track/59EohlfMvYOO1aVm8F91ZR",
@@ -4065,7 +4084,7 @@
         "duration_ms": 205838
       },
       {
-        "rank": 21,
+        "rank": 22,
         "id": "02dRkCEc8Q5ch4TTcnLxOn",
         "name": "Nothing Breaks Like a Heart (feat. Miley Cyrus)",
         "url": "https://open.spotify.com/track/02dRkCEc8Q5ch4TTcnLxOn",
@@ -4089,7 +4108,7 @@
         "duration_ms": 217099
       },
       {
-        "rank": 22,
+        "rank": 23,
         "id": "08b1bCjsKjMzhjBm0qhkof",
         "name": "LONG SEASON",
         "url": "https://open.spotify.com/track/08b1bCjsKjMzhjBm0qhkof",
@@ -4106,25 +4125,6 @@
           "image": "https://i.scdn.co/image/ab67616d0000b273f9f1de08fccfce6067fbd225"
         },
         "duration_ms": 2116040
-      },
-      {
-        "rank": 23,
-        "id": "0pOZYYEJawmTAPtkzYKSa2",
-        "name": "Legendary Lovers",
-        "url": "https://open.spotify.com/track/0pOZYYEJawmTAPtkzYKSa2",
-        "artists": [
-          {
-            "id": "6jJ0s89eD6GaHleKKya26X",
-            "name": "Katy Perry",
-            "url": "https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X"
-          }
-        ],
-        "artist_names": "Katy Perry",
-        "album": {
-          "name": "PRISM",
-          "image": "https://i.scdn.co/image/ab67616d0000b2731e9a057052d59004caf47e22"
-        },
-        "duration_ms": 224216
       },
       {
         "rank": 24,
@@ -4734,7 +4734,7 @@
         "unique_tracks": 2,
         "top_track_name": "Short Beira Cu",
         "url": "https://open.spotify.com/track/1lUUNThFBW8tz0AIRLy01w",
-        "score": 54
+        "score": 53
       },
       {
         "rank": 4,
@@ -4778,132 +4778,132 @@
       },
       {
         "rank": 8,
+        "name": "PRISM",
+        "artist_name": "Katy Perry",
+        "image": "https://i.scdn.co/image/ab67616d0000b2731e9a057052d59004caf47e22",
+        "unique_tracks": 1,
+        "top_track_name": "Legendary Lovers",
+        "url": "https://open.spotify.com/track/0pOZYYEJawmTAPtkzYKSa2",
+        "score": 44
+      },
+      {
+        "rank": 9,
         "name": "The Girl Of Your Dreams",
         "artist_name": "Ashe",
         "image": "https://i.scdn.co/image/ab67616d0000b273efe09b635b15763133198101",
         "unique_tracks": 1,
         "top_track_name": "Stop The Wedding!",
         "url": "https://open.spotify.com/track/7MOO89Qv9AV7VZkt5mcqA8",
-        "score": 43
+        "score": 42
       },
       {
-        "rank": 9,
+        "rank": 10,
         "name": "MAU",
         "artist_name": "Jaloo",
         "image": "https://i.scdn.co/image/ab67616d0000b27325a7cf8241479b7e27182e56",
         "unique_tracks": 1,
         "top_track_name": "A verdade é que a cidade vai me matar",
         "url": "https://open.spotify.com/track/0eXVtgVU61LmIjWUYrLwpV",
-        "score": 42
+        "score": 41
       },
       {
-        "rank": 10,
+        "rank": 11,
         "name": "CARRANCA",
         "artist_name": "Urias",
         "image": "https://i.scdn.co/image/ab67616d0000b273e8336e9e3be421d2293a8926",
         "unique_tracks": 1,
         "top_track_name": "Herança",
         "url": "https://open.spotify.com/track/1upHIF1KjI1kAuV3bCnYBO",
-        "score": 41
+        "score": 40
       },
       {
-        "rank": 11,
+        "rank": 12,
         "name": "Black Girl Magic",
         "artist_name": "Honey Dijon",
         "image": "https://i.scdn.co/image/ab67616d0000b273b3a71b16a78774a3ea0c1b6d",
         "unique_tracks": 1,
         "top_track_name": "Everybody",
         "url": "https://open.spotify.com/track/2afu4LmXG1OTPCoptFYzRX",
-        "score": 40
+        "score": 39
       },
       {
-        "rank": 12,
+        "rank": 13,
         "name": "Maria Piru Vip Eletrofunk",
         "artist_name": "Dj Brenno Paixão",
         "image": "https://i.scdn.co/image/ab67616d0000b273c1ce8b189f5d0ed69b322a79",
         "unique_tracks": 1,
         "top_track_name": "Maria Piru Vip Eletrofunk",
         "url": "https://open.spotify.com/track/06S8tm0ZRi72mV4R6QnPkG",
-        "score": 39
+        "score": 38
       },
       {
-        "rank": 13,
+        "rank": 14,
         "name": "Resenha dos Amigos 2.0 ( Especial )",
         "artist_name": "DG e Batidão Stronda",
         "image": "https://i.scdn.co/image/ab67616d0000b27364d67a38445d60b86be64c92",
         "unique_tracks": 1,
         "top_track_name": "Resenha dos Amigos 2.0 ( Especial )",
         "url": "https://open.spotify.com/track/7wW8HwFnKatnDBIFmbOLc5",
-        "score": 38
+        "score": 37
       },
       {
-        "rank": 14,
+        "rank": 15,
         "name": "Resenha dos Amigos 4.0",
         "artist_name": "DG e Batidão Stronda",
         "image": "https://i.scdn.co/image/ab67616d0000b2739b43742da066ee2e71c74f3f",
         "unique_tracks": 1,
         "top_track_name": "Resenha dos Amigos 4.0",
         "url": "https://open.spotify.com/track/7xLy44zC4Ox0nCn4Orlwgu",
-        "score": 37
+        "score": 36
       },
       {
-        "rank": 15,
+        "rank": 16,
         "name": "Resenha dos Amigos 1.0 ( Especial )",
         "artist_name": "DG e Batidão Stronda",
         "image": "https://i.scdn.co/image/ab67616d0000b273ac000b0eb901d7b13637b744",
         "unique_tracks": 1,
         "top_track_name": "Resenha dos Amigos 1.0 ( Especial )",
         "url": "https://open.spotify.com/track/5tYGcyOLzgmwKomShRjjDb",
-        "score": 36
+        "score": 35
       },
       {
-        "rank": 16,
+        "rank": 17,
         "name": "Plastic Hearts",
         "artist_name": "Miley Cyrus",
         "image": "https://i.scdn.co/image/ab67616d0000b273136d46f65c783bd9742dfc6d",
         "unique_tracks": 1,
         "top_track_name": "Heart Of Glass (Live from the iHeart Festival)",
         "url": "https://open.spotify.com/track/5GK1GYXH16RdfmltogHhAk",
-        "score": 35
+        "score": 34
       },
       {
-        "rank": 17,
+        "rank": 18,
         "name": "Super Trouper",
         "artist_name": "ABBA",
         "image": "https://i.scdn.co/image/ab67616d0000b2734d08fc99eff4ed52dfce91fa",
         "unique_tracks": 1,
         "top_track_name": "The Winner Takes It All",
         "url": "https://open.spotify.com/track/3oEkrIfXfSh9zGnE7eBzSV",
-        "score": 34
+        "score": 33
       },
       {
-        "rank": 18,
+        "rank": 19,
         "name": "Ana Rita Joana Iracema Carolina",
         "artist_name": "Ana Carolina",
         "image": "https://i.scdn.co/image/ab67616d0000b273f0ca9bc38c12b71f65e55afe",
         "unique_tracks": 1,
         "top_track_name": "Quem de nós Dois (La Mia Storia Tra Le Dita)",
         "url": "https://open.spotify.com/track/2yQMmtem48vOjB1OXAvbKD",
-        "score": 33
+        "score": 32
       },
       {
-        "rank": 19,
+        "rank": 20,
         "name": "Todas Elas",
         "artist_name": "Vanessa Da Mata",
         "image": "https://i.scdn.co/image/ab67616d0000b27389a4ca43996ab1e7e8c74bfb",
         "unique_tracks": 1,
         "top_track_name": "Me Adora, Mas",
         "url": "https://open.spotify.com/track/4ZdxWHytUTUfibuspU6UVh",
-        "score": 32
-      },
-      {
-        "rank": 20,
-        "name": "Ao Vivo em Salvador, Vol. 1",
-        "artist_name": "Calcinha Preta",
-        "image": "https://i.scdn.co/image/ab67616d0000b2736c92382d2f037836bd2b934f",
-        "unique_tracks": 1,
-        "top_track_name": "Louca por Ti - Ao Vivo",
-        "url": "https://open.spotify.com/track/59EohlfMvYOO1aVm8F91ZR",
         "score": 31
       }
     ]

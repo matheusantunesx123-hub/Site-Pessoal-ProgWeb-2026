@@ -9,20 +9,20 @@
   "label": "Retrospectiva 2026",
   "short_label": "ANO 2026",
   "edition_tag": "ANUÁRIO 2026 · JAN 2026–DEZ 2026",
-  "updated_at": "2026-12-31T23:04:34.692026+00:00",
+  "updated_at": "2027-01-01T05:04:26.320592+00:00",
   "is_current_month": false,
   "coverage": {
     "first_play_brt": "2026-01-03T19:16:22-03:00",
-    "last_play_brt": "2026-12-31T19:49:10.328000-03:00",
+    "last_play_brt": "2026-12-31T19:51:49.345000-03:00",
     "days_in_month": 363,
     "active_days": 347,
     "months_count": 12
   },
   "summary": {
-    "total_plays": 20496,
-    "total_ms": 3920205442,
-    "total_minutes": 65337,
-    "total_hours": 1088.9,
+    "total_plays": 20497,
+    "total_ms": 3920429658,
+    "total_minutes": 65340,
+    "total_hours": 1089.0,
     "unique_tracks": 6279,
     "unique_artists": 2661,
     "unique_albums": 4335,
@@ -71,14 +71,14 @@
       },
       "noite": {
         "label": "Noite",
-        "plays": 5575,
+        "plays": 5576,
         "pct": 27.2
       }
     },
     "dominant_period": "madrugada",
     "repeat_ratio": 3.26,
     "personality_tag": "Viciado no Repeat",
-    "personality_subtitle": "Retrospectiva anual 2026 (JAN 2026 a DEZ 2026): 1088.9h ouvidas em 347 dias ativos, somando 2661 artistas, 6279 músicas e 4335 álbuns.",
+    "personality_subtitle": "Retrospectiva anual 2026 (JAN 2026 a DEZ 2026): 1089.0h ouvidas em 347 dias ativos, somando 2661 artistas, 6279 músicas e 4335 álbuns.",
     "delta_vs_prev": null,
     "months_count": 12
   },
@@ -2517,7 +2517,7 @@
     1328,
     1198,
     1108,
-    1153,
+    1154,
     1063,
     742,
     597,
@@ -2545,8 +2545,8 @@
     {
       "key": "qui",
       "label": "Qui",
-      "plays": 3215,
-      "minutes": 10569
+      "plays": 3216,
+      "minutes": 10573
     },
     {
       "key": "sex",
@@ -2595,8 +2595,8 @@
     {
       "key": "Q4",
       "label": "Out–Dez (Q4)",
-      "plays": 6795,
-      "minutes": 21784,
+      "plays": 6796,
+      "minutes": 21788,
       "hours": 363.1,
       "pct": 33.2
     }
@@ -2893,9 +2893,9 @@
       "label": "Dezembro 2026",
       "short_label": "DEZ 2026",
       "is_current_month": true,
-      "total_plays": 2079,
-      "total_minutes": 6764,
-      "total_hours": 112.7,
+      "total_plays": 2080,
+      "total_minutes": 6768,
+      "total_hours": 112.8,
       "unique_artists": 641,
       "unique_tracks": 1054,
       "active_days": 30,
@@ -2920,8 +2920,8 @@
     {
       "icon": "★",
       "title": "Ano 2026 Histórico",
-      "value": "1088.9h ouvidas",
-      "desc": "20.496 plays em 12 meses",
+      "value": "1089.0h ouvidas",
+      "desc": "20.497 plays em 12 meses",
       "tier": "gold"
     },
     {

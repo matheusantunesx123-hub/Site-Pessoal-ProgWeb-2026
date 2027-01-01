@@ -9,20 +9,20 @@
   "label": "Todos os Tempos",
   "short_label": "ALL-TIME",
   "edition_tag": "TODOS OS TEMPOS · AGO 2024–DEZ 2026",
-  "updated_at": "2026-12-31T23:04:34.457452+00:00",
+  "updated_at": "2027-01-01T05:04:26.012918+00:00",
   "is_current_month": false,
   "coverage": {
     "first_play_brt": "2024-08-29T15:38:06-03:00",
-    "last_play_brt": "2026-12-31T19:49:10.328000-03:00",
+    "last_play_brt": "2026-12-31T19:51:49.345000-03:00",
     "days_in_month": 855,
     "active_days": 812,
     "months_count": 29
   },
   "summary": {
-    "total_plays": 41619,
-    "total_ms": 7246855520,
-    "total_minutes": 120781,
-    "total_hours": 2013.0,
+    "total_plays": 41620,
+    "total_ms": 7247079736,
+    "total_minutes": 120785,
+    "total_hours": 2013.1,
     "unique_tracks": 9698,
     "unique_artists": 3582,
     "unique_albums": 6779,
@@ -67,18 +67,18 @@
       "tarde": {
         "label": "Tarde",
         "plays": 16752,
-        "pct": 40.3
+        "pct": 40.2
       },
       "noite": {
         "label": "Noite",
-        "plays": 12201,
+        "plays": 12202,
         "pct": 29.3
       }
     },
     "dominant_period": "tarde",
     "repeat_ratio": 4.29,
     "personality_tag": "Viciado no Repeat",
-    "personality_subtitle": "Seu acervo completo acumulado (AGO 2024 a DEZ 2026): 2013.0h ouvidas em 812 dias ativos, somando 3582 artistas, 9698 músicas e 6779 álbuns.",
+    "personality_subtitle": "Seu acervo completo acumulado (AGO 2024 a DEZ 2026): 2013.1h ouvidas em 812 dias ativos, somando 3582 artistas, 9698 músicas e 6779 álbuns.",
     "delta_vs_prev": null,
     "months_count": 29
   },
@@ -2442,7 +2442,7 @@
     4382,
     4347,
     3674,
-    3162,
+    3163,
     2023,
     1245,
     953,
@@ -2470,8 +2470,8 @@
     {
       "key": "qui",
       "label": "Qui",
-      "plays": 6920,
-      "minutes": 20153
+      "plays": 6921,
+      "minutes": 20157
     },
     {
       "key": "sex",
@@ -2520,8 +2520,8 @@
     {
       "key": "Q4",
       "label": "Out–Dez (Q4)",
-      "plays": 16144,
-      "minutes": 45730,
+      "plays": 16145,
+      "minutes": 45734,
       "hours": 762.2,
       "pct": 38.8
     }
@@ -3260,9 +3260,9 @@
       "label": "Dezembro 2026",
       "short_label": "DEZ 2026",
       "is_current_month": true,
-      "total_plays": 2079,
-      "total_minutes": 6764,
-      "total_hours": 112.7,
+      "total_plays": 2080,
+      "total_minutes": 6768,
+      "total_hours": 112.8,
       "unique_artists": 641,
       "unique_tracks": 1054,
       "active_days": 30,
@@ -3287,8 +3287,8 @@
     {
       "icon": "★",
       "title": "Acervo Lendário",
-      "value": "2013.0h ouvidas",
-      "desc": "41.619 plays em 29 meses",
+      "value": "2013.1h ouvidas",
+      "desc": "41.620 plays em 29 meses",
       "tier": "gold"
     },
     {
@@ -3323,13 +3323,13 @@
       "icon": "☾",
       "title": "Turno Favorito",
       "value": "Tarde",
-      "desc": "40.3% das execuções · pico 16h",
+      "desc": "40.2% das execuções · pico 16h",
       "tier": "green"
     }
   ],
   "spotify_short_term": null,
   "spotify_long_term": {
-    "captured_at": "2026-12-31T23:04:30.314323+00:00",
+    "captured_at": "2027-01-01T05:04:21.349065+00:00",
     "top_artists": [
       {
         "rank": 1,
