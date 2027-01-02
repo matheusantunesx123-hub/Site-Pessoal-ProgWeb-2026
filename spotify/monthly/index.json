@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T23:11:15.163144+00:00",
+  "generated_at": "2027-01-02T04:37:46.806734+00:00",
   "default_month": "2027-01",
   "has_all_time": true,
   "all_time": {
-    "total_plays": 41648,
-    "total_minutes": 120898,
-    "total_hours": 2015.0,
-    "unique_artists": 3587,
-    "unique_tracks": 9698,
-    "unique_albums": 6779,
+    "total_plays": 41698,
+    "total_minutes": 121113,
+    "total_hours": 2018.5,
+    "unique_artists": 3608,
+    "unique_tracks": 9724,
+    "unique_albums": 6799,
     "months_count": 30,
     "first_month": "2024-08",
     "last_month": "2027-01",
@@ -37,18 +37,18 @@
       "year": 2027,
       "label": "Ano 2027",
       "short_label": "ANO 2027",
-      "total_plays": 28,
-      "total_minutes": 113,
-      "total_hours": 1.9,
-      "unique_artists": 52,
-      "unique_tracks": 24,
-      "unique_albums": 23,
-      "active_days": 1,
+      "total_plays": 78,
+      "total_minutes": 328,
+      "total_hours": 5.5,
+      "unique_artists": 83,
+      "unique_tracks": 73,
+      "unique_albums": 65,
+      "active_days": 2,
       "months_count": 1,
       "top_artist": {
-        "name": "Davi Motta",
-        "image": "https://i.scdn.co/image/ab67616d0000b273c92c4e9886cd10bc559149e9",
-        "plays": 4
+        "name": "Deftones",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe3ac5eb948e78d9285d1dbdb",
+        "plays": 9
       },
       "top_track": {
         "name": "Resenha 011",
@@ -57,9 +57,9 @@
         "plays": 2
       },
       "top_album": {
-        "name": "HER MIND",
-        "artist_name": "Urias",
-        "image": "https://i.scdn.co/image/ab67616d0000b2731408c1b60f71e68d0b84b789",
+        "name": "Wonder What's Next (Expanded Edition)",
+        "artist_name": "Chevelle",
+        "image": "https://i.scdn.co/image/ab67616d0000b273bd444869348f556430c21890",
         "plays": 3
       }
     },
@@ -163,18 +163,18 @@
       "label": "Janeiro 2027",
       "short_label": "JAN 2027",
       "is_current_month": true,
-      "total_plays": 28,
-      "total_minutes": 113,
-      "total_hours": 1.9,
-      "unique_artists": 52,
-      "unique_tracks": 24,
-      "active_days": 1,
-      "dominant_period": "tarde",
-      "personality_tag": "Explorador Sonoro",
+      "total_plays": 78,
+      "total_minutes": 328,
+      "total_hours": 5.5,
+      "unique_artists": 83,
+      "unique_tracks": 73,
+      "active_days": 2,
+      "dominant_period": "noite",
+      "personality_tag": "Coruja Noturna",
       "top_artist": {
-        "name": "Davi Motta",
-        "image": "https://i.scdn.co/image/ab67616d0000b273c92c4e9886cd10bc559149e9",
-        "plays": 4
+        "name": "Deftones",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe3ac5eb948e78d9285d1dbdb",
+        "plays": 9
       },
       "top_track": {
         "name": "Resenha 011",

@@ -9,26 +9,26 @@
   "label": "Todos os Tempos",
   "short_label": "ALL-TIME",
   "edition_tag": "TODOS OS TEMPOS · AGO 2024–JAN 2027",
-  "updated_at": "2027-01-01T23:11:14.557777+00:00",
+  "updated_at": "2027-01-02T04:37:46.254837+00:00",
   "is_current_month": false,
   "coverage": {
     "first_play_brt": "2024-08-29T15:38:06-03:00",
-    "last_play_brt": "2027-01-01T20:06:41.154000-03:00",
-    "days_in_month": 856,
-    "active_days": 813,
+    "last_play_brt": "2027-01-02T01:36:00.124000-03:00",
+    "days_in_month": 857,
+    "active_days": 814,
     "months_count": 30
   },
   "summary": {
-    "total_plays": 41648,
-    "total_ms": 7253857635,
-    "total_minutes": 120898,
-    "total_hours": 2015.0,
-    "unique_tracks": 9698,
-    "unique_artists": 3587,
-    "unique_albums": 6779,
-    "active_days": 813,
+    "total_plays": 41698,
+    "total_ms": 7266765054,
+    "total_minutes": 121113,
+    "total_hours": 2018.5,
+    "unique_tracks": 9724,
+    "unique_artists": 3608,
+    "unique_albums": 6799,
+    "active_days": 814,
     "longest_streak_days": 166,
-    "avg_minutes_per_active_day": 148.7,
+    "avg_minutes_per_active_day": 148.8,
     "peak_day": {
       "date": "2026-10-29",
       "day": 29,
@@ -56,8 +56,8 @@
     "periods": {
       "madrugada": {
         "label": "Madrugada",
-        "plays": 8174,
-        "pct": 19.6
+        "plays": 8197,
+        "pct": 19.7
       },
       "manha": {
         "label": "Manhã",
@@ -67,18 +67,18 @@
       "tarde": {
         "label": "Tarde",
         "plays": 16771,
-        "pct": 40.3
+        "pct": 40.2
       },
       "noite": {
         "label": "Noite",
-        "plays": 12211,
+        "plays": 12238,
         "pct": 29.3
       }
     },
     "dominant_period": "tarde",
     "repeat_ratio": 4.29,
     "personality_tag": "Viciado no Repeat",
-    "personality_subtitle": "Seu acervo completo acumulado (AGO 2024 a JAN 2027): 2015.0h ouvidas em 813 dias ativos, somando 3587 artistas, 9698 músicas e 6779 álbuns.",
+    "personality_subtitle": "Seu acervo completo acumulado (AGO 2024 a JAN 2027): 2018.5h ouvidas em 814 dias ativos, somando 3608 artistas, 9724 músicas e 6799 álbuns.",
     "delta_vs_prev": null,
     "months_count": 30
   },
@@ -2213,7 +2213,7 @@
       "minutes": 901,
       "unique_tracks": 22,
       "top_track_name": "Magnata",
-      "share_pct": 1.0
+      "share_pct": 0.9
     },
     {
       "rank": 5,
@@ -2423,8 +2423,8 @@
   "new_discoveries": [],
   "top_genres": [],
   "hourly_distribution": [
-    1521,
-    1526,
+    1536,
+    1534,
     1513,
     1407,
     1285,
@@ -2445,8 +2445,8 @@
     3171,
     2024,
     1245,
-    953,
-    1144
+    965,
+    1159
   ],
   "weekday_distribution": [
     {
@@ -2476,14 +2476,14 @@
     {
       "key": "sex",
       "label": "Sex",
-      "plays": 5960,
-      "minutes": 17169
+      "plays": 5987,
+      "minutes": 17284
     },
     {
       "key": "sab",
       "label": "Sáb",
-      "plays": 3528,
-      "minutes": 10335
+      "plays": 3551,
+      "minutes": 10436
     },
     {
       "key": "dom",
@@ -2496,10 +2496,10 @@
     {
       "key": "Q1",
       "label": "Jan–Mar (Q1)",
-      "plays": 6600,
-      "minutes": 18836,
-      "hours": 313.9,
-      "pct": 15.8
+      "plays": 6650,
+      "minutes": 19051,
+      "hours": 317.5,
+      "pct": 15.9
     },
     {
       "key": "Q2",
@@ -2523,7 +2523,7 @@
       "plays": 16145,
       "minutes": 45734,
       "hours": 762.2,
-      "pct": 38.8
+      "pct": 38.7
     }
   ],
   "monthly_breakdown": [
@@ -3286,18 +3286,18 @@
       "label": "Janeiro 2027",
       "short_label": "JAN 2027",
       "is_current_month": true,
-      "total_plays": 28,
-      "total_minutes": 113,
-      "total_hours": 1.9,
-      "unique_artists": 52,
-      "unique_tracks": 24,
-      "active_days": 1,
-      "dominant_period": "tarde",
-      "personality_tag": "Explorador Sonoro",
+      "total_plays": 78,
+      "total_minutes": 328,
+      "total_hours": 5.5,
+      "unique_artists": 83,
+      "unique_tracks": 73,
+      "active_days": 2,
+      "dominant_period": "noite",
+      "personality_tag": "Coruja Noturna",
       "top_artist": {
-        "name": "Davi Motta",
-        "image": "https://i.scdn.co/image/ab67616d0000b273c92c4e9886cd10bc559149e9",
-        "plays": 4
+        "name": "Deftones",
+        "image": "https://i.scdn.co/image/ab6761610000e5ebe3ac5eb948e78d9285d1dbdb",
+        "plays": 9
       },
       "top_track": {
         "name": "Resenha 011",
@@ -3313,8 +3313,8 @@
     {
       "icon": "★",
       "title": "Acervo Lendário",
-      "value": "2015.0h ouvidas",
-      "desc": "41.648 plays em 30 meses",
+      "value": "2018.5h ouvidas",
+      "desc": "41.698 plays em 30 meses",
       "tier": "gold"
     },
     {
@@ -3328,14 +3328,14 @@
       "icon": "▲",
       "title": "Sequência Máxima",
       "value": "166 dias seguidos",
-      "desc": "813 dias ativos no total",
+      "desc": "814 dias ativos no total",
       "tier": "gold"
     },
     {
       "icon": "⌖",
       "title": "Explorador Total",
-      "value": "3.587 artistas",
-      "desc": "9.698 músicas · 6.779 álbuns",
+      "value": "3.608 artistas",
+      "desc": "9.724 músicas · 6.799 álbuns",
       "tier": "green"
     },
     {
@@ -3349,13 +3349,13 @@
       "icon": "☾",
       "title": "Turno Favorito",
       "value": "Tarde",
-      "desc": "40.3% das execuções · pico 16h",
+      "desc": "40.2% das execuções · pico 16h",
       "tier": "green"
     }
   ],
   "spotify_short_term": null,
   "spotify_long_term": {
-    "captured_at": "2027-01-01T23:11:09.873846+00:00",
+    "captured_at": "2027-01-02T04:37:41.767056+00:00",
     "top_artists": [
       {
         "rank": 1,
@@ -3686,7 +3686,7 @@
         "id": "6TtI28JVtV3RufOCwLvHod",
         "name": "MC K.K",
         "url": "https://open.spotify.com/artist/6TtI28JVtV3RufOCwLvHod",
-        "image": "https://i.scdn.co/image/ab6761610000e5eb40695ae30dff5726fe45b971",
+        "image": "https://i.scdn.co/image/ab6761610000e5eb014e69256e2db02b5f5c8009",
         "genres": [],
         "popularity": null
       },
